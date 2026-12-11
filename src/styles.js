@@ -403,4 +403,7 @@ a{color:inherit;}
 .co-bank-row b{flex:1;font-size:14px;word-break:break-all;}
 .co-copy{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:14px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;flex-shrink:0;}
 .co-copied{background:#ecfdf3;border:1px solid #86efac;color:#166534;border-radius:8px;padding:10px 12px;font-size:14px;text-align:left;margin-top:10px;}
+.co-how{background:#f0f9ff;border:1px solid #bae6fd;font-size:14px;}
+.co-how ol{margin:8px 0 12px 18px;padding:0;line-height:1.6;}
+.co-how .co-btn{margin:0;}
 `;

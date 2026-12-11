@@ -201,7 +201,14 @@ function CheckoutPage({ cart, setCart, notify }) {
     if (!f.address.trim()) er.address = "Nhập địa chỉ nhận hàng";
     if (!f.area) er.area = "Chọn khu vực giao hàng";
     setErr(er);
-    if (Object.keys(er).length) return;
+    const bad = ["name", "phone", "area", "address"].find(k => er[k]);
+    if (bad) {
+      // Trên điện thoại ô lỗi nằm phía trên, khách không thấy: cuộn tới ô đó và báo rõ
+      const el = document.getElementById("co-" + bad);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus({ preventScroll: true }), 350); }
+      notify("Anh/chị điền đủ thông tin có dấu * rồi bấm Đặt hàng");
+      return;
+    }
     const code = orderCode();
     const lines = cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty));
     const text = ["ĐƠN HÀNG " + code, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
@@ -211,6 +218,12 @@ function CheckoutPage({ cart, setCart, notify }) {
     setDone({ code, text, phone, total: sub });
     setCart([]);
     window.scrollTo(0, 0);
+  };
+
+  // Đặt nhanh: chép danh sách sản phẩm rồi mở Zalo, khách tự nhắn thêm địa chỉ
+  const quickZalo = () => {
+    const t = ["Tôi muốn đặt:", ...cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty)), "Tạm tính: " + fmt(sub)].join("\n");
+    notify(copyText(t) ? "Đã chép danh sách sản phẩm. Dán vào Zalo rồi bấm Gửi" : "Anh/chị nhắn tên sản phẩm cho cửa hàng qua Zalo");
   };
 
   // Chép đơn ngay trong lúc khách bấm, rồi để chính đường link mở Zalo (không chờ gì trước khi mở)
@@ -265,6 +278,12 @@ function CheckoutPage({ cart, setCart, notify }) {
     <form className="co-page co-grid" onSubmit={submit} noValidate>
       <div className="co-col">
         <h1 className="co-title">Đặt hàng</h1>
+        <div className="co-box co-how">
+          <b>Đặt hàng qua Zalo trong 2 bước</b>
+          <ol><li>Điền thông tin nhận hàng bên dưới rồi bấm <b>Đặt hàng</b></li>
+            <li>Bấm <b>Chép đơn và mở Zalo</b>, dán đơn vào ô chat rồi bấm <b>Gửi</b></li></ol>
+          <a className="co-btn co-zalo" href={ZALO_URL} onClick={quickZalo}>💬 Hoặc nhắn Zalo đặt nhanh, không cần điền</a>
+        </div>
         <div className="co-box">
           <h2>Sản phẩm ({cart.reduce((s, i) => s + i.qty, 0)})</h2>
           {cart.map(i => (
@@ -286,16 +305,16 @@ function CheckoutPage({ cart, setCart, notify }) {
         <div className="co-box">
           <h2>Thông tin nhận hàng</h2>
           <label className="co-field"><span>Họ và tên *</span>
-            <input value={f.name} onChange={set("name")} autoComplete="name"/>{err.name && <em>{err.name}</em>}</label>
+            <input id="co-name" value={f.name} onChange={set("name")} autoComplete="name"/>{err.name && <em>{err.name}</em>}</label>
           <label className="co-field"><span>Số điện thoại *</span>
-            <input value={f.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="VD: 0912345678"/>{err.phone && <em>{err.phone}</em>}</label>
+            <input id="co-phone" value={f.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="VD: 0912345678"/>{err.phone && <em>{err.phone}</em>}</label>
           <label className="co-field"><span>Khu vực giao hàng *</span>
-            <select value={f.area} onChange={set("area")}>
+            <select id="co-area" value={f.area} onChange={set("area")}>
               <option value="">Chọn khu vực</option>
               {AREAS.map(a => <option key={a}>{a}</option>)}
             </select>{err.area && <em>{err.area}</em>}</label>
           <label className="co-field"><span>Địa chỉ nhận hàng *</span>
-            <input value={f.address} onChange={set("address")} autoComplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện"/>{err.address && <em>{err.address}</em>}</label>
+            <input id="co-address" value={f.address} onChange={set("address")} autoComplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện"/>{err.address && <em>{err.address}</em>}</label>
           <label className="co-field"><span>Ghi chú</span>
             <textarea value={f.note} onChange={set("note")} placeholder="Thời gian nhận hàng, cần lắp đặt, xuất hóa đơn..."/></label>
         </div>
