@@ -123,7 +123,7 @@ export default function App({ initialPath = "/" }) {
     <NavContext.Provider value={navigate}>
       <style>{css}</style>
       <div className="topbar">
-        <span>🏠 Cửa hàng đèn trang trí uy tín tại Đà Nẵng</span>
+        <span>🏠 Cửa hàng đèn trang trí uy tín tại TP. Hồ Chí Minh</span>
         <div>
           <a href={"tel:"+HOTLINE}>📞 {HOTLINE_DISPLAY}</a>
           <a href={ZALO_URL} {...ext}>Zalo</a>
@@ -177,7 +177,7 @@ export default function App({ initialPath = "/" }) {
           <div className="banner-dots">{BANNERS.map((_,i)=><button key={i} aria-label={"Ảnh "+(i+1)} className={"bdot"+(i===bannerIdx?" on":"")} onClick={()=>setBannerIdx(i)}/>)}</div>
         </div>
         <div className="benefits">
-          <div className="benefit-item"><span style={{fontSize:36}}>🚚</span><div className="benefit-text"><strong>GIAO HÀNG TOÀN QUỐC</strong><span>Miễn phí nội thành Đà Nẵng</span></div></div>
+          <div className="benefit-item"><span style={{fontSize:36}}>🚚</span><div className="benefit-text"><strong>GIAO HÀNG TOÀN QUỐC</strong><span>Miễn phí nội thành TP. Hồ Chí Minh</span></div></div>
           <div className="benefit-item"><span style={{fontSize:36}}>🎁</span><div className="benefit-text"><strong>CHIẾT KHẤU CAO CHO ĐẠI LÝ</strong><span>Liên hệ để được báo giá tốt nhất</span></div></div>
           <div className="benefit-item"><span style={{fontSize:36}}>🎧</span><div className="benefit-text"><strong>HỖ TRỢ KHÁCH HÀNG NHIỆT TÌNH</strong><span>Tư vấn 8:00 – 20:00 mỗi ngày</span></div></div>
         </div>
@@ -266,7 +266,7 @@ export default function App({ initialPath = "/" }) {
             <div className="contact-item"><div className="contact-icon">📞</div><div><div className="contact-label">Hotline</div><div className="contact-value"><a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></div></div></div>
             <div className="contact-item"><div className="contact-icon">💬</div><div><div className="contact-label">Zalo</div><div className="contact-value"><a href={ZALO_URL} {...ext}>{HOTLINE_DISPLAY}</a></div></div></div>
             {FACEBOOK_URL&&<div className="contact-item"><div className="contact-icon">👍</div><div><div className="contact-label">Facebook</div><div className="contact-value"><a href={FACEBOOK_URL} {...ext}>Thái Bảo - Lighting</a></div></div></div>}
-            <div className="contact-item"><div className="contact-icon">📍</div><div><div className="contact-label">Địa chỉ</div><div className="contact-value">Đà Nẵng, Việt Nam</div></div></div>
+            <div className="contact-item"><div className="contact-icon">📍</div><div><div className="contact-label">Địa chỉ</div><div className="contact-value">TP. Hồ Chí Minh, Việt Nam</div></div></div>
             <div className="contact-item"><div className="contact-icon">🕐</div><div><div className="contact-label">Giờ làm việc</div><div className="contact-value">8:00 – 20:00, Thứ 2 – Chủ nhật</div></div></div>
           </div>
           <div className="contact-box"><h2>Gửi Tin Nhắn</h2>
@@ -293,7 +293,7 @@ export default function App({ initialPath = "/" }) {
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
             {FACEBOOK_URL&&<p style={{marginTop:6}}>👍 <a href={FACEBOOK_URL} {...ext}>Fanpage Facebook</a></p>}
-            <p style={{marginTop:6}}>📍 Đà Nẵng, Việt Nam</p>
+            <p style={{marginTop:6}}>📍 TP. Hồ Chí Minh, Việt Nam</p>
             <p style={{marginTop:6}}>🕐 8:00 – 20:00 mỗi ngày</p>
           </div>
         </div>
