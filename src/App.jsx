@@ -21,23 +21,79 @@ function Link({ to, children, onClick, ...rest }) {
   );
 }
 
-function ProductCard({ p, showDesc, onAdd }) {
+const discountOf = p => p.originalPrice && p.originalPrice > p.price
+  ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
+
+// Thẻ sản phẩm kiểu kệ hàng: ảnh vuông, nhãn giảm giá, danh mục, tên, giá cũ gạch và giá bán
+function ProductCard({ p, onAdd }) {
   const navigate = useContext(NavContext);
   const stop = e => e.stopPropagation();
+  const off = discountOf(p);
   return (
-    <div className="prod-card" onClick={() => navigate(productPath(p))}>
-      {p.tag && <div className="prod-tag">{p.tag}</div>}
-      <Link to={productPath(p)} className="prod-link" onClick={stop}>
-        <div className="prod-img"><img src={p.img} alt={p.name} loading="lazy"/></div>
-      </Link>
-      <div className="prod-body">
-        <Link to={productPath(p)} className="prod-link prod-name" onClick={stop}>{p.name}</Link>
-        {showDesc && <div className="prod-desc">{p.desc}</div>}
-        <div className="prod-price"><span className="price-main">{fmt(p.price)}</span>{p.originalPrice && <span className="price-orig">{fmt(p.originalPrice)}</span>}</div>
-        <div className="prod-actions">
-          <button className="btn-cart" onClick={e => { stop(e); onAdd(p); }}>🛒 Giỏ hàng</button>
-          <button className="btn-buy" onClick={e => { stop(e); window.open("tel:" + HOTLINE); }}>Mua ngay</button>
+    <div className="shelf-card" onClick={() => navigate(productPath(p))}>
+      <div className="shelf-img">
+        <Link to={productPath(p)} className="prod-link" onClick={stop}>
+          <img src={p.img} alt={p.name} loading="lazy"/>
+        </Link>
+        {off > 0 && <span className="shelf-off">-{off}%</span>}
+        {p.tag && <span className="shelf-tag">{p.tag}</span>}
+        <button className="shelf-add" aria-label={"Thêm " + p.name + " vào giỏ hàng"} title="Thêm vào giỏ hàng"
+          onClick={e => { stop(e); onAdd(p); }}>🛒</button>
+      </div>
+      <div className="shelf-cat">{catLabel(p.category)}</div>
+      <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}</Link>
+      <div className="shelf-price">
+        {off > 0 && <s>{fmt(p.originalPrice)}</s>}
+        <b>{fmt(p.price)}</b>
+      </div>
+    </div>
+  );
+}
+
+const PER_PAGE = 12;
+const sideLabel = k => { const l = catLabel(k); return l.charAt(0) + l.slice(1).toLowerCase(); };
+
+// Trang danh mục dạng kệ hàng: đường dẫn, số kết quả, lưới sản phẩm, danh mục bên cạnh, phân trang
+function ShopPage({ cat, items, onAdd }) {
+  const [pageNo, setPageNo] = useState(1);
+  useEffect(() => { setPageNo(1); }, [cat]);
+  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+  const cur = Math.min(pageNo, pages);
+  const from = (cur - 1) * PER_PAGE;
+  const shown = items.slice(from, from + PER_PAGE);
+  const go = n => { setPageNo(n); window.scrollTo(0, 0); };
+  return (
+    <div className="section shop">
+      <div className="shop-top">
+        <div className="shop-crumb"><Link to="/">Trang chủ</Link><span>/</span><h1>{catLabel(cat)}</h1></div>
+        <div className="shop-count">{items.length === 0 ? "Chưa có sản phẩm"
+          : items.length <= PER_PAGE ? "Hiển thị tất cả " + items.length + " kết quả"
+          : "Hiển thị " + (from + 1) + "–" + (from + shown.length) + " của " + items.length + " kết quả"}</div>
+      </div>
+      <div className="shop-layout">
+        <div className="shop-main">
+          {items.length === 0 ? <div className="shop-empty">Đang cập nhật sản phẩm...</div> :
+          <div className="shelf-grid">{shown.map(p => <ProductCard key={p.id} p={p} onAdd={onAdd}/>)}</div>}
+          {pages > 1 && <div className="shelf-pages">
+            {cur > 1 && <button onClick={() => go(cur - 1)} aria-label="Trang trước">‹</button>}
+            {Array.from({ length: pages }, (_, i) => i + 1).map(n =>
+              <button key={n} className={n === cur ? "on" : ""} onClick={() => go(n)}>{n}</button>)}
+            {cur < pages && <button onClick={() => go(cur + 1)} aria-label="Trang sau">›</button>}
+          </div>}
         </div>
+        <aside className="shop-side">
+          <div className="shop-side-title">Danh mục sản phẩm</div>
+          <ul>
+            {CATEGORY_KEYS.map(k => (
+              <li key={k}>
+                <Link to={pathFor(k)} className={k === cat ? "on" : ""}>
+                  {sideLabel(k)}<span>({PRODUCTS.filter(p => p.category === k).length})</span>
+                </Link>
+              </li>
+            ))}
+            <li><Link to="/catalogue">Catalogue</Link></li>
+          </ul>
+        </aside>
       </div>
     </div>
   );
@@ -195,14 +251,10 @@ export default function App({ initialPath = "/" }) {
       {view==="search"&&<div className="section">
         <div className="section-header"><h2 className="section-title">Kết quả: "{search}"</h2></div>
         {searchItems.length===0?<div style={{textAlign:"center",padding:"50px",color:"var(--muted)"}}>Không tìm thấy sản phẩm phù hợp</div>:
-        <div className="prod-grid">{searchItems.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>}
+        <div className="shelf-grid">{searchItems.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>}
       </div>}
 
-      {view==="shop"&&<div className="section">
-        <div className="section-header"><h1 className="section-title">{catLabel(cat)}</h1><span style={{fontSize:13,color:"var(--muted)"}}>({shopItems.length} sản phẩm)</span></div>
-        {shopItems.length===0?<div style={{textAlign:"center",padding:"50px",color:"var(--muted)"}}>Đang cập nhật sản phẩm...</div>:
-        <div className="prod-grid">{shopItems.map(p=><ProductCard key={p.id} p={p} showDesc onAdd={addCart}/>)}</div>}
-      </div>}
+      {view==="shop"&&<ShopPage cat={cat} items={shopItems} onAdd={addCart}/>}
 
       {view==="product"&&<div className="product-page">
         <div className="breadcrumb"><Link to="/">Trang chủ</Link> › <Link to={pathFor(product.category)}>{catLabel(product.category)}</Link> › {product.name}</div>
@@ -228,7 +280,7 @@ export default function App({ initialPath = "/" }) {
         </div>
         {related.length>0&&<>
           <div className="section-header"><h2 className="section-title">Sản phẩm cùng loại</h2></div>
-          <div className="prod-grid">{related.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>
+          <div className="shelf-grid">{related.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>
         </>}
       </div>}
 
