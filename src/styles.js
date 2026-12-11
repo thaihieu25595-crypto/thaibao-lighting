@@ -402,4 +402,5 @@ a{color:inherit;}
 .co-bank-row span{color:var(--muted);font-size:13px;min-width:92px;}
 .co-bank-row b{flex:1;font-size:14px;word-break:break-all;}
 .co-copy{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:14px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;flex-shrink:0;}
+.co-copied{background:#ecfdf3;border:1px solid #86efac;color:#166534;border-radius:8px;padding:10px 12px;font-size:14px;text-align:left;margin-top:10px;}
 `;

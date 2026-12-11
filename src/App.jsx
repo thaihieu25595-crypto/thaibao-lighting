@@ -115,6 +115,22 @@ function HomeShelves({ onAdd }) {
   });
 }
 
+// Chép chữ vào bộ nhớ tạm, chạy được cả trong trình duyệt của Zalo, Facebook trên điện thoại
+function copyText(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch { ok = false; }
+  if (!ok && navigator.clipboard?.writeText) { navigator.clipboard.writeText(text).catch(() => {}); ok = true; }
+  return ok;
+}
 const PHONE_RE = /^0\d{9}$/;
 const AREAS = ["TP. Hồ Chí Minh (nội thành)", "TP. Hồ Chí Minh (ngoại thành)", "Tỉnh, thành khác"];
 const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí qua Zalo khi xác nhận đơn" : "Chọn khu vực để xem";
@@ -128,10 +144,7 @@ const depositText = (total, code) => {
 function DepositBox({ total, code, notify }) {
   const d = depositOf(total);
   const b = DEPOSIT.bank;
-  const copy = async (text, label) => {
-    try { await navigator.clipboard.writeText(text); notify?.("Đã chép " + label); }
-    catch { notify?.("Anh/chị giữ ngón tay lên " + label + " để chép"); }
-  };
+  const copy = (text, label) => notify?.(copyText(text) ? "Đã chép " + label : "Anh/chị giữ ngón tay lên " + label + " để chép");
   if (d == null) return <div className="co-deposit"><div className="co-note">Nhân viên báo số tiền cọc và cách chuyển khoản qua Zalo khi xác nhận đơn.</div></div>;
   return (
     <div className="co-deposit">
@@ -200,17 +213,17 @@ function CheckoutPage({ cart, setCart, notify }) {
     window.scrollTo(0, 0);
   };
 
-  const copyOrder = async () => {
-    try { await navigator.clipboard.writeText(done.text); return true; }
-    catch { return false; }
+  // Chép đơn ngay trong lúc khách bấm, rồi để chính đường link mở Zalo (không chờ gì trước khi mở)
+  const sendZalo = () => {
+    const ok = copyText(done.text);
+    setDone(d => ({ ...d, opened: true, copied: ok }));
+    notify(ok ? "Đã chép đơn. Dán vào ô chat Zalo rồi bấm Gửi" : "Chưa chép được, anh/chị chép nội dung đơn bên dưới");
   };
-  const sendZalo = async () => {
-    const ok = await copyOrder();
-    notify(ok ? "Đã chép đơn. Trong Zalo, dán vào ô chat rồi bấm Gửi" : "Anh/chị chép nội dung đơn bên dưới rồi gửi qua Zalo");
-    setDone(d => ({ ...d, opened: true }));
-    window.open(ZALO_URL, "_blank", "noopener");
+  const copyOnly = () => {
+    const ok = copyText(done.text);
+    if (ok) setDone(d => ({ ...d, copied: true }));
+    notify(ok ? "Đã chép nội dung đơn hàng" : "Anh/chị giữ ngón tay lên nội dung đơn để chép");
   };
-  const copyOnly = async () => notify(await copyOrder() ? "Đã chép nội dung đơn hàng" : "Anh/chị giữ ngón tay lên nội dung đơn để chép");
 
   if (done) return (
     <div className="co-page">
@@ -219,12 +232,13 @@ function CheckoutPage({ cart, setCart, notify }) {
         <h1>Đơn {done.code} chưa được gửi</h1>
         <p className="co-warn">Anh/chị bấm nút Zalo bên dưới, dán đơn vào ô chat với Thái Bảo Lighting rồi bấm <b>Gửi</b>. Cửa hàng chỉ nhận được đơn sau khi anh/chị gửi.</p>
         <ol className="co-steps">
-          <li>Bấm <b>Gửi đơn qua Zalo</b> (đơn được chép sẵn)</li>
+          <li>Bấm <b>Chép đơn và mở Zalo</b>, máy tự chép đơn và mở khung chat với cửa hàng</li>
           <li>Trong Zalo, giữ ngón tay ở ô chat, chọn <b>Dán</b></li>
           <li>Bấm <b>Gửi</b>, rồi chuyển khoản cọc theo thông tin bên dưới</li>
           <li>Nhân viên gọi xác nhận đơn và thời gian giao</li>
         </ol>
-        <button className="co-btn co-zalo co-big" onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Gửi đơn qua Zalo"}</button>
+        {done.copied && <div className="co-copied">✓ Đã chép đơn. Trong Zalo, giữ ngón tay ở ô chat, chọn Dán rồi bấm Gửi.</div>}
+        <a className="co-btn co-zalo co-big" href={ZALO_URL} onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Chép đơn và mở Zalo"}</a>
         <button className="co-btn co-sms" onClick={copyOnly}>📋 Chép nội dung đơn</button>
         <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
         <div className="co-label">Đặt cọc để giữ đơn</div>
