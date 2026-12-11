@@ -406,4 +406,12 @@ a{color:inherit;}
 .co-how{background:#f0f9ff;border:1px solid #bae6fd;font-size:14px;}
 .co-how ol{margin:8px 0 12px 18px;padding:0;line-height:1.6;}
 .co-how .co-btn{margin:0;}
+.co-proof{margin-top:14px;}
+.co-proof-title{font-weight:600;font-size:14px;margin-bottom:8px;}
+.co-proof-title small{font-weight:400;color:var(--muted);}
+.co-proof-pick{display:block;border:2px dashed #93c5fd;background:#f8fbff;color:#1d4ed8;border-radius:8px;padding:16px;text-align:center;font-weight:600;cursor:pointer;}
+.co-proof-has{display:flex;gap:12px;align-items:center;}
+.co-proof-has img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;}
+.co-proof-has div{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.co-proof-has .co-copy{cursor:pointer;}
 `;

@@ -166,6 +166,41 @@ function DepositBox({ total, code, notify }) {
     </div>
   );
 }
+// Ảnh đã chuyển khoản: web không có máy chủ nên ảnh ở lại trên máy khách,
+// khách gửi ảnh qua Zalo (nút Chia sẻ của điện thoại, hoặc tự gửi trong khung chat)
+function ProofPicker({ file, setFile, notify }) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (!file) { setUrl(null); return; }
+    const u = URL.createObjectURL(file); setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [file]);
+  const pick = e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    if (!f.type.startsWith("image/")) { notify?.("Anh/chị chọn file ảnh"); return; }
+    setFile(f);
+  };
+  return (
+    <div className="co-proof">
+      <div className="co-proof-title">Đính kèm ảnh đã chuyển khoản <small>(không bắt buộc)</small></div>
+      {url ? (
+        <div className="co-proof-has">
+          <img src={url} alt="Ảnh đã chuyển khoản"/>
+          <div>
+            <b>Đã chọn ảnh</b>
+            <label className="co-copy">Đổi ảnh<input type="file" accept="image/*" onChange={pick} hidden/></label>
+            <button type="button" className="co-copy" onClick={() => setFile(null)}>Bỏ ảnh</button>
+          </div>
+        </div>
+      ) : (
+        <label className="co-proof-pick">📎 Gửi ảnh đã chuyển khoản
+          <input type="file" accept="image/*" onChange={pick} hidden/></label>
+      )}
+    </div>
+  );
+}
 const orderCode = () => {
   const d = new Date(), z = n => String(n).padStart(2, "0");
   return "TB" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + z(d.getHours()) + z(d.getMinutes());
@@ -177,6 +212,7 @@ function CheckoutPage({ cart, setCart, notify }) {
   const [f, setF] = useState({ name: "", phone: "", address: "", area: "", note: "" });
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
+  const [proof, setProof] = useState(null);
   useEffect(() => {
     // Khách quay lại từ Zalo mà chưa có giỏ mới thì vẫn thấy đơn chưa gửi
     try {
@@ -214,7 +250,7 @@ function CheckoutPage({ cart, setCart, notify }) {
     const text = ["ĐƠN HÀNG " + code, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
-      "Đặt cọc: " + depositText(sub, code), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+      "Đặt cọc: " + depositText(sub, code), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: tôi gửi kèm trong Zalo"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
     setDone({ code, text, phone, total: sub });
     setCart([]);
     window.scrollTo(0, 0);
@@ -232,6 +268,11 @@ function CheckoutPage({ cart, setCart, notify }) {
     setDone(d => ({ ...d, opened: true, copied: ok }));
     notify(ok ? "Đã chép đơn. Dán vào ô chat Zalo rồi bấm Gửi" : "Chưa chép được, anh/chị chép nội dung đơn bên dưới");
   };
+  const canShare = !!(proof && navigator.canShare && navigator.canShare({ files: [proof] }));
+  const shareProof = () => {
+    navigator.share({ files: [proof], text: "Ảnh chuyển khoản cọc đơn " + done.code })
+      .catch(() => {});
+  };
   const copyOnly = () => {
     const ok = copyText(done.text);
     if (ok) setDone(d => ({ ...d, copied: true }));
@@ -248,6 +289,7 @@ function CheckoutPage({ cart, setCart, notify }) {
           <li>Bấm <b>Chép đơn và mở Zalo</b>, máy tự chép đơn và mở khung chat với cửa hàng</li>
           <li>Trong Zalo, giữ ngón tay ở ô chat, chọn <b>Dán</b></li>
           <li>Bấm <b>Gửi</b>, rồi chuyển khoản cọc theo thông tin bên dưới</li>
+          <li>Gửi ảnh đã chuyển khoản vào khung chat Zalo</li>
           <li>Nhân viên gọi xác nhận đơn và thời gian giao</li>
         </ol>
         {done.copied && <div className="co-copied">✓ Đã chép đơn. Trong Zalo, giữ ngón tay ở ô chat, chọn Dán rồi bấm Gửi.</div>}
@@ -256,6 +298,11 @@ function CheckoutPage({ cart, setCart, notify }) {
         <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
         <div className="co-label">Đặt cọc để giữ đơn</div>
         <DepositBox total={done.total} code={done.code} notify={notify}/>
+        <ProofPicker file={proof} setFile={setProof} notify={notify}/>
+        {proof && (canShare
+          ? <><button className="co-btn co-zalo" onClick={shareProof}>📎 Gửi ảnh chuyển khoản qua Zalo</button>
+              <div className="co-note">Bấm nút trên, chọn Zalo rồi chọn Thái Bảo Lighting để gửi ảnh.</div></>
+          : <div className="co-note">Trong khung chat Zalo với cửa hàng, bấm biểu tượng ảnh và gửi ảnh chuyển khoản này.</div>)}
         <div className="co-label">Nội dung đơn hàng</div>
         <pre className="co-text">{done.text}</pre>
         <button className="co-link" onClick={() => { setDone(null); try { sessionStorage.removeItem("tb-order"); } catch { /* bỏ qua */ } navigate("/"); }}>Đã gửi xong, tiếp tục xem sản phẩm →</button>
@@ -322,6 +369,7 @@ function CheckoutPage({ cart, setCart, notify }) {
           <h2>Thanh toán</h2>
           <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Đặt cọc, phần còn lại trả khi nhận hàng</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
           <DepositBox total={sub} notify={notify}/>
+          <ProofPicker file={proof} setFile={setProof} notify={notify}/>
         </div>
       </div>
       <div className="co-col co-side">
