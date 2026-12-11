@@ -41,7 +41,7 @@ function ProductCard({ p, onAdd }) {
           onClick={e => { stop(e); onAdd(p); }}>🛒</button>
       </div>
       <div className="shelf-cat">{catLabel(p.category)}</div>
-      <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}</Link>
+      <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}{p.code && " – " + p.code}</Link>
       <div className="shelf-price">
         {off > 0 && <s>{fmt(p.originalPrice)}</s>}
         <b>{fmt(p.price)}</b>
