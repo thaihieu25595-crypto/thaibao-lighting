@@ -112,8 +112,6 @@ export default function App({ initialPath = "/" }) {
   };
   const items = cart.reduce((s,i)=>s+i.qty,0);
   const sub = cart.reduce((s,i)=>s+i.price*i.qty,0);
-  const ship = sub>5000000?0:80000;
-  const tot = sub+ship;
   const gotoShop = k => navigate(pathFor(k));
   const shopItems = page==="shop" ? PRODUCTS.filter(p=>p.category===cat) : [];
   const searchItems = search ? PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())) : PRODUCTS;
@@ -327,8 +325,9 @@ export default function App({ initialPath = "/" }) {
           </div>
           {cart.length>0&&<div className="drawer-foot">
             <div className="cart-row"><span>Tạm tính</span><span>{fmt(sub)}</span></div>
-            <div className="cart-row"><span>Vận chuyển</span><span>{ship===0?"Miễn phí":fmt(ship)}</span></div>
-            <div className="cart-row total"><span>Tổng cộng</span><span className="val">{fmt(tot)}</span></div>
+            <div className="cart-row"><span>Vận chuyển</span><span>Miễn phí nội thành TP. HCM</span></div>
+            <div className="cart-row total"><span>Tổng cộng</span><span className="val">{fmt(sub)}</span></div>
+            <div className="cart-ship-note">Giao đi tỉnh: nhân viên báo phí vận chuyển qua Zalo khi xác nhận đơn.</div>
             <button className="btn-checkout" style={{marginTop:14}} onClick={()=>window.open("tel:"+HOTLINE)}>ĐẶT HÀNG: {HOTLINE_DISPLAY}</button>
             <a className="btn-zalo" style={{marginTop:0,marginBottom:9}} href={ZALO_URL} {...ext}>💬 GỬI ĐƠN QUA ZALO</a>
             <button className="btn-continue" onClick={()=>setCartOpen(false)}>← Tiếp tục mua sắm</button>

@@ -94,6 +94,7 @@ body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);}
 .drawer-foot{padding:16px 20px;border-top:1px solid var(--border);background:#fafafa;}
 .cart-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px;}
 .cart-row.total{font-size:16px;font-weight:700;color:var(--text);padding-top:8px;border-top:2px solid var(--border);margin-top:4px;}
+.cart-ship-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;}
 .cart-row.total .val{color:var(--red);font-family:'Montserrat',sans-serif;font-size:20px;}
 .btn-checkout{width:100%;background:var(--red);color:#fff;border:none;padding:14px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;border-radius:6px;cursor:pointer;margin-bottom:9px;}
 .btn-continue{width:100%;background:transparent;border:2px solid var(--blue);color:var(--blue);padding:11px;font-family:inherit;font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;}
