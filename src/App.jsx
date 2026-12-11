@@ -131,8 +131,7 @@ export default function App({ initialPath = "/" }) {
       </div>
       <header className="header">
         <Link to="/" className="logo">
-          <div className="logo-img" style={{fontSize:"8px",letterSpacing:"0.02em",lineHeight:"1.4"}}>THÁI BẢO<br/>LIGHTING</div>
-          <div><div className="logo-name">THÁI BẢO <span>LIGHTING</span></div><div className="logo-slogan">Chiếu sáng chuyên nghiệp</div></div>
+          <img className="logo-pic" src="/logo/logo-ngang.png" width="233" height="56" alt="Thái Bảo Lighting – Chuyên cung cấp đèn trang trí"/>
         </Link>
         <div className="search-wrap">
           <input placeholder="Tìm kiếm đèn trang trí, quạt trần..." value={search} aria-label="Tìm kiếm sản phẩm"
@@ -285,7 +284,7 @@ export default function App({ initialPath = "/" }) {
 
       <footer className="footer">
         <div className="footer-grid">
-          <div><h4>THÁI BẢO LIGHTING</h4><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
+          <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
           <div><h4>HỖ TRỢ</h4><ul>{["Hướng dẫn mua hàng","Chính sách bảo hành","Chính sách vận chuyển"].map(x=><li key={x}>{x}</li>)}</ul></div>
           <div><h4>LIÊN HỆ</h4>
