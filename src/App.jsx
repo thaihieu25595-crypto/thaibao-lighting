@@ -129,6 +129,17 @@ function CheckoutPage({ cart, setCart, notify }) {
   const [f, setF] = useState({ name: "", phone: "", address: "", area: "", note: "" });
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
+  useEffect(() => {
+    // Khách quay lại từ Zalo mà chưa có giỏ mới thì vẫn thấy đơn chưa gửi
+    try {
+      const o = JSON.parse(sessionStorage.getItem("tb-order") || "null");
+      const hasCart = JSON.parse(localStorage.getItem("tb-cart") || "[]").length > 0;
+      if (o && !hasCart) setDone(o); else sessionStorage.removeItem("tb-order");
+    } catch { /* bỏ qua */ }
+  }, []);
+  useEffect(() => {
+    try { if (done) sessionStorage.setItem("tb-order", JSON.stringify(done)); } catch { /* bỏ qua */ }
+  }, [done]);
   const set = k => e => setF(v => ({ ...v, [k]: e.target.value }));
   const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const qty = (id, d) => setCart(c => c.map(i => i.id === id ? { ...i, qty: Math.max(1, i.qty + d) } : i));
@@ -154,24 +165,35 @@ function CheckoutPage({ cart, setCart, notify }) {
     window.scrollTo(0, 0);
   };
 
+  const copyOrder = async () => {
+    try { await navigator.clipboard.writeText(done.text); return true; }
+    catch { return false; }
+  };
   const sendZalo = async () => {
-    try { await navigator.clipboard.writeText(done.text); notify("Đã chép đơn hàng, anh/chị dán vào Zalo rồi bấm gửi"); }
-    catch { notify("Anh/chị chép nội dung đơn bên dưới rồi gửi qua Zalo"); }
+    const ok = await copyOrder();
+    notify(ok ? "Đã chép đơn. Trong Zalo, dán vào ô chat rồi bấm Gửi" : "Anh/chị chép nội dung đơn bên dưới rồi gửi qua Zalo");
+    setDone(d => ({ ...d, opened: true }));
     window.open(ZALO_URL, "_blank", "noopener");
   };
+  const copyOnly = async () => notify(await copyOrder() ? "Đã chép nội dung đơn hàng" : "Anh/chị giữ ngón tay lên nội dung đơn để chép");
 
   if (done) return (
     <div className="co-page">
       <div className="co-box co-done">
-        <div className="co-done-icon">✓</div>
-        <h1>Đã ghi nhận đơn {done.code}</h1>
-        <p>Còn một bước: gửi đơn cho Thái Bảo Lighting để nhân viên gọi xác nhận và báo thời gian giao.</p>
-        <button className="co-btn co-zalo" onClick={sendZalo}>💬 Gửi đơn qua Zalo</button>
-        <a className="co-btn co-sms" href={"sms:" + HOTLINE + "?&body=" + encodeURIComponent(done.text)}>✉️ Gửi đơn qua tin nhắn</a>
-        <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Gọi {HOTLINE_DISPLAY}</a>
+        <div className="co-warn-icon">!</div>
+        <h1>Đơn {done.code} chưa được gửi</h1>
+        <p className="co-warn">Anh/chị bấm nút Zalo bên dưới, dán đơn vào ô chat với Thái Bảo Lighting rồi bấm <b>Gửi</b>. Cửa hàng chỉ nhận được đơn sau khi anh/chị gửi.</p>
+        <ol className="co-steps">
+          <li>Bấm <b>Gửi đơn qua Zalo</b> (đơn được chép sẵn)</li>
+          <li>Trong Zalo, giữ ngón tay ở ô chat, chọn <b>Dán</b></li>
+          <li>Bấm <b>Gửi</b>. Nhân viên sẽ gọi xác nhận</li>
+        </ol>
+        <button className="co-btn co-zalo co-big" onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Gửi đơn qua Zalo"}</button>
+        <button className="co-btn co-sms" onClick={copyOnly}>📋 Chép nội dung đơn</button>
+        <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
         <div className="co-label">Nội dung đơn hàng</div>
         <pre className="co-text">{done.text}</pre>
-        <button className="co-link" onClick={() => navigate("/")}>← Tiếp tục xem sản phẩm</button>
+        <button className="co-link" onClick={() => { setDone(null); try { sessionStorage.removeItem("tb-order"); } catch { /* bỏ qua */ } navigate("/"); }}>Đã gửi xong, tiếp tục xem sản phẩm →</button>
       </div>
     </div>
   );

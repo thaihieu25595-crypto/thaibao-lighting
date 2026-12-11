@@ -389,4 +389,9 @@ a{color:inherit;}
 .float-chat.lift{bottom:84px;}
 .toast{bottom:90px;}
 }
+.co-warn-icon{width:56px;height:56px;border-radius:50%;background:#F59E0B;color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+.co-done h1{color:#B45309;}
+.co-warn{background:#FFF7E6;border:1px solid #F5C26B;border-radius:8px;padding:12px;color:#7a4a00!important;text-align:left;}
+.co-steps{text-align:left;font-size:14px;line-height:1.7;margin:12px 0 4px 20px;color:var(--text);}
+.co-big{font-size:16px;padding:16px;}
 `;
