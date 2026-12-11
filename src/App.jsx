@@ -150,7 +150,6 @@ function DepositBox({ total, code, notify }) {
     <div className="co-deposit">
       <div className="co-row"><span>Đặt cọc {DEPOSIT.percent}% giá trị đơn</span><b>{fmt(d)}</b></div>
       <div className="co-row"><span>Còn lại trả khi nhận hàng</span><span>{fmt(total - d)}</span></div>
-      {b && !code && <div className="co-note">Mã QR và số tài khoản nhận cọc hiện ngay sau khi anh/chị bấm Đặt hàng.</div>}
       {b && code && <div className="co-bank">
         {b.qr && <img className="co-qr" src={b.qr} alt={"Mã QR chuyển khoản " + b.name} width="560" height="628" loading="lazy"/>}
         <div className="co-bank-row"><span>Ngân hàng</span><b>{b.name}</b></div>
@@ -213,6 +212,9 @@ function CheckoutPage({ cart, setCart, notify }) {
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
   const [proof, setProof] = useState(null);
+  // Mã đơn có ngay khi mở trang, để khách chuyển cọc trước rồi ghi đúng nội dung
+  const [code, setCode] = useState("");
+  useEffect(() => { setCode(orderCode()); }, []);
   useEffect(() => {
     // Khách quay lại từ Zalo mà chưa có giỏ mới thì vẫn thấy đơn chưa gửi
     try {
@@ -245,13 +247,13 @@ function CheckoutPage({ cart, setCart, notify }) {
       notify("Anh/chị điền đủ thông tin có dấu * rồi bấm Đặt hàng");
       return;
     }
-    const code = orderCode();
+    const oc = code || orderCode();
     const lines = cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty));
-    const text = ["ĐƠN HÀNG " + code, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
+    const text = ["ĐƠN HÀNG " + oc, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
-      "Đặt cọc: " + depositText(sub, code), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: tôi gửi kèm trong Zalo"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
-    setDone({ code, text, phone, total: sub });
+      "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: tôi gửi kèm trong Zalo"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+    setDone({ code: oc, text, phone, total: sub });
     setCart([]);
     window.scrollTo(0, 0);
   };
@@ -368,7 +370,7 @@ function CheckoutPage({ cart, setCart, notify }) {
         <div className="co-box">
           <h2>Thanh toán</h2>
           <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Đặt cọc, phần còn lại trả khi nhận hàng</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
-          <DepositBox total={sub} notify={notify}/>
+          <DepositBox total={sub} code={code} notify={notify}/>
           <ProofPicker file={proof} setFile={setProof} notify={notify}/>
         </div>
       </div>
