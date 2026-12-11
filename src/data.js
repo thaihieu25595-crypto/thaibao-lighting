@@ -26,11 +26,30 @@ export const PRODUCTS = [
   { id:5, category:"den-tha", name:"Đèn Thả Nordic Tối Giản", price:860000, originalPrice:null, tag:null, img:"https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee?w=400&q=80", desc:"Đèn thả Nordic tối giản, chất liệu kim loại sơn tĩnh điện bền đẹp." },
   { id:6, category:"den-tha", name:"Đèn Thả Giếng Trời", price:4500000, originalPrice:5200000, tag:null, img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80", desc:"Đèn thả giếng trời kích thước lớn, phù hợp biệt thự, nhà phố cao cấp." },
   { id:7, category:"den-tha", name:"Đèn Thả Decor Gold", price:2625000, originalPrice:3000000, tag:null, img:"https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400&q=80", desc:"Đèn thả decor mạ vàng cao cấp, điểm nhấn cho phòng ăn sang trọng." },
-  { id:8, category:"mam-op-tran", name:"Đèn Mâm Hiện Đại MHĐ17", price:803000, originalPrice:null, tag:null, img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80", desc:"Đèn mâm ốp trần hiện đại, tiết kiệm điện, ánh sáng dịu nhẹ." },
-  { id:9, category:"mam-op-tran", name:"Đèn Ốp Trần Tròn OT19", price:419000, originalPrice:null, tag:null, img:"https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=400&q=80", desc:"Đèn ốp trần tròn thiết kế gọn, phù hợp phòng ngủ, hành lang." },
   { id:10, category:"quat-tran", name:"Quạt Trần Kết Hợp Đèn Aurora", price:3200000, originalPrice:3800000, tag:"Hot", img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80", desc:"Quạt trần 5 cánh gỗ walnut, tích hợp đèn LED 3 chế độ màu. Điều khiển từ xa." },
   { id:11, category:"quat-tran", name:"Quạt Thông Tầng Cao Cấp", price:5500000, originalPrice:6200000, tag:"Premium", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80", desc:"Quạt thông tầng cao cấp, cánh dài 132cm, mô-tơ DC tiết kiệm điện." },
   { id:12, category:"thiet-bi-dien", name:"Công Tắc Cảm Ứng Thông Minh", price:680000, originalPrice:null, tag:"Smart", img:"https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee?w=400&q=80", desc:"Công tắc cảm ứng WiFi, điều khiển qua app, tương thích mọi thiết bị chiếu sáng." },
+  // Đèn ốp trần pha lê – ảnh, mã, giá từ catalogue 355 Decor Lighting; giá bán = giá catalogue trừ 30%
+  { id:101, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL088L1100", price:26008500, originalPrice:37155000, tag:null, img:"/products/den-op-tran-otpl088l1100.jpg", desc:"Đèn ốp trần pha lê hình chữ nhật. Kích thước L1100 x W700 x H200, LED 3 chế độ màu." },
+  { id:102, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL088T800", price:19313000, originalPrice:27590000, tag:null, img:"/products/den-op-tran-otpl088t800.jpg", desc:"Đèn ốp trần pha lê tròn. Kích thước Ø800 x H200, LED 3 chế độ màu 75W." },
+  { id:103, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL088T1000", price:25462500, originalPrice:36375000, tag:null, img:"/products/den-op-tran-otpl088t1000.jpg", desc:"Đèn ốp trần pha lê tròn. Kích thước Ø1000 x H200, LED 3 chế độ màu 90W." },
+  { id:104, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL088T600", price:10986500, originalPrice:15695000, tag:null, img:"/products/den-op-tran-otpl088t600.jpg", desc:"Đèn ốp trần pha lê tròn. Kích thước Ø600 x H200, LED 3 chế độ màu 45W." },
+  { id:105, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL355", price:75001500, originalPrice:107145000, tag:null, img:"/products/den-op-tran-otpl355.jpg", desc:"Đèn ốp trần pha lê K9 cao cấp, thân inox, dáng vuông nhiều tầng. Kích thước W1600 x H1040, 44 bóng E14 (giá chưa gồm bóng)." },
+  { id:106, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL051", price:12057500, originalPrice:17225000, tag:null, img:"/products/den-op-tran-otpl051.jpg", desc:"Đèn ốp trần cánh hoa. Kích thước Ø600, dùng bóng E14 (giá chưa gồm bóng)." },
+  { id:107, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL578T500", price:12001500, originalPrice:17145000, tag:null, img:"/products/den-op-tran-otpl578t500.jpg", desc:"Đèn ốp trần pha lê tròn. Kích thước Ø500 x H190, 9 bóng E14 (giá chưa gồm bóng)." },
+  { id:108, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL578T280", price:4301500, originalPrice:6145000, tag:null, img:"/products/den-op-tran-otpl578t280.jpg", desc:"Đèn ốp trần pha lê tròn cỡ nhỏ. Kích thước Ø280 x H190, 3 bóng E14 (giá chưa gồm bóng)." },
+  { id:109, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL43T1100", price:23572500, originalPrice:33675000, tag:null, img:"/products/den-op-tran-otpl43t1100.jpg", desc:"Đèn ốp trần pha lê tròn nhiều tầng. Kích thước Ø1120 x H360, 30 bóng E14 (giá chưa gồm bóng)." },
+  { id:110, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL43T900", price:17486000, originalPrice:24980000, tag:null, img:"/products/den-op-tran-otpl43t900.jpg", desc:"Đèn ốp trần pha lê tròn nhiều tầng. Kích thước Ø920 x H360, 20 bóng E14 (giá chưa gồm bóng)." },
+  { id:111, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL44CN", price:12589500, originalPrice:17985000, tag:null, img:"/products/den-op-tran-otpl44cn.jpg", desc:"Đèn ốp trần pha lê hình chữ nhật. Kích thước L950 x W650 x H280, 25 bóng E14 (giá chưa gồm bóng)." },
+  { id:112, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL32", price:19285000, originalPrice:27550000, tag:null, img:"/products/den-op-tran-otpl32.jpg", desc:"Đèn ốp trần pha lê hình chữ nhật. Kích thước L1150 x W800 x H350, 24 bóng E14 (giá chưa gồm bóng)." },
+  { id:113, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL30T1000", price:13751500, originalPrice:19645000, tag:null, img:"/products/den-op-tran-otpl30t1000.jpg", desc:"Đèn ốp trần pha lê kết hợp thuỷ tinh. Kích thước Ø1000, 13 bóng E14 và LED 3 chế độ màu (giá chưa gồm bóng E14)." },
+  { id:114, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL30T800", price:8851500, originalPrice:12645000, tag:null, img:"/products/den-op-tran-otpl30t800.jpg", desc:"Đèn ốp trần pha lê kết hợp thuỷ tinh. Kích thước Ø800, 8 bóng E14 và LED 3 chế độ màu (giá chưa gồm bóng E14)." },
+  { id:115, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL30T600", price:5502000, originalPrice:7860000, tag:null, img:"/products/den-op-tran-otpl30t600.jpg", desc:"Đèn ốp trần pha lê kết hợp thuỷ tinh. Kích thước Ø600, 5 bóng E14 và LED 3 chế độ màu (giá chưa gồm bóng E14)." },
+  { id:116, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL1022T800", price:12057500, originalPrice:17225000, tag:null, img:"/products/den-op-tran-otpl1022t800.jpg", desc:"Đèn ốp trần pha lê K9 cao cấp. Kích thước Ø800, 16 bóng E14 (giá chưa gồm bóng)." },
+  { id:117, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL1022T600", price:9646000, originalPrice:13780000, tag:null, img:"/products/den-op-tran-otpl1022t600.jpg", desc:"Đèn ốp trần pha lê K9 cao cấp. Kích thước Ø600, 10 bóng E14 (giá chưa gồm bóng)." },
+  { id:118, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL8137T1000", price:29463000, originalPrice:42090000, tag:null, img:"/products/den-op-tran-otpl8137t1000.jpg", desc:"Đèn ốp trần pha lê K9 cao cấp. Kích thước Ø1000 x H550, LED 3 chế độ màu." },
+  { id:119, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL8137T800", price:19285000, originalPrice:27550000, tag:null, img:"/products/den-op-tran-otpl8137t800.jpg", desc:"Đèn ốp trần pha lê K9 cao cấp. Kích thước Ø800 x H500, LED 3 chế độ màu 75W." },
+  { id:120, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL8137T600", price:15001000, originalPrice:21430000, tag:null, img:"/products/den-op-tran-otpl8137t600.jpg", desc:"Đèn ốp trần pha lê K9 cao cấp. Kích thước Ø600 x H450, LED 3 chế độ màu." },
 ];
 export const NAV_ITEMS = [
   { label: "TRANG CHỦ", key: "home" },
@@ -70,7 +89,11 @@ export const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-PRODUCTS.forEach(p => { p.slug = slugify(p.name); });
+// Sản phẩm có mã thì tên hiển thị kèm mã, ví dụ "Đèn ốp trần – OTPL088T1000"
+PRODUCTS.forEach(p => {
+  if (p.code) p.name = p.name + " – " + p.code;
+  p.slug = slugify(p.name);
+});
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
 export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he" };

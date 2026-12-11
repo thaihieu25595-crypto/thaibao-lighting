@@ -41,7 +41,7 @@ function ProductCard({ p, onAdd }) {
           onClick={e => { stop(e); onAdd(p); }}>🛒</button>
       </div>
       <div className="shelf-cat">{catLabel(p.category)}</div>
-      <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}{p.code && " – " + p.code}</Link>
+      <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}</Link>
       <div className="shelf-price">
         {off > 0 && <s>{fmt(p.originalPrice)}</s>}
         <b>{fmt(p.price)}</b>
@@ -171,7 +171,7 @@ export default function App({ initialPath = "/" }) {
   const gotoShop = k => navigate(pathFor(k));
   const shopItems = page==="shop" ? PRODUCTS.filter(p=>p.category===cat) : [];
   const searchItems = search ? PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())) : PRODUCTS;
-  const related = product ? PRODUCTS.filter(p=>p.category===product.category&&p.id!==product.id) : [];
+  const related = product ? PRODUCTS.filter(p=>p.category===product.category&&p.id!==product.id).slice(0,8) : [];
   const view = searching ? "search" : page;
 
   return (
