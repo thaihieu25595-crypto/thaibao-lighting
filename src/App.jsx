@@ -1,10 +1,11 @@
 ﻿import { useState, useRef, useEffect, createContext, useContext } from "react";
 import {
   CATALOGUES_TRANG_TRI, CATALOGUES_CHIEU_SANG, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
-  HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, MESSENGER_URL, SITE_URL, CATEGORY_KEYS,
+  HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
   pathFor, productPath, resolveRoute, getMeta,
 } from "./data.js";
 import { css } from "./styles.js";
+import ChatBot from "./ChatBot.jsx";
 
 const NavContext = createContext(() => {});
 const isPlainClick = e => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
@@ -301,9 +302,7 @@ export default function App({ initialPath = "/" }) {
       </footer>
 
       <div className="float-chat">
-        {MESSENGER_URL&&<a className="float-btn float-messenger" href={MESSENGER_URL} {...ext} aria-label="Chat Messenger với Thái Bảo Lighting" title="Chat Messenger, tư vấn và báo giá ngay">
-          <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M18 3C9.7 3 3 9.2 3 16.9c0 4.4 2.2 8.3 5.6 10.8V33l5.1-2.8c1.4.4 2.8.6 4.3.6 8.3 0 15-6.2 15-13.9S26.3 3 18 3zm1.5 18.7-3.8-4.1-7.5 4.1 8.2-8.7 3.9 4.1 7.4-4.1-8.2 8.7z"/></svg>
-        </a>}
+        <ChatBot onNavigate={navigate}/>
         <a className="float-btn float-zalo" href={ZALO_URL} {...ext} aria-label="Chat Zalo với Thái Bảo Lighting" title="Chat Zalo">Zalo</a>
       </div>
 
