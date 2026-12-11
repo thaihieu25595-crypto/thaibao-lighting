@@ -1,8 +1,8 @@
 ﻿import { useState, useRef, useEffect, createContext, useContext } from "react";
 import {
-  CATALOGUES_TRANG_TRI, CATALOGUES_CHIEU_SANG, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
+  CATALOGUES_TRANG_TRI, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
-  pathFor, productPath, resolveRoute, getMeta,
+  pathFor, productPath, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf,
 } from "./data.js";
 import { css } from "./styles.js";
 import ChatBot from "./ChatBot.jsx";
@@ -21,25 +21,371 @@ function Link({ to, children, onClick, ...rest }) {
   );
 }
 
-function ProductCard({ p, showDesc, onAdd }) {
+const discountOf = p => p.originalPrice && p.originalPrice > p.price
+  ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
+
+// Thẻ sản phẩm kiểu kệ hàng: ảnh vuông, nhãn giảm giá, tên, mã, giá bán và giá cũ gạch
+function ProductCard({ p, onAdd }) {
   const navigate = useContext(NavContext);
   const stop = e => e.stopPropagation();
+  const off = discountOf(p);
   return (
-    <div className="prod-card" onClick={() => navigate(productPath(p))}>
-      {p.tag && <div className="prod-tag">{p.tag}</div>}
-      <Link to={productPath(p)} className="prod-link" onClick={stop}>
-        <div className="prod-img"><img src={p.img} alt={p.name} loading="lazy"/></div>
-      </Link>
-      <div className="prod-body">
-        <Link to={productPath(p)} className="prod-link prod-name" onClick={stop}>{p.name}</Link>
-        {showDesc && <div className="prod-desc">{p.desc}</div>}
-        <div className="prod-price"><span className="price-main">{fmt(p.price)}</span>{p.originalPrice && <span className="price-orig">{fmt(p.originalPrice)}</span>}</div>
-        <div className="prod-actions">
-          <button className="btn-cart" onClick={e => { stop(e); onAdd(p); }}>🛒 Giỏ hàng</button>
-          <button className="btn-buy" onClick={e => { stop(e); window.open("tel:" + HOTLINE); }}>Mua ngay</button>
+    <div className="shelf-card" onClick={() => navigate(productPath(p))}>
+      <div className="shelf-img">
+        <Link to={productPath(p)} className="prod-link" onClick={stop}>
+          <img src={p.img} alt={p.name + (p.code ? " " + p.code : "")} loading="lazy" width="800" height="800"/>
+        </Link>
+        {off > 0 && <span className="shelf-off">-{off}%</span>}
+        {p.tag && <span className="shelf-tag">{p.tag}</span>}
+        <button className="shelf-add" aria-label={"Thêm " + p.name + " vào giỏ hàng"} title="Thêm vào giỏ hàng"
+          onClick={e => { stop(e); onAdd(p); }}>🛒</button>
+      </div>
+      <div className="shelf-body">
+        <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{baseName(p)}</Link>
+        {p.code && <div className="shelf-code">Mã: {p.code}</div>}
+        <div className="shelf-price">
+          <b>{fmt(p.price)}</b>
+          {off > 0 && <s>{fmt(p.originalPrice)}</s>}
         </div>
       </div>
     </div>
+  );
+}
+
+const baseName = p => p.code ? p.name.replace(" – " + p.code, "") : p.name;
+const STEP = 24;
+// Nhớ số sản phẩm đang hiện của từng danh mục, để bấm vào sản phẩm rồi quay lại vẫn ở chỗ cũ
+const shownByCat = new Map();
+const sideLabel = k => { const l = catLabel(k); return l.charAt(0) + l.slice(1).toLowerCase(); };
+
+// Trang danh mục dạng kệ hàng: tiêu đề, số kết quả, lưới sản phẩm, danh mục bên cạnh, nút xem thêm
+function ShopPage({ cat, items, onAdd }) {
+  const [count, setCount] = useState(() => shownByCat.get(cat) || STEP);
+  useEffect(() => { setCount(shownByCat.get(cat) || STEP); }, [cat]);
+  const shown = items.slice(0, count);
+  const left = items.length - shown.length;
+  const more = () => { const n = count + STEP; shownByCat.set(cat, n); setCount(n); };
+  return (
+    <div className="section shop">
+      <div className="shop-top">
+        <div className="shop-crumb"><Link to="/">Trang chủ</Link><span>/</span><h1>{catLabel(cat)}</h1></div>
+        <div className="shop-count">{items.length === 0 ? "Chưa có sản phẩm" : items.length + " sản phẩm"}</div>
+      </div>
+      <div className="shop-layout">
+        <div className="shop-main">
+          {items.length === 0 ? <div className="shop-empty">Đang cập nhật sản phẩm...</div> :
+          <div className="shelf-grid">{shown.map(p => <ProductCard key={p.id} p={p} onAdd={onAdd}/>)}</div>}
+          {left > 0 && <div className="shelf-more">
+            <div className="shelf-more-note">Đang xem {shown.length} / {items.length} sản phẩm</div>
+            <button onClick={more}>Xem thêm {Math.min(STEP, left)} sản phẩm</button>
+          </div>}
+        </div>
+        <aside className="shop-side">
+          <div className="shop-side-title">Danh mục sản phẩm</div>
+          <ul>
+            {CATEGORY_KEYS.map(k => (
+              <li key={k}>
+                <Link to={pathFor(k)} className={k === cat ? "on" : ""}>
+                  {sideLabel(k)}<span>({PRODUCTS.filter(p => p.category === k).length})</span>
+                </Link>
+              </li>
+            ))}
+            <li><Link to="/catalogue">Catalogue</Link></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+// Trang chủ: mỗi danh mục một hàng 4 sản phẩm và nút xem tất cả
+function HomeShelves({ onAdd }) {
+  return CATEGORY_KEYS.map(k => {
+    const list = PRODUCTS.filter(p => p.category === k);
+    if (!list.length) return null;
+    return (
+      <div className="section home-shelf" key={k}>
+        <div className="section-header">
+          <h2 className="section-title">{catLabel(k)}</h2>
+          <Link to={pathFor(k)} className="see-all">Xem tất cả {list.length}</Link>
+        </div>
+        <div className="shelf-grid">{list.slice(0, 4).map(p => <ProductCard key={p.id} p={p} onAdd={onAdd}/>)}</div>
+      </div>
+    );
+  });
+}
+
+// Chép chữ vào bộ nhớ tạm, chạy được cả trong trình duyệt của Zalo, Facebook trên điện thoại
+function copyText(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch { ok = false; }
+  if (!ok && navigator.clipboard?.writeText) { navigator.clipboard.writeText(text).catch(() => {}); ok = true; }
+  return ok;
+}
+const PHONE_RE = /^0\d{9}$/;
+const AREAS = ["TP. Hồ Chí Minh (nội thành)", "TP. Hồ Chí Minh (ngoại thành)", "Tỉnh, thành khác"];
+const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí qua Zalo khi xác nhận đơn" : "Chọn khu vực để xem";
+const depositText = (total, code) => {
+  const d = depositOf(total);
+  if (d == null) return "Nhân viên báo số tiền cọc qua Zalo khi xác nhận đơn";
+  const b = DEPOSIT.bank;
+  return fmt(d) + " (" + DEPOSIT.percent + "%)" + (b ? ", chuyển khoản " + b.name + " " + (b.accountDisplay || b.account) + " - " + b.holder + ", nội dung " + code : "");
+};
+// Khối đặt cọc: số tiền cọc 30%, phần còn lại, tài khoản và mã QR của cửa hàng
+function DepositBox({ total, code, notify }) {
+  const d = depositOf(total);
+  const b = DEPOSIT.bank;
+  const copy = (text, label) => notify?.(copyText(text) ? "Đã chép " + label : "Anh/chị giữ ngón tay lên " + label + " để chép");
+  if (d == null) return <div className="co-deposit"><div className="co-note">Nhân viên báo số tiền cọc và cách chuyển khoản qua Zalo khi xác nhận đơn.</div></div>;
+  return (
+    <div className="co-deposit">
+      <div className="co-row"><span>Đặt cọc {DEPOSIT.percent}% giá trị đơn</span><b>{fmt(d)}</b></div>
+      <div className="co-row"><span>Còn lại trả khi nhận hàng</span><span>{fmt(total - d)}</span></div>
+      {b && !code && <div className="co-note">Mã QR và số tài khoản nhận cọc hiện ngay sau khi anh/chị bấm Đặt hàng.</div>}
+      {b && code && <div className="co-bank">
+        {b.qr && <img className="co-qr" src={b.qr} alt={"Mã QR chuyển khoản " + b.name} width="560" height="628" loading="lazy"/>}
+        <div className="co-bank-row"><span>Ngân hàng</span><b>{b.name}</b></div>
+        <div className="co-bank-row"><span>Chủ tài khoản</span><b>{b.holder}</b></div>
+        <div className="co-bank-row"><span>Số tài khoản</span><b>{b.accountDisplay || b.account}</b>
+          <button type="button" className="co-copy" onClick={() => copy(b.account, "số tài khoản")}>Chép</button></div>
+        <div className="co-bank-row"><span>Số tiền cọc</span><b>{fmt(d)}</b>
+          <button type="button" className="co-copy" onClick={() => copy(String(d), "số tiền cọc")}>Chép</button></div>
+        {<div className="co-bank-row"><span>Nội dung</span><b>{code}</b>
+          <button type="button" className="co-copy" onClick={() => copy(code, "nội dung chuyển khoản")}>Chép</button></div>}
+        <div className="co-note">Quét mã bằng app ngân hàng, nhập số tiền cọc và ghi nội dung là mã đơn {code}.</div>
+      </div>}
+    </div>
+  );
+}
+// Ảnh đã chuyển khoản: web không có máy chủ nên ảnh ở lại trên máy khách,
+// khách gửi ảnh qua Zalo (nút Chia sẻ của điện thoại, hoặc tự gửi trong khung chat)
+function ProofPicker({ file, setFile, notify }) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (!file) { setUrl(null); return; }
+    const u = URL.createObjectURL(file); setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [file]);
+  const pick = e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    if (!f.type.startsWith("image/")) { notify?.("Anh/chị chọn file ảnh"); return; }
+    setFile(f);
+  };
+  return (
+    <div className="co-proof">
+      <div className="co-proof-title">Đính kèm ảnh đã chuyển khoản <small>(không bắt buộc)</small></div>
+      {url ? (
+        <div className="co-proof-has">
+          <img src={url} alt="Ảnh đã chuyển khoản"/>
+          <div>
+            <b>Đã chọn ảnh</b>
+            <label className="co-copy">Đổi ảnh<input type="file" accept="image/*" onChange={pick} hidden/></label>
+            <button type="button" className="co-copy" onClick={() => setFile(null)}>Bỏ ảnh</button>
+          </div>
+        </div>
+      ) : (
+        <label className="co-proof-pick">📎 Gửi ảnh đã chuyển khoản
+          <input type="file" accept="image/*" onChange={pick} hidden/></label>
+      )}
+    </div>
+  );
+}
+const orderCode = () => {
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  return "TB" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + z(d.getHours()) + z(d.getMinutes());
+};
+
+// Trang đặt hàng: giỏ hàng, thông tin nhận hàng, giao hàng, thanh toán khi nhận hàng
+function CheckoutPage({ cart, setCart, notify }) {
+  const navigate = useContext(NavContext);
+  const [f, setF] = useState({ name: "", phone: "", address: "", area: "", note: "" });
+  const [err, setErr] = useState({});
+  const [done, setDone] = useState(null);
+  const [proof, setProof] = useState(null);
+  useEffect(() => {
+    // Khách quay lại từ Zalo mà chưa có giỏ mới thì vẫn thấy đơn chưa gửi
+    try {
+      const o = JSON.parse(sessionStorage.getItem("tb-order") || "null");
+      const hasCart = JSON.parse(localStorage.getItem("tb-cart") || "[]").length > 0;
+      if (o && !hasCart) setDone(o); else sessionStorage.removeItem("tb-order");
+    } catch { /* bỏ qua */ }
+  }, []);
+  useEffect(() => {
+    try { if (done) sessionStorage.setItem("tb-order", JSON.stringify(done)); } catch { /* bỏ qua */ }
+  }, [done]);
+  const set = k => e => setF(v => ({ ...v, [k]: e.target.value }));
+  const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const qty = (id, d) => setCart(c => c.map(i => i.id === id ? { ...i, qty: Math.max(1, i.qty + d) } : i));
+
+  const submit = e => {
+    e.preventDefault();
+    const phone = f.phone.replace(/[\s.]/g, "");
+    const er = {};
+    if (!f.name.trim()) er.name = "Nhập họ tên người nhận";
+    if (!PHONE_RE.test(phone)) er.phone = "Số điện thoại gồm 10 số, bắt đầu bằng 0";
+    if (!f.address.trim()) er.address = "Nhập địa chỉ nhận hàng";
+    if (!f.area) er.area = "Chọn khu vực giao hàng";
+    setErr(er);
+    const bad = ["name", "phone", "area", "address"].find(k => er[k]);
+    if (bad) {
+      // Trên điện thoại ô lỗi nằm phía trên, khách không thấy: cuộn tới ô đó và báo rõ
+      const el = document.getElementById("co-" + bad);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus({ preventScroll: true }), 350); }
+      notify("Anh/chị điền đủ thông tin có dấu * rồi bấm Đặt hàng");
+      return;
+    }
+    const code = orderCode();
+    const lines = cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty));
+    const text = ["ĐƠN HÀNG " + code, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
+      "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
+      "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
+      "Đặt cọc: " + depositText(sub, code), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: tôi gửi kèm trong Zalo"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+    setDone({ code, text, phone, total: sub });
+    setCart([]);
+    window.scrollTo(0, 0);
+  };
+
+  // Đặt nhanh: chép danh sách sản phẩm rồi mở Zalo, khách tự nhắn thêm địa chỉ
+  const quickZalo = () => {
+    const t = ["Tôi muốn đặt:", ...cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty)), "Tạm tính: " + fmt(sub)].join("\n");
+    notify(copyText(t) ? "Đã chép danh sách sản phẩm. Dán vào Zalo rồi bấm Gửi" : "Anh/chị nhắn tên sản phẩm cho cửa hàng qua Zalo");
+  };
+
+  // Chép đơn ngay trong lúc khách bấm, rồi để chính đường link mở Zalo (không chờ gì trước khi mở)
+  const sendZalo = () => {
+    const ok = copyText(done.text);
+    setDone(d => ({ ...d, opened: true, copied: ok }));
+    notify(ok ? "Đã chép đơn. Dán vào ô chat Zalo rồi bấm Gửi" : "Chưa chép được, anh/chị chép nội dung đơn bên dưới");
+  };
+  const canShare = !!(proof && navigator.canShare && navigator.canShare({ files: [proof] }));
+  const shareProof = () => {
+    navigator.share({ files: [proof], text: "Ảnh chuyển khoản cọc đơn " + done.code })
+      .catch(() => {});
+  };
+  const copyOnly = () => {
+    const ok = copyText(done.text);
+    if (ok) setDone(d => ({ ...d, copied: true }));
+    notify(ok ? "Đã chép nội dung đơn hàng" : "Anh/chị giữ ngón tay lên nội dung đơn để chép");
+  };
+
+  if (done) return (
+    <div className="co-page">
+      <div className="co-box co-done">
+        <div className="co-warn-icon">!</div>
+        <h1>Đơn {done.code} chưa được gửi</h1>
+        <p className="co-warn">Anh/chị bấm nút Zalo bên dưới, dán đơn vào ô chat với Thái Bảo Lighting rồi bấm <b>Gửi</b>. Cửa hàng chỉ nhận được đơn sau khi anh/chị gửi.</p>
+        <ol className="co-steps">
+          <li>Bấm <b>Chép đơn và mở Zalo</b>, máy tự chép đơn và mở khung chat với cửa hàng</li>
+          <li>Trong Zalo, giữ ngón tay ở ô chat, chọn <b>Dán</b></li>
+          <li>Bấm <b>Gửi</b>, rồi chuyển khoản cọc theo thông tin bên dưới</li>
+          <li>Gửi ảnh đã chuyển khoản vào khung chat Zalo</li>
+          <li>Nhân viên gọi xác nhận đơn và thời gian giao</li>
+        </ol>
+        {done.copied && <div className="co-copied">✓ Đã chép đơn. Trong Zalo, giữ ngón tay ở ô chat, chọn Dán rồi bấm Gửi.</div>}
+        <a className="co-btn co-zalo co-big" href={ZALO_URL} onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Chép đơn và mở Zalo"}</a>
+        <button className="co-btn co-sms" onClick={copyOnly}>📋 Chép nội dung đơn</button>
+        <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
+        <div className="co-label">Đặt cọc để giữ đơn</div>
+        <DepositBox total={done.total} code={done.code} notify={notify}/>
+        <ProofPicker file={proof} setFile={setProof} notify={notify}/>
+        {proof && (canShare
+          ? <><button className="co-btn co-zalo" onClick={shareProof}>📎 Gửi ảnh chuyển khoản qua Zalo</button>
+              <div className="co-note">Bấm nút trên, chọn Zalo rồi chọn Thái Bảo Lighting để gửi ảnh.</div></>
+          : <div className="co-note">Trong khung chat Zalo với cửa hàng, bấm biểu tượng ảnh và gửi ảnh chuyển khoản này.</div>)}
+        <div className="co-label">Nội dung đơn hàng</div>
+        <pre className="co-text">{done.text}</pre>
+        <button className="co-link" onClick={() => { setDone(null); try { sessionStorage.removeItem("tb-order"); } catch { /* bỏ qua */ } navigate("/"); }}>Đã gửi xong, tiếp tục xem sản phẩm →</button>
+      </div>
+    </div>
+  );
+
+  if (!cart.length) return (
+    <div className="co-page">
+      <div className="co-box co-empty">
+        <div style={{ fontSize: 46 }}>🛒</div>
+        <h1>Giỏ hàng đang trống</h1>
+        <p>Anh/chị chọn sản phẩm rồi bấm "Mua ngay" hoặc "Thêm vào giỏ" để đặt hàng.</p>
+        <Link to="/den-trang-tri" className="co-btn co-main">Xem đèn trang trí</Link>
+      </div>
+    </div>
+  );
+
+  return (
+    <form className="co-page co-grid" onSubmit={submit} noValidate>
+      <div className="co-col">
+        <h1 className="co-title">Đặt hàng</h1>
+        <div className="co-box co-how">
+          <b>Đặt hàng qua Zalo trong 2 bước</b>
+          <ol><li>Điền thông tin nhận hàng bên dưới rồi bấm <b>Đặt hàng</b></li>
+            <li>Bấm <b>Chép đơn và mở Zalo</b>, dán đơn vào ô chat rồi bấm <b>Gửi</b></li></ol>
+          <a className="co-btn co-zalo" href={ZALO_URL} onClick={quickZalo}>💬 Hoặc nhắn Zalo đặt nhanh, không cần điền</a>
+        </div>
+        <div className="co-box">
+          <h2>Sản phẩm ({cart.reduce((s, i) => s + i.qty, 0)})</h2>
+          {cart.map(i => (
+            <div className="co-item" key={i.id}>
+              <img src={i.img} alt={i.name} width="64" height="64"/>
+              <div className="co-item-info">
+                <Link to={productPath(i)} className="co-item-name">{i.name}</Link>
+                <div className="co-item-price">{fmt(i.price)}</div>
+                <div className="co-qty">
+                  <button type="button" className="qbtn" onClick={() => qty(i.id, -1)} aria-label="Bớt 1">−</button>
+                  <span className="qnum">{i.qty}</span>
+                  <button type="button" className="qbtn" onClick={() => qty(i.id, 1)} aria-label="Thêm 1">+</button>
+                  <button type="button" className="rem-btn" onClick={() => setCart(c => c.filter(x => x.id !== i.id))} aria-label={"Bỏ " + i.name}>🗑</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="co-box">
+          <h2>Thông tin nhận hàng</h2>
+          <label className="co-field"><span>Họ và tên *</span>
+            <input id="co-name" value={f.name} onChange={set("name")} autoComplete="name"/>{err.name && <em>{err.name}</em>}</label>
+          <label className="co-field"><span>Số điện thoại *</span>
+            <input id="co-phone" value={f.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="VD: 0912345678"/>{err.phone && <em>{err.phone}</em>}</label>
+          <label className="co-field"><span>Khu vực giao hàng *</span>
+            <select id="co-area" value={f.area} onChange={set("area")}>
+              <option value="">Chọn khu vực</option>
+              {AREAS.map(a => <option key={a}>{a}</option>)}
+            </select>{err.area && <em>{err.area}</em>}</label>
+          <label className="co-field"><span>Địa chỉ nhận hàng *</span>
+            <input id="co-address" value={f.address} onChange={set("address")} autoComplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện"/>{err.address && <em>{err.address}</em>}</label>
+          <label className="co-field"><span>Ghi chú</span>
+            <textarea value={f.note} onChange={set("note")} placeholder="Thời gian nhận hàng, cần lắp đặt, xuất hóa đơn..."/></label>
+        </div>
+        <div className="co-box">
+          <h2>Thanh toán</h2>
+          <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Đặt cọc, phần còn lại trả khi nhận hàng</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
+          <DepositBox total={sub} notify={notify}/>
+          <ProofPicker file={proof} setFile={setProof} notify={notify}/>
+        </div>
+      </div>
+      <div className="co-col co-side">
+        <div className="co-box co-sum">
+          <h2>Tóm tắt đơn hàng</h2>
+          <div className="co-row"><span>Tạm tính</span><span>{fmt(sub)}</span></div>
+          <div className="co-row"><span>Vận chuyển</span><span>{shipText(f.area)}</span></div>
+          <div className="co-row co-total"><span>Tổng cộng</span><b>{fmt(sub)}</b></div>
+          <div className="co-row"><span>Đặt cọc</span><span>{depositOf(sub) == null ? "Báo qua Zalo" : fmt(depositOf(sub))}</span></div>
+          {f.area && f.area !== AREAS[0] && <div className="co-note">Phí giao ngoài nội thành TP. Hồ Chí Minh được báo qua Zalo và cộng thêm khi xác nhận đơn.</div>}
+          <button type="submit" className="co-btn co-main">Đặt hàng</button>
+          <div className="co-note">Cần tư vấn trước? <a href={ZALO_URL} {...ext}>Chat Zalo</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>
+        </div>
+      </div>
+      <div className="co-bar"><div><small>Tổng cộng</small><b>{fmt(sub)}</b></div><button type="submit" className="co-btn co-main">Đặt hàng</button></div>
+    </form>
   );
 }
 
@@ -59,6 +405,7 @@ function applyHead(route) {
   set('meta[property="og:url"]', "content", url);
 }
 
+const scrollByPath = new Map();
 const catLabel = k => NAV_ITEMS.find(n => n.key === k)?.label || "Sản phẩm";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -77,6 +424,21 @@ export default function App({ initialPath = "/" }) {
   const [search, setSearch] = useState("");
   const [searching, setSearching] = useState(false);
   const timer = useRef(null);
+  const cartLoaded = useRef(false);
+
+  // Giữ giỏ hàng khi khách tải lại trang
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("tb-cart") || "[]");
+      const list = saved.map(s => { const p = PRODUCTS.find(x => x.id === s.id); return p && s.qty > 0 ? { ...p, qty: s.qty } : null; }).filter(Boolean);
+      if (list.length) setCart(list);
+    } catch { /* bỏ qua */ }
+    cartLoaded.current = true;
+  }, []);
+  useEffect(() => {
+    if (!cartLoaded.current) return;
+    try { localStorage.setItem("tb-cart", JSON.stringify(cart.map(i => ({ id: i.id, qty: i.qty })))); } catch { /* bỏ qua */ }
+  }, [cart]);
   const firstRender = useRef(true);
 
   useEffect(() => {
@@ -85,10 +447,22 @@ export default function App({ initialPath = "/" }) {
   }, []);
 
   useEffect(() => {
-    const onPop = () => { setPath(window.location.pathname); setSearching(false); };
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const onPop = () => {
+      const to = window.location.pathname;
+      setPath(to); setSearching(false);
+      const y = scrollByPath.get(to) || 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    const el = document.querySelector(".nav-item.active");
+    const bar = el?.parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2;
+  }, [path, searching]);
 
   useEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
@@ -99,6 +473,7 @@ export default function App({ initialPath = "/" }) {
     setSearching(false);
     setDqty(1);
     if (to !== path) {
+      scrollByPath.set(path, window.scrollY);
       window.history.pushState(null, "", to);
       setPath(to);
     }
@@ -106,6 +481,10 @@ export default function App({ initialPath = "/" }) {
   };
 
   const showToast = msg => { setToast(msg); clearTimeout(timer.current); timer.current = setTimeout(() => setToast(null), 2800); };
+  const buyNow = (p, qty=1) => {
+    setCart(prev => prev.some(i=>i.id===p.id) ? prev : [...prev,{...p,qty}]);
+    navigate(PAGE_PATHS.checkout);
+  };
   const addCart = (p, qty=1) => {
     setCart(prev => { const ex=prev.find(i=>i.id===p.id); if(ex) return prev.map(i=>i.id===p.id?{...i,qty:i.qty+qty}:i); return [...prev,{...p,qty}]; });
     showToast("Đã thêm vào giỏ hàng");
@@ -115,7 +494,7 @@ export default function App({ initialPath = "/" }) {
   const gotoShop = k => navigate(pathFor(k));
   const shopItems = page==="shop" ? PRODUCTS.filter(p=>p.category===cat) : [];
   const searchItems = search ? PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())) : PRODUCTS;
-  const related = product ? PRODUCTS.filter(p=>p.category===product.category&&p.id!==product.id) : [];
+  const related = product ? PRODUCTS.filter(p=>p.category===product.category&&p.id!==product.id).slice(0,8) : [];
   const view = searching ? "search" : page;
 
   return (
@@ -139,9 +518,9 @@ export default function App({ initialPath = "/" }) {
             onKeyDown={e=>e.key==="Enter"&&search&&setSearching(true)}/>
           <button className="search-btn" aria-label="Tìm kiếm" onClick={()=>search&&setSearching(true)}>🔍</button>
         </div>
-        <a href={"tel:"+HOTLINE} className="hotline-btn">📞 HOTLINE: {HOTLINE_DISPLAY}</a>
-        <button className="cart-btn" onClick={()=>setCartOpen(true)}>
-          🛒 Giỏ hàng{items>0&&<span className="cart-badge">{items}</span>}
+        <a href={"tel:"+HOTLINE} className="hotline-btn" aria-label={"Gọi hotline "+HOTLINE_DISPLAY}>📞<span className="hb-text"> HOTLINE: {HOTLINE_DISPLAY}</span></a>
+        <button className="cart-btn" aria-label="Giỏ hàng" onClick={()=>setCartOpen(true)}>
+          🛒<span className="hb-text"> Giỏ hàng</span>{items>0&&<span className="cart-badge">{items}</span>}
         </button>
       </header>
       <nav className="navbar">
@@ -179,6 +558,7 @@ export default function App({ initialPath = "/" }) {
           <div className="benefit-item"><span style={{fontSize:36}}>🎁</span><div className="benefit-text"><strong>CHIẾT KHẤU CAO CHO ĐẠI LÝ</strong><span>Liên hệ để được báo giá tốt nhất</span></div></div>
           <div className="benefit-item"><span style={{fontSize:36}}>🎧</span><div className="benefit-text"><strong>HỖ TRỢ KHÁCH HÀNG NHIỆT TÌNH</strong><span>Tư vấn 8:00 – 20:00 mỗi ngày</span></div></div>
         </div>
+        <HomeShelves onAdd={addCart}/>
         <div className="section">
           <div className="section-header"><h2 className="section-title">📖 CATALOGUE ĐÈN TRANG TRÍ</h2><Link to="/catalogue" className="see-all">Xem tất cả</Link></div>
           <div className="cat-grid">
@@ -195,23 +575,19 @@ export default function App({ initialPath = "/" }) {
       {view==="search"&&<div className="section">
         <div className="section-header"><h2 className="section-title">Kết quả: "{search}"</h2></div>
         {searchItems.length===0?<div style={{textAlign:"center",padding:"50px",color:"var(--muted)"}}>Không tìm thấy sản phẩm phù hợp</div>:
-        <div className="prod-grid">{searchItems.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>}
+        <div className="shelf-grid">{searchItems.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>}
       </div>}
 
-      {view==="shop"&&<div className="section">
-        <div className="section-header"><h1 className="section-title">{catLabel(cat)}</h1><span style={{fontSize:13,color:"var(--muted)"}}>({shopItems.length} sản phẩm)</span></div>
-        {shopItems.length===0?<div style={{textAlign:"center",padding:"50px",color:"var(--muted)"}}>Đang cập nhật sản phẩm...</div>:
-        <div className="prod-grid">{shopItems.map(p=><ProductCard key={p.id} p={p} showDesc onAdd={addCart}/>)}</div>}
-      </div>}
+      {view==="shop"&&<ShopPage cat={cat} items={shopItems} onAdd={addCart}/>}
 
       {view==="product"&&<div className="product-page">
         <div className="breadcrumb"><Link to="/">Trang chủ</Link> › <Link to={pathFor(product.category)}>{catLabel(product.category)}</Link> › {product.name}</div>
         <div className="product-card">
           <div className="modal-grid">
-            <div className="modal-img"><img src={product.img} alt={product.name}/></div>
+            <div className="modal-img"><img src={product.img} alt={product.name+(product.code?" "+product.code:"")} width="800" height="800"/></div>
             <div className="modal-info">
               {product.tag&&<div className="modal-tag">{product.tag}</div>}
-              <h1 className="modal-name">{product.name}</h1>
+              <h1 className="modal-name">{baseName(product)}{product.code&&<span className="modal-code">Mã: {product.code}</span>}</h1>
               <div className="modal-price"><span className="mn">{fmt(product.price)}</span>{product.originalPrice&&<span className="mo">{fmt(product.originalPrice)}</span>}</div>
               <p className="modal-desc">{product.desc}</p>
               <div className="modal-qty">
@@ -220,31 +596,36 @@ export default function App({ initialPath = "/" }) {
                 <span className="qnum">{dqty}</span>
                 <button className="qbtn" onClick={()=>setDqty(q=>q+1)}>+</button>
               </div>
-              <button className="modal-add" onClick={()=>addCart(product,dqty)}>🛒 Thêm vào giỏ hàng</button>
+              <div className="buy-btns">
+                <button className="modal-add" onClick={()=>addCart(product,dqty)}>🛒 Thêm vào giỏ</button>
+                <button className="modal-buy" onClick={()=>buyNow(product,dqty)}>Mua ngay</button>
+              </div>
               <a className="btn-zalo" href={ZALO_URL} {...ext}>💬 Chat Zalo để được tư vấn</a>
               <div className="modal-contact">Hoặc gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> để đặt hàng</div>
             </div>
           </div>
         </div>
+        <div className="buy-bar">
+          <div className="buy-bar-price"><b>{fmt(product.price)}</b>{product.originalPrice&&<s>{fmt(product.originalPrice)}</s>}</div>
+          <button className="buy-bar-add" aria-label="Thêm vào giỏ hàng" onClick={()=>addCart(product,dqty)}>🛒</button>
+          <button className="buy-bar-buy" onClick={()=>buyNow(product,dqty)}>Mua ngay</button>
+        </div>
         {related.length>0&&<>
           <div className="section-header"><h2 className="section-title">Sản phẩm cùng loại</h2></div>
-          <div className="prod-grid">{related.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>
+          <div className="shelf-grid">{related.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>
         </>}
       </div>}
 
+      {view==="checkout"&&<CheckoutPage cart={cart} setCart={setCart} notify={showToast}/>}
+
       {view==="catalogue"&&<div style={{padding:"24px 20px"}}>
         <div className="section-header" style={{marginBottom:20}}><h1 className="section-title">📚 CATALOGUE ĐÈN TRANG TRÍ</h1></div>
-        <div className="cat-grid" style={{marginBottom:32}}>
+        <div className="cat-grid">
           {CATALOGUES_TRANG_TRI.map((c,i)=>(
             <div className="cat-card" key={i}><div className="cat-card-img"><img src={c.img} alt={c.name} loading="lazy"/></div>
             <div className="cat-card-body"><div className="cat-card-name">{c.name}</div><button className="cat-card-btn">📥 XEM / TẢI CATALOGUE</button></div></div>
           ))}
         </div>
-        <div className="section-header" style={{marginBottom:20}}><h2 className="section-title">💡 CATALOGUE CHIẾU SÁNG</h2></div>
-        <div className="cat-grid">{CATALOGUES_CHIEU_SANG.map((c,i)=>(
-          <div className="cat-card" key={i} onClick={()=>c.pdf&&c.pdf!=="#"&&setPdfViewer(c)}><div className="cat-card-img"><img src={c.img} alt={c.name} loading="lazy"/></div>
-          <div className="cat-card-body"><div className="cat-card-name">{c.name}</div><button className="cat-card-btn">📖 XEM CATALOGUE</button></div></div>
-        ))}</div>
       </div>}
 
       {view==="about"&&<div className="about-page">
@@ -298,7 +679,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-bottom">© 2025 Thái Bảo Lighting. All rights reserved.</div>
       </footer>
 
-      <div className="float-chat">
+      <div className={"float-chat"+(view==="product"||view==="checkout"?" lift":"")}>
         <ChatBot onNavigate={navigate}/>
         <a className="float-btn float-zalo" href={ZALO_URL} {...ext} aria-label="Chat Zalo với Thái Bảo Lighting" title="Chat Zalo">Zalo</a>
       </div>
@@ -327,7 +708,7 @@ export default function App({ initialPath = "/" }) {
             <div className="cart-row"><span>Vận chuyển</span><span>Miễn phí nội thành TP. HCM</span></div>
             <div className="cart-row total"><span>Tổng cộng</span><span className="val">{fmt(sub)}</span></div>
             <div className="cart-ship-note">Giao đi tỉnh: nhân viên báo phí vận chuyển qua Zalo khi xác nhận đơn.</div>
-            <button className="btn-checkout" style={{marginTop:14}} onClick={()=>window.open("tel:"+HOTLINE)}>ĐẶT HÀNG: {HOTLINE_DISPLAY}</button>
+            <button className="btn-checkout" style={{marginTop:14}} onClick={()=>{setCartOpen(false);navigate(PAGE_PATHS.checkout);}}>TIẾN HÀNH ĐẶT HÀNG</button>
             <a className="btn-zalo" style={{marginTop:0,marginBottom:9}} href={ZALO_URL} {...ext}>💬 GỬI ĐƠN QUA ZALO</a>
             <button className="btn-continue" onClick={()=>setCartOpen(false)}>← Tiếp tục mua sắm</button>
           </div>}
