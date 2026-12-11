@@ -1,6 +1,6 @@
 ﻿import { useState, useRef, useEffect, createContext, useContext } from "react";
 import {
-  CATALOGUES_TRANG_TRI, CATALOGUES_CHIEU_SANG, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
+  CATALOGUES_TRANG_TRI, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
   pathFor, productPath, resolveRoute, getMeta,
 } from "./data.js";
@@ -286,17 +286,12 @@ export default function App({ initialPath = "/" }) {
 
       {view==="catalogue"&&<div style={{padding:"24px 20px"}}>
         <div className="section-header" style={{marginBottom:20}}><h1 className="section-title">📚 CATALOGUE ĐÈN TRANG TRÍ</h1></div>
-        <div className="cat-grid" style={{marginBottom:32}}>
+        <div className="cat-grid">
           {CATALOGUES_TRANG_TRI.map((c,i)=>(
             <div className="cat-card" key={i}><div className="cat-card-img"><img src={c.img} alt={c.name} loading="lazy"/></div>
             <div className="cat-card-body"><div className="cat-card-name">{c.name}</div><button className="cat-card-btn">📥 XEM / TẢI CATALOGUE</button></div></div>
           ))}
         </div>
-        <div className="section-header" style={{marginBottom:20}}><h2 className="section-title">💡 CATALOGUE CHIẾU SÁNG</h2></div>
-        <div className="cat-grid">{CATALOGUES_CHIEU_SANG.map((c,i)=>(
-          <div className="cat-card" key={i} onClick={()=>c.pdf&&c.pdf!=="#"&&setPdfViewer(c)}><div className="cat-card-img"><img src={c.img} alt={c.name} loading="lazy"/></div>
-          <div className="cat-card-body"><div className="cat-card-name">{c.name}</div><button className="cat-card-btn">📖 XEM CATALOGUE</button></div></div>
-        ))}</div>
       </div>}
 
       {view==="about"&&<div className="about-page">

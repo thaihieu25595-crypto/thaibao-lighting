@@ -10,14 +10,6 @@ export const CATALOGUES_TRANG_TRI = [
   { name: "PTH LIGHTING HOME 2026", img: "/catalogue/pth_lighting.jpg", pdf: "1RmSDNgPrO5p1C2C3YVkchFjCTddrSMkO" },
   { name: "CTL-VIRGO LIGHTING 2024", img: "/catalogue/ctl-virgo_20.jpg", pdf: "1XngZt99pMG6_AfBPB3EIIMcSJ5Kdp6dE" },
 ];
-export const CATALOGUES_CHIEU_SANG = [
-  { name: "PANASONIC", img: "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=300&q=80" },
-  { name: "GS LIGHTING", img: "https://images.unsplash.com/photo-1513506003901-1e6a35f09b15?w=300&q=80" },
-  { name: "VINALED LIGHTING", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=80" },
-  { name: "PHILIPS", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" },
-  { name: "RẠNG ĐÔNG", img: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=300&q=80" },
-  { name: "DUHAL LIGHTING", img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80" },
-];
 export const PRODUCTS = [
   // Đèn ốp trần – ảnh, mã, giá từ catalogue 355 Decor Lighting (20 mẫu đầu); giá bán = giá catalogue x 70%, làm tròn xuống 10.000₫
   { id:101, category:"mam-op-tran", name:"Đèn ốp trần", code:"OTPL088L1100", price:26000000, originalPrice:37155000, tag:null, img:"/products/den-op-tran-otpl088l1100.jpg", desc:"Đèn ốp trần pha lê hình chữ nhật. Kích thước L1100 x W700 x H200, LED 3 chế độ màu." },

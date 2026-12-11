@@ -1,7 +1,7 @@
 // Dữ liệu và câu trả lời có sẵn cho trợ lý chat.
 // Dùng chung cho khung chat (trình duyệt) và hàm /api/chat (máy chủ Vercel).
 import {
-  PRODUCTS, NAV_ITEMS, CATALOGUES_TRANG_TRI, CATALOGUES_CHIEU_SANG, fmt, slugify,
+  PRODUCTS, NAV_ITEMS, CATALOGUES_TRANG_TRI, fmt, slugify,
   HOTLINE_DISPLAY, SITE_NAME, SITE_URL, productPath,
 } from "./data.js";
 
@@ -21,7 +21,7 @@ export function buildSystemPrompt() {
     (p.originalPrice ? ` (giá gốc ${fmt(p.originalPrice)})` : "") +
     ` | ${p.desc} | trang: ${SITE_URL}${productPath(p)}`
   ).join("\n");
-  const brands = [...CATALOGUES_TRANG_TRI, ...CATALOGUES_CHIEU_SANG].map(c => c.name).join(", ");
+  const brands = CATALOGUES_TRANG_TRI.map(c => c.name).join(", ");
   return `Bạn là trợ lý tư vấn của cửa hàng ${SITE_NAME} (website ${SITE_URL}), chuyên đèn trang trí, đèn chùm, đèn thả, đèn mâm ốp trần, quạt trần đèn, quạt thông tầng và thiết bị điện dân dụng.
 
 CÁCH NÓI
