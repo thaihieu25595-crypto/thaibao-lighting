@@ -394,4 +394,7 @@ a{color:inherit;}
 .co-warn{background:#FFF7E6;border:1px solid #F5C26B;border-radius:8px;padding:12px;color:#7a4a00!important;text-align:left;}
 .co-steps{text-align:left;font-size:14px;line-height:1.7;margin:12px 0 4px 20px;color:var(--text);}
 .co-big{font-size:16px;padding:16px;}
+.co-deposit{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;text-align:left;}
+.co-deposit .co-row b{color:var(--red);}
+.co-bank{background:#f3f8fd;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.8;}
 `;

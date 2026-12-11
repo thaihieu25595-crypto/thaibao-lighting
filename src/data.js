@@ -267,6 +267,16 @@ export const SITE_NAME = "Thái Bảo Lighting";
 export const HOTLINE = "0935351095";
 export const HOTLINE_DISPLAY = "0935 351 095";
 export const ZALO_URL = "https://zalo.me/" + HOTLINE;
+// Đặt cọc khi đặt hàng. Chờ anh cho quy định và tài khoản rồi điền vào đây.
+// percent: phần trăm cọc trên tổng đơn (ví dụ 30), min: số tiền cọc tối thiểu (ví dụ 500000)
+// bank: { name: "Tên ngân hàng", account: "Số tài khoản", holder: "Chủ tài khoản" }
+// Để null thì trang đặt hàng ghi "nhân viên báo số tiền cọc qua Zalo".
+export const DEPOSIT = { percent: null, min: null, bank: null };
+export const depositOf = total => {
+  if (!DEPOSIT.percent) return null;
+  const v = Math.ceil(total * DEPOSIT.percent / 100 / 1000) * 1000;
+  return Math.min(total, Math.max(v, DEPOSIT.min || 0));
+};
 // Điền link fanpage vào đây. Để trống thì nút Facebook được ẩn đi.
 export const FACEBOOK_URL = "https://www.facebook.com/ThietBiChieuSangThaiBao";
 // Link mở Messenger của fanpage (AI của Meta trả lời khách), tự lấy từ FACEBOOK_URL

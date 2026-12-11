@@ -2,7 +2,7 @@
 import {
   CATALOGUES_TRANG_TRI, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
-  pathFor, productPath, resolveRoute, getMeta, PAGE_PATHS,
+  pathFor, productPath, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf,
 } from "./data.js";
 import { css } from "./styles.js";
 import ChatBot from "./ChatBot.jsx";
@@ -118,6 +118,27 @@ function HomeShelves({ onAdd }) {
 const PHONE_RE = /^0\d{9}$/;
 const AREAS = ["TP. Hồ Chí Minh (nội thành)", "TP. Hồ Chí Minh (ngoại thành)", "Tỉnh, thành khác"];
 const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí qua Zalo khi xác nhận đơn" : "Chọn khu vực để xem";
+const depositText = (total, code) => {
+  const d = depositOf(total);
+  if (d == null) return "Nhân viên báo số tiền cọc qua Zalo khi xác nhận đơn";
+  return fmt(d) + (DEPOSIT.bank ? " chuyển khoản " + DEPOSIT.bank.name + " " + DEPOSIT.bank.account + " (" + DEPOSIT.bank.holder + "), nội dung " + code : "");
+};
+// Khối đặt cọc: số tiền và cách chuyển, hoặc lời báo nhân viên sẽ gửi qua Zalo
+function DepositBox({ total, code }) {
+  const d = depositOf(total);
+  return (
+    <div className="co-deposit">
+      <div className="co-row"><span>Đặt cọc</span><b>{d == null ? "Báo qua Zalo" : fmt(d)}</b></div>
+      {d != null && <div className="co-row"><span>Còn lại khi nhận hàng</span><span>{fmt(total - d)}</span></div>}
+      {d != null && DEPOSIT.bank ? <div className="co-bank">
+        <div>Ngân hàng: <b>{DEPOSIT.bank.name}</b></div>
+        <div>Số tài khoản: <b>{DEPOSIT.bank.account}</b></div>
+        <div>Chủ tài khoản: <b>{DEPOSIT.bank.holder}</b></div>
+        {code && <div>Nội dung chuyển khoản: <b>{code}</b></div>}
+      </div> : <div className="co-note">{d == null ? "Đơn được giữ sau khi đặt cọc. Nhân viên báo số tiền cọc và cách chuyển khoản qua Zalo khi xác nhận đơn." : "Nhân viên gửi thông tin chuyển khoản cọc qua Zalo khi xác nhận đơn."}</div>}
+    </div>
+  );
+}
 const orderCode = () => {
   const d = new Date(), z = n => String(n).padStart(2, "0");
   return "TB" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + z(d.getHours()) + z(d.getMinutes());
@@ -159,7 +180,7 @@ function CheckoutPage({ cart, setCart, notify }) {
     const text = ["ĐƠN HÀNG " + code, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
-      "Thanh toán: tiền mặt khi nhận hàng (COD)", ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+      "Đặt cọc: " + depositText(sub, code), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
     setDone({ code, text, phone, total: sub });
     setCart([]);
     window.scrollTo(0, 0);
@@ -191,6 +212,8 @@ function CheckoutPage({ cart, setCart, notify }) {
         <button className="co-btn co-zalo co-big" onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Gửi đơn qua Zalo"}</button>
         <button className="co-btn co-sms" onClick={copyOnly}>📋 Chép nội dung đơn</button>
         <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
+        <div className="co-label">Đặt cọc</div>
+        <DepositBox total={done.total} code={done.code}/>
         <div className="co-label">Nội dung đơn hàng</div>
         <pre className="co-text">{done.text}</pre>
         <button className="co-link" onClick={() => { setDone(null); try { sessionStorage.removeItem("tb-order"); } catch { /* bỏ qua */ } navigate("/"); }}>Đã gửi xong, tiếp tục xem sản phẩm →</button>
@@ -249,7 +272,8 @@ function CheckoutPage({ cart, setCart, notify }) {
         </div>
         <div className="co-box">
           <h2>Thanh toán</h2>
-          <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Tiền mặt khi nhận hàng (COD)</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
+          <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Đặt cọc, phần còn lại trả khi nhận hàng</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
+          <DepositBox total={sub}/>
         </div>
       </div>
       <div className="co-col co-side">
@@ -258,6 +282,7 @@ function CheckoutPage({ cart, setCart, notify }) {
           <div className="co-row"><span>Tạm tính</span><span>{fmt(sub)}</span></div>
           <div className="co-row"><span>Vận chuyển</span><span>{shipText(f.area)}</span></div>
           <div className="co-row co-total"><span>Tổng cộng</span><b>{fmt(sub)}</b></div>
+          <div className="co-row"><span>Đặt cọc</span><span>{depositOf(sub) == null ? "Báo qua Zalo" : fmt(depositOf(sub))}</span></div>
           {f.area && f.area !== AREAS[0] && <div className="co-note">Phí giao ngoài nội thành TP. Hồ Chí Minh được báo qua Zalo và cộng thêm khi xác nhận đơn.</div>}
           <button type="submit" className="co-btn co-main">Đặt hàng</button>
           <div className="co-note">Cần tư vấn trước? <a href={ZALO_URL} {...ext}>Chat Zalo</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>
