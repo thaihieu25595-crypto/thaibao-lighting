@@ -1,0 +1,152 @@
+export const CATALOGUES_TRANG_TRI = [
+  { name: "ĐÈN TRANG TRÍ ANDORA LIGHT 2025", img: "/catalogue/andora.jpg", pdf: "1e9CwAhTaAWgy-EWe9vnnR4y802OB4CYU" },
+  { name: "ĐÈN TRANG TRÍ VERONIA LIGHTING 2026", img: "/catalogue/veronia.jpg", pdf: "15zo5zQPDJcH9RIFCtA9x4ATTsGM9lwk6" },
+  { name: "ĐÈN TRANG TRÍ 355 LIGHTING", img: "/catalogue/355.jpg", pdf: "1ErboZhxxQZORl_D53oyYq5roroEG33SL" },
+  { name: "ĐÈN TRANG TRÍ HUFA LIGHTING", img: "/catalogue/hufa.jpg", pdf: "1GExOEbMzQ5kL4CHBPSCuZL6KPOEZgTp6" },
+  { name: "ĐÈN TRANG TRÍ SLISTER A 2024", img: "/catalogue/slister.jpg", pdf: "1XXHxGtK8tIIbNSZRucvxhdnyEboLJ8Bq" },
+  { name: "ĐÈN TRANG TRÍ 79 LIGHTING 2025", img: "/catalogue/79light.jpg", pdf: "1p65Yj7dxLoAek-MHQyfCGFtPKEWJEMT_" },
+  { name: "QUẠT TRẦN QVIFA FAN 2026", img: "/catalogue/qvifa.jpg", pdf: "1utRhIdN947migF7L_5O1Q6ljIKbutABK" },
+  { name: "ĐÈN TRANG TRÍ SANO LIGHTING", img: "/catalogue/sano.jpg", pdf: "1Z2FFPv7fMTP_qE4R64qBaTOrOgjNqz0P" },
+  { name: "PTH LIGHTING HOME 2026", img: "/catalogue/pth_lighting.jpg", pdf: "1RmSDNgPrO5p1C2C3YVkchFjCTddrSMkO" },
+  { name: "CTL-VIRGO LIGHTING 2024", img: "/catalogue/ctl-virgo_20.jpg", pdf: "1XngZt99pMG6_AfBPB3EIIMcSJ5Kdp6dE" },
+];
+export const CATALOGUES_CHIEU_SANG = [
+  { name: "PANASONIC", img: "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=300&q=80" },
+  { name: "GS LIGHTING", img: "https://images.unsplash.com/photo-1513506003901-1e6a35f09b15?w=300&q=80" },
+  { name: "VINALED LIGHTING", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=80" },
+  { name: "PHILIPS", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" },
+  { name: "RẠNG ĐÔNG", img: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=300&q=80" },
+  { name: "DUHAL LIGHTING", img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80" },
+];
+export const PRODUCTS = [
+  { id:1, category:"den-trang-tri", name:"Đèn Chùm Pha Lê Crystal", price:4850000, originalPrice:6200000, tag:"Bán chạy", img:"https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=400&q=80", desc:"Đèn chùm pha lê cao cấp phong cách cổ điển, toả sáng 360° với 48 bóng LED." },
+  { id:2, category:"den-trang-tri", name:"Đèn Chùm Cổ Điển Luxury", price:1250000, originalPrice:null, tag:"Mới", img:"https://images.unsplash.com/photo-1513506003901-1e6a35f09b15?w=400&q=80", desc:"Đèn thả trần phong cách Bắc Âu tối giản, khung kim loại mạ vàng." },
+  { id:3, category:"den-trang-tri", name:"Đèn Chùm Thông Tầng", price:12500000, originalPrice:15000000, tag:"Premium", img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80", desc:"Đèn thông tầng đặc biệt cho không gian cao tầng. Chuỗi pha lê dài 3–6m." },
+  { id:4, category:"den-trang-tri", name:"Đèn Chùm Hoa Lily 8 Tay", price:2099000, originalPrice:2500000, tag:"Hot", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80", desc:"Đèn chùm hoa lily 8 tay sang trọng, phù hợp phòng khách, sảnh khách sạn." },
+  { id:5, category:"den-tha", name:"Đèn Thả Nordic Tối Giản", price:860000, originalPrice:null, tag:null, img:"https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee?w=400&q=80", desc:"Đèn thả Nordic tối giản, chất liệu kim loại sơn tĩnh điện bền đẹp." },
+  { id:6, category:"den-tha", name:"Đèn Thả Giếng Trời", price:4500000, originalPrice:5200000, tag:null, img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80", desc:"Đèn thả giếng trời kích thước lớn, phù hợp biệt thự, nhà phố cao cấp." },
+  { id:7, category:"den-tha", name:"Đèn Thả Decor Gold", price:2625000, originalPrice:3000000, tag:null, img:"https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400&q=80", desc:"Đèn thả decor mạ vàng cao cấp, điểm nhấn cho phòng ăn sang trọng." },
+  { id:8, category:"mam-op-tran", name:"Đèn Mâm Hiện Đại MHĐ17", price:803000, originalPrice:null, tag:null, img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80", desc:"Đèn mâm ốp trần hiện đại, tiết kiệm điện, ánh sáng dịu nhẹ." },
+  { id:9, category:"mam-op-tran", name:"Đèn Ốp Trần Tròn OT19", price:419000, originalPrice:null, tag:null, img:"https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=400&q=80", desc:"Đèn ốp trần tròn thiết kế gọn, phù hợp phòng ngủ, hành lang." },
+  { id:10, category:"quat-tran", name:"Quạt Trần Kết Hợp Đèn Aurora", price:3200000, originalPrice:3800000, tag:"Hot", img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80", desc:"Quạt trần 5 cánh gỗ walnut, tích hợp đèn LED 3 chế độ màu. Điều khiển từ xa." },
+  { id:11, category:"quat-tran", name:"Quạt Thông Tầng Cao Cấp", price:5500000, originalPrice:6200000, tag:"Premium", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80", desc:"Quạt thông tầng cao cấp, cánh dài 132cm, mô-tơ DC tiết kiệm điện." },
+  { id:12, category:"thiet-bi-dien", name:"Công Tắc Cảm Ứng Thông Minh", price:680000, originalPrice:null, tag:"Smart", img:"https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee?w=400&q=80", desc:"Công tắc cảm ứng WiFi, điều khiển qua app, tương thích mọi thiết bị chiếu sáng." },
+];
+export const NAV_ITEMS = [
+  { label: "TRANG CHỦ", key: "home" },
+  { label: "GIỚI THIỆU", key: "about" },
+  { label: "ĐÈN TRANG TRÍ", key: "den-trang-tri" },
+  { label: "ĐÈN THẢ", key: "den-tha" },
+  { label: "MÂM – ỐP TRẦN", key: "mam-op-tran" },
+  { label: "QUẠT TRẦN ĐÈN", key: "quat-tran" },
+  { label: "THIẾT BỊ ĐIỆN", key: "thiet-bi-dien" },
+  { label: "CATALOGUE", key: "catalogue" },
+  { label: "LIÊN HỆ", key: "contact" },
+];
+export const BANNERS = [
+  { img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80", tag:"ĐÈN TRANG TRÍ CAO CẤP", title:"Chiếu Sáng\nChuyên Nghiệp", sub:"Hơn 500 mẫu đèn trang trí và chiếu sáng, phục vụ mọi không gian", badge:"GIẢM ĐẾN 30%" },
+  { img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80", tag:"QUẠT TRẦN CAO CẤP", title:"Thiết Kế\nĐẳng Cấp", sub:"Quạt trần kết hợp đèn – sang trọng, tiết kiệm điện, điều khiển thông minh", badge:"MẪU MỚI 2025" },
+];
+export const fmt = n => n.toLocaleString("vi-VN") + "₫";
+
+// ===== Thông tin liên hệ & website =====
+export const SITE_URL = "https://www.thaibaolighting.com";
+export const SITE_NAME = "Thái Bảo Lighting";
+export const HOTLINE = "0935351095";
+export const HOTLINE_DISPLAY = "0935 351 095";
+export const ZALO_URL = "https://zalo.me/" + HOTLINE;
+// Điền link fanpage vào đây. Để trống thì nút Facebook được ẩn đi.
+export const FACEBOOK_URL = "";
+// Link mở Messenger của fanpage (AI của Meta trả lời khách), tự lấy từ FACEBOOK_URL
+export const MESSENGER_URL = (() => {
+  const id = FACEBOOK_URL.match(/[?&]id=(\d+)/);
+  if (id) return "https://m.me/" + id[1];
+  const name = FACEBOOK_URL.match(/facebook\.com\/([A-Za-z0-9.-]+)\/?$/);
+  return name && name[1] !== "profile.php" ? "https://m.me/" + name[1] : "";
+})();
+
+// ===== Đường dẫn (URL) =====
+export const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+PRODUCTS.forEach(p => { p.slug = slugify(p.name); });
+
+export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he" };
+export const pathFor = key => PAGE_PATHS[key] || "/" + key;
+export const productPath = p => "/san-pham/" + p.slug;
+
+export const normalizePath = path => {
+  let p = (path || "/").split(/[?#]/)[0];
+  try { p = decodeURI(p); } catch { /* giữ nguyên */ }
+  if (p.length > 1) p = p.replace(/\/+$/, "");
+  return p || "/";
+};
+
+// Trả về trang tương ứng với một đường dẫn
+export function resolveRoute(rawPath) {
+  const path = normalizePath(rawPath);
+  const pageKey = Object.keys(PAGE_PATHS).find(k => PAGE_PATHS[k] === path);
+  if (pageKey) return { page: pageKey, path };
+  const catKey = CATEGORY_KEYS.find(k => "/" + k === path);
+  if (catKey) return { page: "shop", cat: catKey, path };
+  const m = path.match(/^\/san-pham\/([^/]+)$/);
+  if (m) {
+    const product = PRODUCTS.find(p => p.slug === m[1]);
+    if (product) return { page: "product", product, cat: product.category, path };
+  }
+  return { page: "notfound", path };
+}
+
+export const ALL_PATHS = [
+  ...Object.values(PAGE_PATHS),
+  ...CATEGORY_KEYS.map(k => "/" + k),
+  ...PRODUCTS.map(productPath),
+];
+
+const CATEGORY_META = {
+  "den-trang-tri": { title: "Đèn trang trí, đèn chùm pha lê cao cấp", desc: "Đèn chùm pha lê, đèn chùm cổ điển, đèn thông tầng cho phòng khách, sảnh biệt thự và khách sạn. Tư vấn chọn đèn theo không gian, giao hàng toàn quốc." },
+  "den-tha": { title: "Đèn thả trần, đèn thả bàn ăn, đèn giếng trời", desc: "Đèn thả trang trí phong cách Bắc Âu, hiện đại, mạ vàng cho bàn ăn, quầy bar và giếng trời. Nhiều mẫu, nhiều kích thước, giao hàng toàn quốc." },
+  "mam-op-tran": { title: "Đèn mâm, đèn ốp trần LED hiện đại", desc: "Đèn mâm và đèn ốp trần LED tiết kiệm điện, ánh sáng dịu cho phòng khách, phòng ngủ, hành lang. Giá tốt, bảo hành rõ ràng." },
+  "quat-tran": { title: "Quạt trần đèn, quạt thông tầng cao cấp", desc: "Quạt trần kết hợp đèn LED, quạt thông tầng mô-tơ DC tiết kiệm điện, điều khiển từ xa. Phù hợp phòng khách, biệt thự, nhà phố." },
+  "thiet-bi-dien": { title: "Thiết bị điện dân dụng, công tắc thông minh", desc: "Công tắc cảm ứng, thiết bị điện thông minh cho nhà ở và công trình. Tư vấn lắp đặt đồng bộ cùng hệ thống chiếu sáng." },
+};
+
+const clip = (s, n = 158) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…";
+
+// Tiêu đề, mô tả cho từng trang (dùng cho Google và khi chia sẻ link)
+export function getMeta(route) {
+  const tail = " | " + SITE_NAME;
+  switch (route.page) {
+    case "home": return {
+      title: "Thái Bảo Lighting – Đèn trang trí, đèn chùm, quạt trần đèn cao cấp",
+      desc: "Đèn trang trí, đèn chùm, đèn thả, đèn ốp trần, quạt trần đèn và thiết bị điện cho nhà ở và công trình. Giao hàng toàn quốc. Hotline, Zalo " + HOTLINE_DISPLAY + ".",
+    };
+    case "about": return {
+      title: "Giới thiệu" + tail,
+      desc: "Thái Bảo Lighting chuyên giải pháp chiếu sáng và trang trí nội thất toàn quốc, hơn 500 mẫu đèn từ bình dân đến cao cấp, nhận gia công đèn theo yêu cầu.",
+    };
+    case "catalogue": return {
+      title: "Catalogue đèn trang trí và chiếu sáng 2025–2026" + tail,
+      desc: "Xem trực tuyến catalogue đèn trang trí Andora, Veronia, 355, Hufa, 79 Lighting, quạt trần Qvifa và nhiều hãng khác. Liên hệ để nhận báo giá chiết khấu.",
+    };
+    case "contact": return {
+      title: "Liên hệ" + tail,
+      desc: "Liên hệ Thái Bảo Lighting qua hotline, Zalo " + HOTLINE_DISPLAY + " để được tư vấn chọn đèn và báo giá. Làm việc 8:00 – 20:00 mỗi ngày.",
+    };
+    case "shop": {
+      const m = CATEGORY_META[route.cat];
+      return { title: m.title + tail, desc: clip(m.desc) };
+    }
+    case "product": {
+      const p = route.product;
+      return {
+        title: p.name + " – giá " + fmt(p.price) + tail,
+        desc: clip(p.desc + " Giá " + fmt(p.price) + ". Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
+        image: p.img,
+      };
+    }
+    default: return { title: "Không tìm thấy trang" + tail, desc: "Trang bạn tìm không tồn tại. Xem các mẫu đèn trang trí, quạt trần đèn tại Thái Bảo Lighting.", noindex: true };
+  }
+}
