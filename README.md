@@ -14,3 +14,10 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Trợ lý chat AI
+
+- Khung chat: `src/ChatBot.jsx`, dữ liệu và câu trả lời có sẵn: `src/chatData.js`, hàm máy chủ: `api/chat.js`.
+- Biến môi trường trên Vercel: `GEMINI_API_KEY` (bắt buộc để dùng AI), `GEMINI_MODEL` (tuỳ chọn, mặc định `gemini-3.1-flash-lite`).
+- Đổi biến môi trường xong phải Redeploy thì bản đang chạy mới nhận.
+- Chưa có khóa, hết lượt miễn phí hoặc Gemini lỗi: bot tự trả lời theo dữ liệu trên web và mời nhắn Zalo.
