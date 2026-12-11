@@ -121,21 +121,35 @@ const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí q
 const depositText = (total, code) => {
   const d = depositOf(total);
   if (d == null) return "Nhân viên báo số tiền cọc qua Zalo khi xác nhận đơn";
-  return fmt(d) + (DEPOSIT.bank ? " chuyển khoản " + DEPOSIT.bank.name + " " + DEPOSIT.bank.account + " (" + DEPOSIT.bank.holder + "), nội dung " + code : "");
+  const b = DEPOSIT.bank;
+  return fmt(d) + " (" + DEPOSIT.percent + "%)" + (b ? ", chuyển khoản " + b.name + " " + (b.accountDisplay || b.account) + " - " + b.holder + ", nội dung " + code : "");
 };
-// Khối đặt cọc: số tiền và cách chuyển, hoặc lời báo nhân viên sẽ gửi qua Zalo
-function DepositBox({ total, code }) {
+// Khối đặt cọc: số tiền cọc 30%, phần còn lại, tài khoản và mã QR của cửa hàng
+function DepositBox({ total, code, notify }) {
   const d = depositOf(total);
+  const b = DEPOSIT.bank;
+  const copy = async (text, label) => {
+    try { await navigator.clipboard.writeText(text); notify?.("Đã chép " + label); }
+    catch { notify?.("Anh/chị giữ ngón tay lên " + label + " để chép"); }
+  };
+  if (d == null) return <div className="co-deposit"><div className="co-note">Nhân viên báo số tiền cọc và cách chuyển khoản qua Zalo khi xác nhận đơn.</div></div>;
   return (
     <div className="co-deposit">
-      <div className="co-row"><span>Đặt cọc</span><b>{d == null ? "Báo qua Zalo" : fmt(d)}</b></div>
-      {d != null && <div className="co-row"><span>Còn lại khi nhận hàng</span><span>{fmt(total - d)}</span></div>}
-      {d != null && DEPOSIT.bank ? <div className="co-bank">
-        <div>Ngân hàng: <b>{DEPOSIT.bank.name}</b></div>
-        <div>Số tài khoản: <b>{DEPOSIT.bank.account}</b></div>
-        <div>Chủ tài khoản: <b>{DEPOSIT.bank.holder}</b></div>
-        {code && <div>Nội dung chuyển khoản: <b>{code}</b></div>}
-      </div> : <div className="co-note">{d == null ? "Đơn được giữ sau khi đặt cọc. Nhân viên báo số tiền cọc và cách chuyển khoản qua Zalo khi xác nhận đơn." : "Nhân viên gửi thông tin chuyển khoản cọc qua Zalo khi xác nhận đơn."}</div>}
+      <div className="co-row"><span>Đặt cọc {DEPOSIT.percent}% giá trị đơn</span><b>{fmt(d)}</b></div>
+      <div className="co-row"><span>Còn lại trả khi nhận hàng</span><span>{fmt(total - d)}</span></div>
+      {b && !code && <div className="co-note">Mã QR và số tài khoản nhận cọc hiện ngay sau khi anh/chị bấm Đặt hàng.</div>}
+      {b && code && <div className="co-bank">
+        {b.qr && <img className="co-qr" src={b.qr} alt={"Mã QR chuyển khoản " + b.name} width="560" height="628" loading="lazy"/>}
+        <div className="co-bank-row"><span>Ngân hàng</span><b>{b.name}</b></div>
+        <div className="co-bank-row"><span>Chủ tài khoản</span><b>{b.holder}</b></div>
+        <div className="co-bank-row"><span>Số tài khoản</span><b>{b.accountDisplay || b.account}</b>
+          <button type="button" className="co-copy" onClick={() => copy(b.account, "số tài khoản")}>Chép</button></div>
+        <div className="co-bank-row"><span>Số tiền cọc</span><b>{fmt(d)}</b>
+          <button type="button" className="co-copy" onClick={() => copy(String(d), "số tiền cọc")}>Chép</button></div>
+        {<div className="co-bank-row"><span>Nội dung</span><b>{code}</b>
+          <button type="button" className="co-copy" onClick={() => copy(code, "nội dung chuyển khoản")}>Chép</button></div>}
+        <div className="co-note">Quét mã bằng app ngân hàng, nhập số tiền cọc và ghi nội dung là mã đơn {code}.</div>
+      </div>}
     </div>
   );
 }
@@ -180,7 +194,7 @@ function CheckoutPage({ cart, setCart, notify }) {
     const text = ["ĐƠN HÀNG " + code, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
-      "Đặt cọc: " + depositText(sub, code), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+      "Đặt cọc: " + depositText(sub, code), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
     setDone({ code, text, phone, total: sub });
     setCart([]);
     window.scrollTo(0, 0);
@@ -207,13 +221,14 @@ function CheckoutPage({ cart, setCart, notify }) {
         <ol className="co-steps">
           <li>Bấm <b>Gửi đơn qua Zalo</b> (đơn được chép sẵn)</li>
           <li>Trong Zalo, giữ ngón tay ở ô chat, chọn <b>Dán</b></li>
-          <li>Bấm <b>Gửi</b>. Nhân viên sẽ gọi xác nhận</li>
+          <li>Bấm <b>Gửi</b>, rồi chuyển khoản cọc theo thông tin bên dưới</li>
+          <li>Nhân viên gọi xác nhận đơn và thời gian giao</li>
         </ol>
         <button className="co-btn co-zalo co-big" onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Gửi đơn qua Zalo"}</button>
         <button className="co-btn co-sms" onClick={copyOnly}>📋 Chép nội dung đơn</button>
         <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
-        <div className="co-label">Đặt cọc</div>
-        <DepositBox total={done.total} code={done.code}/>
+        <div className="co-label">Đặt cọc để giữ đơn</div>
+        <DepositBox total={done.total} code={done.code} notify={notify}/>
         <div className="co-label">Nội dung đơn hàng</div>
         <pre className="co-text">{done.text}</pre>
         <button className="co-link" onClick={() => { setDone(null); try { sessionStorage.removeItem("tb-order"); } catch { /* bỏ qua */ } navigate("/"); }}>Đã gửi xong, tiếp tục xem sản phẩm →</button>
@@ -273,7 +288,7 @@ function CheckoutPage({ cart, setCart, notify }) {
         <div className="co-box">
           <h2>Thanh toán</h2>
           <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Đặt cọc, phần còn lại trả khi nhận hàng</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
-          <DepositBox total={sub}/>
+          <DepositBox total={sub} notify={notify}/>
         </div>
       </div>
       <div className="co-col co-side">

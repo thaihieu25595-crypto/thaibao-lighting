@@ -397,4 +397,9 @@ a{color:inherit;}
 .co-deposit{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;text-align:left;}
 .co-deposit .co-row b{color:var(--red);}
 .co-bank{background:#f3f8fd;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.8;}
+.co-qr{display:block;width:100%;max-width:240px;height:auto;margin:4px auto 10px;border-radius:10px;}
+.co-bank-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #e1ebf6;}
+.co-bank-row span{color:var(--muted);font-size:13px;min-width:92px;}
+.co-bank-row b{flex:1;font-size:14px;word-break:break-all;}
+.co-copy{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:14px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer;flex-shrink:0;}
 `;

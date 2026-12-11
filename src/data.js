@@ -271,7 +271,10 @@ export const ZALO_URL = "https://zalo.me/" + HOTLINE;
 // percent: phần trăm cọc trên tổng đơn (ví dụ 30), min: số tiền cọc tối thiểu (ví dụ 500000)
 // bank: { name: "Tên ngân hàng", account: "Số tài khoản", holder: "Chủ tài khoản" }
 // Để null thì trang đặt hàng ghi "nhân viên báo số tiền cọc qua Zalo".
-export const DEPOSIT = { percent: null, min: null, bank: null };
+export const DEPOSIT = {
+  percent: 30, min: null,
+  bank: { name: "Techcombank", account: "2997555555", accountDisplay: "2997 5555 55", holder: "THAI VAN HIEU", qr: "/qr/techcombank-coc.jpg" },
+};
 export const depositOf = total => {
   if (!DEPOSIT.percent) return null;
   const v = Math.ceil(total * DEPOSIT.percent / 100 / 1000) * 1000;
