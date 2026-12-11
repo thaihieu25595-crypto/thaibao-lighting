@@ -56,7 +56,7 @@ export const HOTLINE = "0935351095";
 export const HOTLINE_DISPLAY = "0935 351 095";
 export const ZALO_URL = "https://zalo.me/" + HOTLINE;
 // Điền link fanpage vào đây. Để trống thì nút Facebook được ẩn đi.
-export const FACEBOOK_URL = "";
+export const FACEBOOK_URL = "https://www.facebook.com/ThietBiChieuSangThaiBao";
 // Link mở Messenger của fanpage (AI của Meta trả lời khách), tự lấy từ FACEBOOK_URL
 export const MESSENGER_URL = (() => {
   const id = FACEBOOK_URL.match(/[?&]id=(\d+)/);
