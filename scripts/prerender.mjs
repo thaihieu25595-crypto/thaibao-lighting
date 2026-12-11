@@ -40,6 +40,7 @@ function headFor(route) {
       url: SITE_URL + '/',
       telephone: '+84' + HOTLINE.slice(1),
       image: DEFAULT_IMAGE,
+      logo: SITE_URL + '/icon-512.png',
       address: { '@type': 'PostalAddress', addressLocality: 'Thành phố Hồ Chí Minh', addressCountry: 'VN' },
       openingHours: 'Mo-Su 08:00-20:00',
       sameAs: [ZALO_URL, FACEBOOK_URL].filter(Boolean),
