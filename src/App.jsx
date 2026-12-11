@@ -24,7 +24,7 @@ function Link({ to, children, onClick, ...rest }) {
 const discountOf = p => p.originalPrice && p.originalPrice > p.price
   ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
 
-// Thẻ sản phẩm kiểu kệ hàng: ảnh vuông, nhãn giảm giá, danh mục, tên, giá cũ gạch và giá bán
+// Thẻ sản phẩm kiểu kệ hàng: ảnh vuông, nhãn giảm giá, tên, mã, giá bán và giá cũ gạch
 function ProductCard({ p, onAdd }) {
   const navigate = useContext(NavContext);
   const stop = e => e.stopPropagation();
@@ -33,52 +33,50 @@ function ProductCard({ p, onAdd }) {
     <div className="shelf-card" onClick={() => navigate(productPath(p))}>
       <div className="shelf-img">
         <Link to={productPath(p)} className="prod-link" onClick={stop}>
-          <img src={p.img} alt={p.name} loading="lazy"/>
+          <img src={p.img} alt={p.name + (p.code ? " " + p.code : "")} loading="lazy" width="800" height="800"/>
         </Link>
         {off > 0 && <span className="shelf-off">-{off}%</span>}
         {p.tag && <span className="shelf-tag">{p.tag}</span>}
         <button className="shelf-add" aria-label={"Thêm " + p.name + " vào giỏ hàng"} title="Thêm vào giỏ hàng"
           onClick={e => { stop(e); onAdd(p); }}>🛒</button>
       </div>
-      <div className="shelf-cat">{catLabel(p.category)}</div>
-      <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}</Link>
-      <div className="shelf-price">
-        {off > 0 && <s>{fmt(p.originalPrice)}</s>}
-        <b>{fmt(p.price)}</b>
+      <div className="shelf-body">
+        <Link to={productPath(p)} className="prod-link shelf-name" onClick={stop}>{p.name}</Link>
+        {p.code && <div className="shelf-code">Mã: {p.code}</div>}
+        <div className="shelf-price">
+          <b>{fmt(p.price)}</b>
+          {off > 0 && <s>{fmt(p.originalPrice)}</s>}
+        </div>
       </div>
     </div>
   );
 }
 
-const PER_PAGE = 12;
+const STEP = 24;
+// Nhớ số sản phẩm đang hiện của từng danh mục, để bấm vào sản phẩm rồi quay lại vẫn ở chỗ cũ
+const shownByCat = new Map();
 const sideLabel = k => { const l = catLabel(k); return l.charAt(0) + l.slice(1).toLowerCase(); };
 
-// Trang danh mục dạng kệ hàng: đường dẫn, số kết quả, lưới sản phẩm, danh mục bên cạnh, phân trang
+// Trang danh mục dạng kệ hàng: tiêu đề, số kết quả, lưới sản phẩm, danh mục bên cạnh, nút xem thêm
 function ShopPage({ cat, items, onAdd }) {
-  const [pageNo, setPageNo] = useState(1);
-  useEffect(() => { setPageNo(1); }, [cat]);
-  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
-  const cur = Math.min(pageNo, pages);
-  const from = (cur - 1) * PER_PAGE;
-  const shown = items.slice(from, from + PER_PAGE);
-  const go = n => { setPageNo(n); window.scrollTo(0, 0); };
+  const [count, setCount] = useState(() => shownByCat.get(cat) || STEP);
+  useEffect(() => { setCount(shownByCat.get(cat) || STEP); }, [cat]);
+  const shown = items.slice(0, count);
+  const left = items.length - shown.length;
+  const more = () => { const n = count + STEP; shownByCat.set(cat, n); setCount(n); };
   return (
     <div className="section shop">
       <div className="shop-top">
         <div className="shop-crumb"><Link to="/">Trang chủ</Link><span>/</span><h1>{catLabel(cat)}</h1></div>
-        <div className="shop-count">{items.length === 0 ? "Chưa có sản phẩm"
-          : items.length <= PER_PAGE ? "Hiển thị tất cả " + items.length + " kết quả"
-          : "Hiển thị " + (from + 1) + "–" + (from + shown.length) + " của " + items.length + " kết quả"}</div>
+        <div className="shop-count">{items.length === 0 ? "Chưa có sản phẩm" : items.length + " sản phẩm"}</div>
       </div>
       <div className="shop-layout">
         <div className="shop-main">
           {items.length === 0 ? <div className="shop-empty">Đang cập nhật sản phẩm...</div> :
           <div className="shelf-grid">{shown.map(p => <ProductCard key={p.id} p={p} onAdd={onAdd}/>)}</div>}
-          {pages > 1 && <div className="shelf-pages">
-            {cur > 1 && <button onClick={() => go(cur - 1)} aria-label="Trang trước">‹</button>}
-            {Array.from({ length: pages }, (_, i) => i + 1).map(n =>
-              <button key={n} className={n === cur ? "on" : ""} onClick={() => go(n)}>{n}</button>)}
-            {cur < pages && <button onClick={() => go(cur + 1)} aria-label="Trang sau">›</button>}
+          {left > 0 && <div className="shelf-more">
+            <div className="shelf-more-note">Đang xem {shown.length} / {items.length} sản phẩm</div>
+            <button onClick={more}>Xem thêm {Math.min(STEP, left)} sản phẩm</button>
           </div>}
         </div>
         <aside className="shop-side">
@@ -99,6 +97,23 @@ function ShopPage({ cat, items, onAdd }) {
   );
 }
 
+// Trang chủ: mỗi danh mục một hàng 4 sản phẩm và nút xem tất cả
+function HomeShelves({ onAdd }) {
+  return CATEGORY_KEYS.map(k => {
+    const list = PRODUCTS.filter(p => p.category === k);
+    if (!list.length) return null;
+    return (
+      <div className="section home-shelf" key={k}>
+        <div className="section-header">
+          <h2 className="section-title">{catLabel(k)}</h2>
+          <Link to={pathFor(k)} className="see-all">Xem tất cả {list.length}</Link>
+        </div>
+        <div className="shelf-grid">{list.slice(0, 4).map(p => <ProductCard key={p.id} p={p} onAdd={onAdd}/>)}</div>
+      </div>
+    );
+  });
+}
+
 // Cập nhật tiêu đề tab và mô tả khi khách chuyển trang
 function applyHead(route) {
   const meta = getMeta(route);
@@ -115,6 +130,7 @@ function applyHead(route) {
   set('meta[property="og:url"]', "content", url);
 }
 
+const scrollByPath = new Map();
 const catLabel = k => NAV_ITEMS.find(n => n.key === k)?.label || "Sản phẩm";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -141,10 +157,22 @@ export default function App({ initialPath = "/" }) {
   }, []);
 
   useEffect(() => {
-    const onPop = () => { setPath(window.location.pathname); setSearching(false); };
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const onPop = () => {
+      const to = window.location.pathname;
+      setPath(to); setSearching(false);
+      const y = scrollByPath.get(to) || 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    const el = document.querySelector(".nav-item.active");
+    const bar = el?.parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2;
+  }, [path, searching]);
 
   useEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
@@ -155,6 +183,7 @@ export default function App({ initialPath = "/" }) {
     setSearching(false);
     setDqty(1);
     if (to !== path) {
+      scrollByPath.set(path, window.scrollY);
       window.history.pushState(null, "", to);
       setPath(to);
     }
@@ -195,9 +224,9 @@ export default function App({ initialPath = "/" }) {
             onKeyDown={e=>e.key==="Enter"&&search&&setSearching(true)}/>
           <button className="search-btn" aria-label="Tìm kiếm" onClick={()=>search&&setSearching(true)}>🔍</button>
         </div>
-        <a href={"tel:"+HOTLINE} className="hotline-btn">📞 HOTLINE: {HOTLINE_DISPLAY}</a>
-        <button className="cart-btn" onClick={()=>setCartOpen(true)}>
-          🛒 Giỏ hàng{items>0&&<span className="cart-badge">{items}</span>}
+        <a href={"tel:"+HOTLINE} className="hotline-btn" aria-label={"Gọi hotline "+HOTLINE_DISPLAY}>📞<span className="hb-text"> HOTLINE: {HOTLINE_DISPLAY}</span></a>
+        <button className="cart-btn" aria-label="Giỏ hàng" onClick={()=>setCartOpen(true)}>
+          🛒<span className="hb-text"> Giỏ hàng</span>{items>0&&<span className="cart-badge">{items}</span>}
         </button>
       </header>
       <nav className="navbar">
@@ -235,6 +264,7 @@ export default function App({ initialPath = "/" }) {
           <div className="benefit-item"><span style={{fontSize:36}}>🎁</span><div className="benefit-text"><strong>CHIẾT KHẤU CAO CHO ĐẠI LÝ</strong><span>Liên hệ để được báo giá tốt nhất</span></div></div>
           <div className="benefit-item"><span style={{fontSize:36}}>🎧</span><div className="benefit-text"><strong>HỖ TRỢ KHÁCH HÀNG NHIỆT TÌNH</strong><span>Tư vấn 8:00 – 20:00 mỗi ngày</span></div></div>
         </div>
+        <HomeShelves onAdd={addCart}/>
         <div className="section">
           <div className="section-header"><h2 className="section-title">📖 CATALOGUE ĐÈN TRANG TRÍ</h2><Link to="/catalogue" className="see-all">Xem tất cả</Link></div>
           <div className="cat-grid">
@@ -260,10 +290,10 @@ export default function App({ initialPath = "/" }) {
         <div className="breadcrumb"><Link to="/">Trang chủ</Link> › <Link to={pathFor(product.category)}>{catLabel(product.category)}</Link> › {product.name}</div>
         <div className="product-card">
           <div className="modal-grid">
-            <div className="modal-img"><img src={product.img} alt={product.name}/></div>
+            <div className="modal-img"><img src={product.img} alt={product.name+(product.code?" "+product.code:"")} width="800" height="800"/></div>
             <div className="modal-info">
               {product.tag&&<div className="modal-tag">{product.tag}</div>}
-              <h1 className="modal-name">{product.name}</h1>
+              <h1 className="modal-name">{product.name}{product.code&&<span className="modal-code">Mã: {product.code}</span>}</h1>
               <div className="modal-price"><span className="mn">{fmt(product.price)}</span>{product.originalPrice&&<span className="mo">{fmt(product.originalPrice)}</span>}</div>
               <p className="modal-desc">{product.desc}</p>
               <div className="modal-qty">
