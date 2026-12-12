@@ -631,6 +631,7 @@ function applyHead(route) {
 }
 
 const scrollByPath = new Map();
+const COPY_YEAR = 2026;
 const catLabel = k => NAV_ITEMS.find(n => n.key === k)?.label || "Sản phẩm";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -882,6 +883,23 @@ export default function App({ initialPath = "/" }) {
         </div>
       </div>}
 
+      {view==="guide"&&<div className="about-page">
+        <div className="about-hero"><h1>HƯỚNG DẪN MUA HÀNG</h1><p>Đặt mua đèn trên web trong vài phút. Cần tư vấn chọn mẫu, anh/chị gọi hoặc nhắn Zalo {HOTLINE_DISPLAY}.</p></div>
+        <div className="about-section"><h2>Các bước đặt hàng</h2><ol className="guide-steps">
+          <li>Chọn mẫu đèn theo danh mục hoặc tìm theo mã sản phẩm, bấm 🛒 để thêm vào giỏ hàng.</li>
+          <li>Mở giỏ hàng và bấm <b>Đặt hàng</b>.</li>
+          <li>Điền họ tên, số điện thoại, chọn tỉnh/thành, quận/huyện, phường/xã và ghi số nhà, tên đường.</li>
+          <li>Chuyển khoản cọc {DEPOSIT.percent}% giá trị đơn theo mã QR hiện trên trang, nội dung ghi mã đơn.</li>
+          <li>Đính kèm ảnh đã chuyển khoản và bấm <b>Xác nhận đã chuyển khoản cọc</b>.</li>
+          <li>Nhân viên gọi xác nhận đơn và thời gian giao. Phần còn lại anh/chị trả tiền mặt khi nhận hàng.</li>
+        </ol></div>
+        <div className="about-section" id="phi-giao-hang"><h2>Phí giao hàng</h2>
+          <p><b>Nội thành TP. Hồ Chí Minh:</b> miễn phí giao hàng.</p>
+          <p><b>Ngoại thành TP. Hồ Chí Minh và các tỉnh, thành khác:</b> nhân viên báo phí giao qua Zalo khi xác nhận đơn.</p>
+        </div>
+        <div className="about-section"><h2>Cần tư vấn?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
+      </div>}
+
       {view==="notfound"&&<div className="notfound">
         <h1>Không tìm thấy trang</h1>
         <p style={{color:"var(--muted)",marginBottom:20}}>Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p>
@@ -892,7 +910,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-grid">
           <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
-          <div><h4>HỖ TRỢ</h4><ul>{["Hướng dẫn mua hàng","Chính sách bảo hành","Chính sách vận chuyển"].map(x=><li key={x}>{x}</li>)}</ul></div>
+          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
           <div><h4>LIÊN HỆ</h4>
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
@@ -901,7 +919,7 @@ export default function App({ initialPath = "/" }) {
             <p style={{marginTop:6}}>🕐 8:00 – 20:00 mỗi ngày</p>
           </div>
         </div>
-        <div className="footer-bottom">© 2025 Thái Bảo Lighting. All rights reserved.</div>
+        <div className="footer-bottom">© {COPY_YEAR} Thái Bảo Lighting. All rights reserved.</div>
       </footer>
 
       <div className={"float-chat"+(view==="product"||view==="checkout"?" lift":"")}>

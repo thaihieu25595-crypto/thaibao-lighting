@@ -134,6 +134,9 @@ body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);}
 .about-section{background:#fff;border-radius:10px;padding:28px;margin-bottom:20px;}
 .about-section h2{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--blue);margin-bottom:16px;}
 .about-section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:10px;}
+.guide-steps{padding-left:22px;font-size:14px;color:var(--muted);line-height:1.8;}
+.guide-steps li{margin-bottom:8px;}
+.about-section a{color:var(--blue);font-weight:600;}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
 .contact-box{background:#fff;border-radius:10px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
 .contact-box h2{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--blue);margin-bottom:20px;}
