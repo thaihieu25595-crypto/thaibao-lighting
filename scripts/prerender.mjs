@@ -15,7 +15,8 @@ if (!template.includes('<!--head-start-->') || !template.includes('<div id="root
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80'
+const abs = u => (u && u.startsWith('/') ? SITE_URL + u : u)
+const DEFAULT_IMAGE = SITE_URL + '/og-cover.jpg'
 
 function headFor(route) {
   const meta = getMeta(route)
@@ -30,7 +31,8 @@ function headFor(route) {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.desc)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta property="og:image" content="${esc(meta.image || DEFAULT_IMAGE)}" />`,
+    `<meta property="og:image" content="${esc(abs(meta.image) || DEFAULT_IMAGE)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
   ]
   if (route.page === 'home') {
     tags.push(jsonLd({
@@ -40,7 +42,7 @@ function headFor(route) {
       url: SITE_URL + '/',
       telephone: '+84' + HOTLINE.slice(1),
       image: DEFAULT_IMAGE,
-      logo: SITE_URL + '/icon-512.png',
+      logo: SITE_URL + '/logo/logo-thai-bao.png',
       address: { '@type': 'PostalAddress', addressLocality: 'Thành phố Hồ Chí Minh', addressCountry: 'VN' },
       openingHours: 'Mo-Su 08:00-20:00',
       sameAs: [ZALO_URL, FACEBOOK_URL].filter(Boolean),
@@ -51,9 +53,10 @@ function headFor(route) {
     tags.push(jsonLd({
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: p.name,
+      name: p.name + (p.code ? ' ' + p.code : ''),
       description: p.desc,
-      image: p.img,
+      image: abs(p.img),
+      ...(p.code ? { sku: p.code, mpn: p.code } : {}),
       brand: { '@type': 'Brand', name: SITE_NAME },
       offers: {
         '@type': 'Offer',
@@ -61,6 +64,7 @@ function headFor(route) {
         priceCurrency: 'VND',
         price: p.price,
         availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: SITE_NAME },
       },
     }))

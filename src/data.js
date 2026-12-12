@@ -381,7 +381,7 @@ PRODUCTS.forEach(p => {
 });
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", checkout: "/dat-hang" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", checkout: "/dat-hang" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -443,9 +443,13 @@ export function getMeta(route) {
       title: "Liên hệ" + tail,
       desc: "Liên hệ Thái Bảo Lighting qua hotline, Zalo " + HOTLINE_DISPLAY + " để được tư vấn chọn đèn và báo giá. Làm việc 8:00 – 20:00 mỗi ngày.",
     };
+    case "guide": return {
+      title: "Hướng dẫn mua hàng và phí giao hàng" + tail,
+      desc: "Cách đặt mua đèn trang trí tại Thái Bảo Lighting: chọn mẫu, đặt hàng, cọc 30% qua chuyển khoản, phần còn lại trả khi nhận hàng. Miễn phí giao nội thành TP. Hồ Chí Minh.",
+    };
     case "checkout": return {
       title: "Đặt hàng" + tail,
-      desc: "Đặt hàng đèn trang trí tại Thái Bảo Lighting, thanh toán khi nhận hàng.",
+      desc: "Đặt hàng đèn trang trí tại Thái Bảo Lighting: cọc 30% bằng chuyển khoản, phần còn lại trả khi nhận hàng.",
       noindex: true,
     };
     case "shop": {
@@ -455,7 +459,7 @@ export function getMeta(route) {
     case "product": {
       const p = route.product;
       return {
-        title: p.name + " – giá " + fmt(p.price) + tail,
+        title: p.name + (p.code ? " " + p.code : "") + " – giá " + fmt(p.price) + tail,
         desc: clip(p.desc + " Giá " + fmt(p.price) + ". Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
         image: p.img,
       };
