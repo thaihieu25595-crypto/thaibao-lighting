@@ -632,6 +632,42 @@ function applyHead(route) {
 
 const scrollByPath = new Map();
 const COPY_YEAR = 2026;
+
+// Ô "Gửi tin nhắn" ở trang Liên hệ: gửi tin về Telegram của cửa hàng qua /api/contact
+function ContactForm() {
+  const [state, setState] = useState("idle"); // idle | sending | sent | error
+  const [err, setErr] = useState("");
+  const submit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const data = Object.fromEntries(["name","phone","email","message","website"].map(k => [k, String(f.get(k) || "").trim()]));
+    const phone = data.phone.replace(/[\s.-]/g, "");
+    if (data.name.length < 2) return setErr("Anh/chị nhập họ tên.");
+    if (!/^(0|\+84)\d{9}$/.test(phone)) return setErr("Số điện thoại chưa đúng, cần 10 số, ví dụ 0935 351 095.");
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return setErr("Email chưa đúng.");
+    setErr(""); setState("sending");
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, phone }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.ok) { setState("sent"); return; }
+      setState("error");
+    } catch { setState("error"); }
+  };
+  if (state === "sent") return <div className="contact-sent"><b>Đã gửi tin nhắn.</b> Thái Bảo Lighting sẽ gọi lại cho anh/chị trong giờ làm việc 8:00 – 20:00.</div>;
+  return (
+    <form className="contact-form" onSubmit={submit} noValidate>
+      <input name="name" placeholder="Họ và tên" autoComplete="name" required/>
+      <input name="phone" placeholder="Số điện thoại" type="tel" inputMode="tel" autoComplete="tel" required/>
+      <input name="email" placeholder="Email (không bắt buộc)" type="email" autoComplete="email"/>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="contact-hp"/>
+      <textarea name="message" placeholder="Nội dung tin nhắn..." maxLength={1500}/>
+      {err&&<div className="contact-err">{err}</div>}
+      {state==="error"&&<div className="contact-err">Chưa gửi được tin nhắn. Anh/chị nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a> hoặc gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> giúp cửa hàng.</div>}
+      <button type="submit" className="contact-submit" disabled={state==="sending"}>{state==="sending"?"ĐANG GỬI...":"GỬI TIN NHẮN"}</button>
+    </form>
+  );
+}
+
 const catLabel = k => NAV_ITEMS.find(n => n.key === k)?.label || "Sản phẩm";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -875,10 +911,7 @@ export default function App({ initialPath = "/" }) {
             <div className="contact-item"><div className="contact-icon">🕐</div><div><div className="contact-label">Giờ làm việc</div><div className="contact-value">8:00 – 20:00, Thứ 2 – Chủ nhật</div></div></div>
           </div>
           <div className="contact-box"><h2>Gửi Tin Nhắn</h2>
-            <form className="contact-form" onSubmit={e=>{e.preventDefault();showToast("Đã gửi tin nhắn thành công!");}}>
-              <input placeholder="Họ và tên" required/><input placeholder="Số điện thoại" required/><input placeholder="Email"/>
-              <textarea placeholder="Nội dung tin nhắn..."/><button type="submit" className="contact-submit">GỬI TIN NHẮN</button>
-            </form>
+            <ContactForm/>
           </div>
         </div>
       </div>}
