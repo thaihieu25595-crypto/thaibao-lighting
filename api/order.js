@@ -2,7 +2,10 @@
 // Cần 2 biến môi trường (Vercel > Settings > Environment Variables), không bao giờ gửi xuống trình duyệt:
 //   TELEGRAM_BOT_TOKEN  mã bot do @BotFather cấp
 //   TELEGRAM_CHAT_ID    số Id Telegram người nhận đơn (nhiều người thì cách nhau dấu phẩy)
+// Nếu không có TELEGRAM_CHAT_ID trên Vercel thì dùng SHOP_CHAT_ID ghi sẵn bên dưới.
 // Khi chưa cài hoặc Telegram lỗi: trả { ok: false }, trang Đặt hàng tự chuyển sang gửi đơn qua Zalo.
+
+const SHOP_CHAT_ID = ""; // Id Telegram của cửa hàng, ghi khi đã có
 
 const hits = new Map();
 const LIMIT = 6, WINDOW_MS = 10 * 60 * 1000;
@@ -47,7 +50,7 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ ok: false, reason: "method" });
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chats = String(process.env.TELEGRAM_CHAT_ID || "").split(",").map(s => s.trim()).filter(Boolean);
+  const chats = String(process.env.TELEGRAM_CHAT_ID || SHOP_CHAT_ID).split(",").map(s => s.trim()).filter(Boolean);
   if (!token || !chats.length) return res.status(200).json({ ok: false, reason: "no-key" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
