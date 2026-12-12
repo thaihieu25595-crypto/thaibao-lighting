@@ -53,7 +53,7 @@ function headFor(route) {
     tags.push(jsonLd({
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: p.name + (p.code ? ' ' + p.code : ''),
+      name: p.name,
       description: p.desc,
       image: abs(p.img),
       ...(p.code ? { sku: p.code, mpn: p.code } : {}),

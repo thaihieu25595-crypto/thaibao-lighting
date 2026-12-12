@@ -459,7 +459,7 @@ export function getMeta(route) {
     case "product": {
       const p = route.product;
       return {
-        title: p.name + (p.code ? " " + p.code : "") + " – giá " + fmt(p.price) + tail,
+        title: p.name + " – giá " + fmt(p.price) + tail,
         desc: clip(p.desc + " Giá " + fmt(p.price) + ". Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
         image: p.img,
       };
