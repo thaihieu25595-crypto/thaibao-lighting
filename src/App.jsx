@@ -413,12 +413,6 @@ function CheckoutPage({ cart, setCart, notify }) {
     })();
   };
 
-  // Đặt nhanh: chép danh sách sản phẩm rồi mở Zalo, khách tự nhắn thêm địa chỉ
-  const quickZalo = () => {
-    const t = ["Tôi muốn đặt:", ...cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty)), "Tạm tính: " + fmt(sub)].join("\n");
-    notify(copyText(t) ? "Đã chép danh sách sản phẩm. Dán vào Zalo rồi bấm Gửi" : "Anh/chị nhắn tên sản phẩm cho cửa hàng qua Zalo");
-  };
-
   // Chép đơn ngay trong lúc khách bấm, rồi để chính đường link mở Zalo (không chờ gì trước khi mở)
   const sendZalo = () => {
     const ok = copyText(done.text);
@@ -497,12 +491,6 @@ function CheckoutPage({ cart, setCart, notify }) {
     <form className="co-page co-grid" onSubmit={submit} noValidate>
       <div className="co-col">
         <h1 className="co-title">Đặt hàng</h1>
-        <div className="co-box co-how">
-          <b>Đặt hàng trong 2 bước</b>
-          <ol><li>Điền thông tin nhận hàng, chuyển khoản cọc theo mã QR ở phần Thanh toán</li>
-            <li>Đính kèm ảnh đã chuyển khoản rồi bấm <b>Xác nhận đã chuyển khoản cọc</b>, cửa hàng nhận đơn ngay</li></ol>
-          <a className="co-btn co-zalo" href={ZALO_URL} onClick={quickZalo}>💬 Hoặc nhắn Zalo đặt nhanh, không cần điền</a>
-        </div>
         <div className="co-box">
           <h2>Sản phẩm ({cart.reduce((s, i) => s + i.qty, 0)})</h2>
           {cart.map(i => (
