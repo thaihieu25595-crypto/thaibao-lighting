@@ -933,6 +933,25 @@ export default function App({ initialPath = "/" }) {
         <div className="about-section"><h2>Cần tư vấn?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
       </div>}
 
+      {view==="warranty"&&<div className="about-page">
+        <div className="about-hero"><h1>CHÍNH SÁCH BẢO HÀNH</h1><p>Thái Bảo Lighting bảo hành 1 năm cho mọi sản phẩm và đổi mới trong 7 ngày đầu nếu sản phẩm lỗi do nhà sản xuất.</p></div>
+        <div className="about-section"><h2>Thời gian bảo hành</h2>
+          <p><b>1 năm</b> cho mọi sản phẩm, tính từ ngày anh/chị nhận hàng.</p>
+        </div>
+        <div className="about-section"><h2>Đổi mới trong 7 ngày</h2>
+          <p>Trong <b>7 ngày đầu</b> kể từ ngày nhận hàng, nếu sản phẩm lỗi do nhà sản xuất, Thái Bảo Lighting đổi cho anh/chị sản phẩm mới cùng mẫu.</p>
+        </div>
+        <div className="about-section"><h2>Cách yêu cầu bảo hành, đổi hàng</h2><ol className="guide-steps">
+          <li>Gọi hoặc nhắn Zalo {HOTLINE_DISPLAY}, báo mã đơn hàng hoặc số điện thoại đặt hàng.</li>
+          <li>Gửi ảnh hoặc video sản phẩm bị lỗi.</li>
+          <li>Nhân viên kiểm tra và hẹn thời gian đổi hoặc bảo hành.</li>
+        </ol></div>
+        <div className="about-section"><h2>Trường hợp không được bảo hành</h2>
+          <p>Sản phẩm hư do va đập, rơi vỡ, vào nước, lắp đặt sai hướng dẫn hoặc đã tự ý tháo sửa.</p>
+        </div>
+        <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
+      </div>}
+
       {view==="notfound"&&<div className="notfound">
         <h1>Không tìm thấy trang</h1>
         <p style={{color:"var(--muted)",marginBottom:20}}>Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p>
@@ -943,7 +962,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-grid">
           <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
-          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
+          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
           <div><h4>LIÊN HỆ</h4>
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
