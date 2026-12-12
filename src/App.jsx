@@ -132,17 +132,31 @@ function copyText(text) {
   return ok;
 }
 const PHONE_RE = /^0\d{9}$/;
-// Kiểm tra địa chỉ có vẻ thật: đủ chữ, có dấu tiếng Việt hoặc có từ như đường, phường, quận, hẻm, p.3, q5...
-const ADDR_WORDS = /\b(duong|pho|phuong|quan|huyen|xa|thi tran|tinh|tp|thanh pho|ap|thon|xom|khu|kp|khom|to|hem|ngo|ngach|kiet|so|lo|chung cu|cc|toa|block|tang|street|st|ward|district)\b|\b[pqf]\.?\s?\d+\b/;
+// Kiểm tra địa chỉ có vẻ thật: đủ chữ, có phường/xã hoặc quận/huyện/tỉnh, và các chữ có dấu phải là tiếng Việt đúng
+const ADDR_AREA = /\b(phuong|xa|thi tran|thi xa|quan|huyen|tp|thanh pho|tinh|dac khu|ward|district|city|hcm|hn|ha noi|ho chi minh|sai gon|da nang|hai phong|can tho|hue)\b|\b[pqf]\.?\s?\d+\b|\b[pq]\.\s?[a-z]/;
+const VN_WORD = new RegExp("^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnprstvx])?(?:" +
+  "(?:uye|ie|ye|uo|oa|oe|uy|ua|ue|oo|a|e|i|o|u|y)(?:c|m|n|ng|p|t)?" +
+  "|(?:uye|ie|ye|oa|oe|uy|ue|a|e|i|y)(?:ch|nh)" +
+  "|ieu|yeu|oai|oay|uay|uoi|uou|uya|uyu|oeo|ai|ao|au|ay|eo|eu|ia|iu|oi|ui|uu)$");
 function addrProblem(raw) {
   const s = String(raw || "").trim();
   if (!s) return "Nhập địa chỉ nhận hàng";
-  const words = s.split(/[\s,.;/-]+/).filter(Boolean);
-  const plain = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
-  const odd = plain.split(/[^a-z]+/).some(w => w.length > 8 || /[bcdfghjklmnpqrstvwxz]{4,}|[aeiouy]{4,}/.test(w));
-  if (s.length < 12 || words.length < 3 || odd || !(/[^\x00-\x7F]/.test(s) || ADDR_WORDS.test(plain)))
-    return "Địa chỉ chưa rõ, ghi đủ số nhà, tên đường, phường/xã, quận/huyện";
-  return "";
+  const bad = "Địa chỉ chưa đúng, ghi rõ số nhà, tên đường, phường/xã, quận/huyện hoặc tỉnh/thành";
+  const plain = w => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+  const words = s.split(/[\s,.;/()-]+/).filter(Boolean);
+  if (s.length < 12 || words.length < 4 || !ADDR_AREA.test(plain(s))) return bad;
+  let odd = 0, alpha = 0;
+  for (const w of words) {
+    if (/\d/.test(w)) continue;
+    const p = plain(w);
+    if (!/^[a-z]+$/.test(p)) continue;
+    if (p.length <= 3 && !/[aeiouy]/.test(p)) continue; // viết tắt: tp, kp, cc, hcm
+    alpha++;
+    if (VN_WORD.test(p)) continue;
+    if (/[^\x00-\x7F]/.test(w) || p.length > 8) return bad; // chữ có dấu mà sai tiếng Việt, hoặc dãy chữ dài vô nghĩa
+    odd++;
+  }
+  return odd >= 2 && odd * 10 > alpha * 4 ? bad : "";
 }
 const AREAS = ["TP. Hồ Chí Minh (nội thành)", "TP. Hồ Chí Minh (ngoại thành)", "Tỉnh, thành khác"];
 const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí qua Zalo khi xác nhận đơn" : "Chọn khu vực để xem";
