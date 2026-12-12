@@ -284,6 +284,23 @@ async function makeOrderImage({ code, info, items, sub }) {
   return new Promise(r => out.toBlob(b => r(b ? new File([b], "don-hang-" + code + ".jpg", { type: "image/jpeg" }) : null), "image/jpeg", 0.9));
 }
 
+// Đọc ảnh thành chuỗi để gửi lên máy chủ; ảnh chuyển khoản được thu nhỏ cho nhẹ
+const fileToDataUrl = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+async function shrinkImage(file, max = 1600) {
+  try {
+    const url = URL.createObjectURL(file);
+    const im = await loadImg(url);
+    URL.revokeObjectURL(url);
+    if (!im) return fileToDataUrl(file);
+    const r = Math.min(1, max / Math.max(im.width, im.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.85);
+  } catch { return fileToDataUrl(file); }
+}
+
 // Xem trước ảnh đơn hàng và ảnh chuyển khoản đã gửi
 function SentPreview({ files }) {
   const [urls, setUrls] = useState([]);
@@ -312,6 +329,7 @@ function CheckoutPage({ cart, setCart, notify }) {
   // Ảnh đơn hàng làm sẵn khi khách điền đủ, để lúc bấm Xác nhận mở chia sẻ sang Zalo được ngay
   const [orderFile, setOrderFile] = useState(null);
   const [sentFiles, setSentFiles] = useState(null);
+  const [sending, setSending] = useState(false);
   useEffect(() => {
     // Khách quay lại từ Zalo mà chưa có giỏ mới thì vẫn thấy đơn chưa gửi
     try {
@@ -369,21 +387,30 @@ function CheckoutPage({ cart, setCart, notify }) {
     const text = ["ĐƠN HÀNG " + oc, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
-      "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: tôi gửi kèm trong Zalo"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+      "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: có gửi kèm"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
     const order = { code: oc, text, phone, total: sub };
     const finish = (o, files) => { setSentFiles(files || null); setDone(o); setCart([]); window.scrollTo(0, 0); };
-    // Một lần bấm: mở bảng chia sẻ của điện thoại với ảnh đơn hàng và ảnh chuyển khoản, khách chọn Zalo rồi chọn cửa hàng
-    const files = orderFile && proof ? [orderFile, proof] : null;
-    if (files && navigator.canShare && navigator.canShare({ files })) {
-      navigator.share({ files, title: "Đơn hàng " + oc })
-        .then(() => finish({ ...order, shared: true }, files))
-        .catch(er => {
-          if (er && er.name === "AbortError") notify("Anh/chị chọn Zalo rồi chọn Thái Bảo Lighting để gửi đơn");
-          else finish(order, files);
-        });
-      return;
-    }
-    finish(order, files);
+    if (sending) return;
+    // Gửi đơn, ảnh đơn hàng và ảnh chuyển khoản thẳng về Telegram của cửa hàng.
+    // Chưa cài Telegram hoặc gửi lỗi thì chuyển sang màn hình gửi đơn qua Zalo như trước.
+    setSending(true);
+    (async () => {
+      let file = orderFile;
+      try {
+        if (!file) file = await makeOrderImage({ code: oc, items: cart, sub, info: { name: f.name.trim(), phone, address: f.address.trim(), area: f.area, note: f.note.trim() } });
+      } catch { file = null; }
+      let sent = false;
+      if (proof) {
+        try {
+          const [orderImg, proofImg] = await Promise.all([file ? fileToDataUrl(file) : null, shrinkImage(proof)]);
+          const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: oc, text, orderImg, proofImg }) });
+          const data = await r.json().catch(() => ({}));
+          sent = !!data.ok;
+        } catch { sent = false; }
+      }
+      setSending(false);
+      finish(sent ? { ...order, sent: true } : order, file ? [file, proof].filter(Boolean) : null);
+    })();
   };
 
   // Đặt nhanh: chép danh sách sản phẩm rồi mở Zalo, khách tự nhắn thêm địa chỉ
@@ -399,9 +426,6 @@ function CheckoutPage({ cart, setCart, notify }) {
     notify(ok ? "Đã chép đơn. Dán vào ô chat Zalo rồi bấm Gửi" : "Chưa chép được, anh/chị chép nội dung đơn bên dưới");
   };
   const canShare = !!(proof && navigator.canShare && navigator.canShare({ files: [proof] }));
-  const shareAgain = () => {
-    navigator.share({ files: sentFiles, title: "Đơn hàng " + done.code }).catch(() => {});
-  };
   const leave = () => { setDone(null); setSentFiles(null); setProof(null); try { sessionStorage.removeItem("tb-order"); } catch { /* bỏ qua */ } navigate("/"); };
   const shareProof = () => {
     navigator.share({ files: [proof], text: "Ảnh chuyển khoản cọc đơn " + done.code })
@@ -413,17 +437,15 @@ function CheckoutPage({ cart, setCart, notify }) {
     notify(ok ? "Đã chép nội dung đơn hàng" : "Anh/chị giữ ngón tay lên nội dung đơn để chép");
   };
 
-  if (done && done.shared && sentFiles) return (
+  if (done && done.sent) return (
     <div className="co-page">
       <div className="co-box co-done co-sent">
         <div className="co-done-icon">✓</div>
-        <h1>Đơn {done.code} đã chuyển sang Zalo</h1>
-        <p>Nếu chưa bấm Gửi, anh/chị mở Zalo, chọn <b>Thái Bảo Lighting</b> ({HOTLINE_DISPLAY}) rồi bấm <b>Gửi</b>. Cửa hàng nhận ảnh đơn hàng và ảnh chuyển khoản sẽ gọi xác nhận đơn.</p>
-        <SentPreview files={sentFiles}/>
-        <button className="co-btn co-zalo" onClick={shareAgain}>📤 Gửi lại ảnh đơn qua Zalo</button>
-        <a className="co-btn co-sms" href={ZALO_URL} {...ext}>💬 Mở chat Zalo với cửa hàng</a>
-        <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Gọi {HOTLINE_DISPLAY}</a>
-        <button className="co-link" onClick={leave}>Đã gửi xong, tiếp tục xem sản phẩm →</button>
+        <h1>Đã gửi đơn {done.code}</h1>
+        <p>Cửa hàng đã nhận đơn hàng và ảnh chuyển khoản cọc của anh/chị. Nhân viên sẽ gọi số {done.phone} để xác nhận đơn và thời gian giao.</p>
+        {sentFiles && <SentPreview files={sentFiles}/>}
+        <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Cần gấp? Gọi {HOTLINE_DISPLAY}</a>
+        <button className="co-link" onClick={leave}>Tiếp tục xem sản phẩm →</button>
       </div>
     </div>
   );
@@ -476,10 +498,9 @@ function CheckoutPage({ cart, setCart, notify }) {
       <div className="co-col">
         <h1 className="co-title">Đặt hàng</h1>
         <div className="co-box co-how">
-          <b>Đặt hàng qua Zalo</b>
+          <b>Đặt hàng trong 2 bước</b>
           <ol><li>Điền thông tin nhận hàng, chuyển khoản cọc theo mã QR ở phần Thanh toán</li>
-            <li>Đính kèm ảnh đã chuyển khoản, bấm <b>Xác nhận đã chuyển khoản cọc</b></li>
-            <li>Chọn <b>Zalo</b>, chọn <b>Thái Bảo Lighting</b> rồi bấm <b>Gửi</b></li></ol>
+            <li>Đính kèm ảnh đã chuyển khoản rồi bấm <b>Xác nhận đã chuyển khoản cọc</b>, cửa hàng nhận đơn ngay</li></ol>
           <a className="co-btn co-zalo" href={ZALO_URL} onClick={quickZalo}>💬 Hoặc nhắn Zalo đặt nhanh, không cần điền</a>
         </div>
         <div className="co-box">
@@ -531,12 +552,12 @@ function CheckoutPage({ cart, setCart, notify }) {
           <div className="co-row co-total"><span>Tổng cộng</span><b>{fmt(sub)}</b></div>
           <div className="co-row"><span>Đặt cọc</span><span>{depositOf(sub) == null ? "Báo qua Zalo" : fmt(depositOf(sub))}</span></div>
           {f.area && f.area !== AREAS[0] && <div className="co-note">Phí giao ngoài nội thành TP. Hồ Chí Minh được báo qua Zalo và cộng thêm khi xác nhận đơn.</div>}
-          <button type="submit" className={"co-btn co-main" + (ready ? " co-ready" : "")}>{btnLabel}</button>
-          {ready && needProof && <div className="co-note">Bấm nút trên, máy mở bảng chia sẻ: chọn Zalo rồi chọn Thái Bảo Lighting để gửi ảnh đơn hàng kèm ảnh chuyển khoản.</div>}
+          <button type="submit" className={"co-btn co-main" + (ready ? " co-ready" : "")} disabled={sending}>{sending ? "Đang gửi đơn..." : btnLabel}</button>
+          {ready && needProof && <div className="co-note">Bấm nút trên là đơn hàng và ảnh chuyển khoản được gửi thẳng tới cửa hàng.</div>}
           <div className="co-note">Cần tư vấn trước? <a href={ZALO_URL} {...ext}>Chat Zalo</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>
         </div>
       </div>
-      <div className={"co-bar" + (ready ? " co-bar-ready" : "")}><div><small>Tổng cộng</small><b>{fmt(sub)}</b></div><button type="submit" className="co-btn co-main">{btnLabel}</button></div>
+      <div className={"co-bar" + (ready ? " co-bar-ready" : "")}><div><small>Tổng cộng</small><b>{fmt(sub)}</b></div><button type="submit" className="co-btn co-main" disabled={sending}>{sending ? "Đang gửi đơn..." : btnLabel}</button></div>
     </form>
   );
 }
