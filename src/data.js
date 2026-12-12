@@ -381,7 +381,7 @@ PRODUCTS.forEach(p => {
 });
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", checkout: "/dat-hang" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -446,6 +446,10 @@ export function getMeta(route) {
     case "guide": return {
       title: "Hướng dẫn mua hàng và phí giao hàng" + tail,
       desc: "Cách đặt mua đèn trang trí tại Thái Bảo Lighting: chọn mẫu, đặt hàng, cọc 30% qua chuyển khoản, phần còn lại trả khi nhận hàng. Miễn phí giao nội thành TP. Hồ Chí Minh.",
+    };
+    case "warranty": return {
+      title: "Chính sách bảo hành và đổi trả" + tail,
+      desc: "Thái Bảo Lighting bảo hành 1 năm cho mọi sản phẩm, đổi mới trong 7 ngày đầu nếu lỗi do nhà sản xuất. Gọi hoặc nhắn Zalo " + HOTLINE_DISPLAY + " để được hỗ trợ.",
     };
     case "checkout": return {
       title: "Đặt hàng" + tail,
