@@ -344,6 +344,8 @@ a{color:inherit;}
 .co-field input,.co-field select,.co-field textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff;outline:none;}
 .co-field input:focus,.co-field select:focus,.co-field textarea:focus{border-color:var(--blue);}
 .co-field textarea{height:80px;resize:vertical;}
+.co-field select:disabled{background:#f5f5f5;color:#999;}
+.co-hint{display:block;font-size:12px;color:#15803d;margin-top:4px;font-style:normal;}
 .co-field em{display:block;color:var(--red);font-size:12px;font-style:normal;margin-top:4px;}
 .co-radio{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--blue);border-radius:8px;padding:12px;background:#f3f8fd;}
 .co-radio input{margin-top:3px;accent-color:var(--blue);}

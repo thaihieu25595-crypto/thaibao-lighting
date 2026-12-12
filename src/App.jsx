@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect, createContext, useContext } from "react";
+﻿import { useState, useRef, useEffect, createContext, useContext, useMemo } from "react";
 import {
   CATALOGUES_TRANG_TRI, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
@@ -132,32 +132,43 @@ function copyText(text) {
   return ok;
 }
 const PHONE_RE = /^0\d{9}$/;
-// Kiểm tra địa chỉ có vẻ thật: đủ chữ, có phường/xã hoặc quận/huyện/tỉnh, và các chữ có dấu phải là tiếng Việt đúng
-const ADDR_AREA = /\b(phuong|xa|thi tran|thi xa|quan|huyen|tp|thanh pho|tinh|dac khu|ward|district|city|hcm|hn|ha noi|ho chi minh|sai gon|da nang|hai phong|can tho|hue)\b|\b[pqf]\.?\s?\d+\b|\b[pq]\.\s?[a-z]/;
+// Kiểm tra số nhà, tên đường: không trống, không phải dãy chữ vô nghĩa, chữ có dấu phải đúng tiếng Việt
 const VN_WORD = new RegExp("^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnprstvx])?(?:" +
   "(?:uye|ie|ye|uo|oa|oe|uy|ua|ue|oo|a|e|i|o|u|y)(?:c|m|n|ng|p|t)?" +
   "|(?:uye|ie|ye|oa|oe|uy|ue|a|e|i|y)(?:ch|nh)" +
   "|ieu|yeu|oai|oay|uay|uoi|uou|uya|uyu|oeo|ai|ao|au|ay|eo|eu|ia|iu|oi|ui|uu)$");
-function addrProblem(raw) {
+function streetProblem(raw) {
   const s = String(raw || "").trim();
-  if (!s) return "Nhập địa chỉ nhận hàng";
-  const bad = "Địa chỉ chưa đúng, ghi rõ số nhà, tên đường, phường/xã, quận/huyện hoặc tỉnh/thành";
+  if (!s) return "Nhập số nhà, tên đường";
+  const bad = "Số nhà, tên đường chưa đúng, anh/chị ghi lại giúp cửa hàng";
   const plain = w => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
   const words = s.split(/[\s,.;/()-]+/).filter(Boolean);
-  if (s.length < 12 || words.length < 4 || !ADDR_AREA.test(plain(s))) return bad;
+  if (s.length < 4 || words.length < 2) return bad;
   let odd = 0, alpha = 0;
   for (const w of words) {
     if (/\d/.test(w)) continue;
     const p = plain(w);
     if (!/^[a-z]+$/.test(p)) continue;
-    if (p.length <= 3 && !/[aeiouy]/.test(p)) continue; // viết tắt: tp, kp, cc, hcm
+    if (p.length <= 3 && !/[aeiouy]/.test(p)) continue; // viết tắt: kp, cc
     alpha++;
     if (VN_WORD.test(p)) continue;
     if (/[^\x00-\x7F]/.test(w) || p.length > 8) return bad; // chữ có dấu mà sai tiếng Việt, hoặc dãy chữ dài vô nghĩa
     odd++;
   }
-  return odd >= 2 && odd * 10 > alpha * 4 ? bad : "";
+  return odd >= 2 && odd * 10 > alpha * 4 && !/\d/.test(s) ? bad : ""; // tên tòa nhà tiếng Anh có số nhà vẫn nhận
 }
+// Danh sách tỉnh/thành, quận/huyện, phường/xã (Tổng cục Thống kê) kèm tên phường/xã mới sau sáp nhập 1/7/2025.
+// Tải khi mở trang Đặt hàng: { p: [[mã, tên]], d: { mãTỉnh: [[mã, tên]] }, w: { mãQuận: [[tên, sốThứTựTênMới]] }, n: [[phườngMới, tỉnhMới]] }
+let geoCache = null;
+function loadGeo() {
+  if (!geoCache) geoCache = fetch("/dia-chi.json").then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { geoCache = null; throw e; });
+  return geoCache;
+}
+const byName = new Intl.Collator("vi", { numeric: true }).compare;
+const sortPlaces = list => [...list].sort((a, b) => {
+  const rank = n => /^(Quận|Phường) \d/.test(n) ? 0 : /^(Quận|Phường|Thành phố|Thị xã)/.test(n) ? 1 : /^Thị trấn/.test(n) ? 2 : 3;
+  return rank(a[1]) - rank(b[1]) || byName(a[1], b[1]);
+});
 const AREAS = ["TP. Hồ Chí Minh (nội thành)", "TP. Hồ Chí Minh (ngoại thành)", "Tỉnh, thành khác"];
 const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí qua Zalo khi xác nhận đơn" : "Chọn khu vực để xem";
 const depositText = (total, code) => {
@@ -261,7 +272,7 @@ async function makeOrderImage({ code, info, items, sub }) {
   let y = 250;
   // Người nhận
   font(30, true); text("NGƯỜI NHẬN", P, y, "#0D5EAF"); y += 52;
-  const rows = [["Họ tên", info.name], ["SĐT", info.phone], ["Địa chỉ", info.address], ["Khu vực", info.area]];
+  const rows = [["Họ tên", info.name], ["SĐT", info.phone], ["Địa chỉ", info.address], ...(info.newAddr ? [["Địa chỉ mới", info.newAddr]] : []), ["Khu vực", info.area]];
   if (info.note) rows.push(["Ghi chú", info.note]);
   for (const [k, v] of rows) {
     font(30); text(k, P, y, "#666");
@@ -345,7 +356,22 @@ function DownloadOrder({ file }) {
 // Trang đặt hàng: giỏ hàng, thông tin nhận hàng, giao hàng, thanh toán khi nhận hàng
 function CheckoutPage({ cart, setCart, notify }) {
   const navigate = useContext(NavContext);
-  const [f, setF] = useState({ name: "", phone: "", address: "", area: "", note: "" });
+  const [f, setF] = useState({ name: "", phone: "", prov: "", dist: "", ward: "", address: "", note: "" });
+  const [geo, setGeo] = useState(null);
+  const [geoErr, setGeoErr] = useState(false);
+  useEffect(() => { let off = false; loadGeo().then(g => { if (!off) setGeo(g); }).catch(() => { if (!off) setGeoErr(true); }); return () => { off = true; }; }, []);
+  const provName = (geo?.p.find(x => x[0] === f.prov) || [])[1] || "";
+  const dists = useMemo(() => geo && f.prov ? sortPlaces(geo.d[f.prov] || []) : [], [geo, f.prov]);
+  const distName = (dists.find(x => x[0] === f.dist) || [])[1] || "";
+  const wards = useMemo(() => geo && f.dist ? sortPlaces((geo.w[f.dist] || []).map((w, i) => [String(i), w[0], w[1]])) : [], [geo, f.dist]);
+  const wardRow = wards.find(x => x[0] === f.ward);
+  const wardName = wardRow ? wardRow[1] : "";
+  const newPlace = wardRow && wardRow[2] != null && geo.n[wardRow[2]] ? geo.n[wardRow[2]] : null;
+  const newAddr = newPlace ? newPlace[0] + ", " + (newPlace[1] === "Hồ Chí Minh" ? "TP. Hồ Chí Minh" : newPlace[1]) : "";
+  // Khu vực giao hàng tự theo địa chỉ: quận của TP. HCM là nội thành, huyện là ngoại thành
+  const area = !f.prov ? "" : f.prov !== "79" ? AREAS[2] : !distName ? "" : /^Huyện/.test(distName) ? AREAS[1] : AREAS[0];
+  const fullAddr = [f.address.trim(), wardName, distName, provName === "Hồ Chí Minh" ? "TP. Hồ Chí Minh" : provName].filter(Boolean).join(", ");
+  const pick = k => e => { const v = e.target.value; setF(o => ({ ...o, [k]: v, ...(k === "prov" ? { dist: "", ward: "" } : k === "dist" ? { ward: "" } : {}) })); };
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
   const [proof, setProof] = useState(null);
@@ -371,7 +397,7 @@ function CheckoutPage({ cart, setCart, notify }) {
   const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const qty = (id, d) => setCart(c => c.map(i => i.id === id ? { ...i, qty: Math.max(1, i.qty + d) } : i));
   const cleanPhone = f.phone.replace(/[\s.]/g, "");
-  const ready = !!(f.name.trim() && PHONE_RE.test(cleanPhone) && !addrProblem(f.address) && f.area);
+  const ready = !!(f.name.trim() && PHONE_RE.test(cleanPhone) && wardName && !streetProblem(f.address));
   const needProof = !!DEPOSIT.bank;
   const btnLabel = ready && needProof ? "Xác nhận đã chuyển khoản cọc" : "Đặt hàng";
   useEffect(() => {
@@ -379,11 +405,11 @@ function CheckoutPage({ cart, setCart, notify }) {
     if (!ready || !code || !cart.length) return;
     let off = false;
     const t = setTimeout(() => {
-      makeOrderImage({ code, items: cart, sub, info: { name: f.name.trim(), phone: cleanPhone, address: f.address.trim(), area: f.area, note: f.note.trim() } })
+      makeOrderImage({ code, items: cart, sub, info: { name: f.name.trim(), phone: cleanPhone, address: fullAddr, newAddr, area, note: f.note.trim() } })
         .then(fl => { if (!off) setOrderFile(fl); }).catch(() => {});
     }, 300);
     return () => { off = true; clearTimeout(t); };
-  }, [ready, code, cart, f.name, f.phone, f.address, f.area, f.note]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, code, cart, f.name, f.phone, fullAddr, newAddr, area, f.note]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = e => {
     e.preventDefault();
@@ -391,10 +417,12 @@ function CheckoutPage({ cart, setCart, notify }) {
     const er = {};
     if (!f.name.trim()) er.name = "Nhập họ tên người nhận";
     if (!PHONE_RE.test(phone)) er.phone = "Số điện thoại gồm 10 số, bắt đầu bằng 0";
-    if (addrProblem(f.address)) er.address = addrProblem(f.address);
-    if (!f.area) er.area = "Chọn khu vực giao hàng";
+    if (!f.prov) er.prov = geoErr ? "Chưa tải được danh sách, anh/chị tải lại trang" : "Chọn tỉnh/thành";
+    else if (!f.dist) er.dist = "Chọn quận/huyện";
+    else if (!wardName) er.ward = "Chọn phường/xã";
+    if (streetProblem(f.address)) er.address = streetProblem(f.address);
     setErr(er);
-    const bad = ["name", "phone", "area", "address"].find(k => er[k]);
+    const bad = ["name", "phone", "prov", "dist", "ward", "address"].find(k => er[k]);
     if (bad) {
       // Trên điện thoại ô lỗi nằm phía trên, khách không thấy: cuộn tới ô đó và báo rõ
       const el = document.getElementById("co-" + bad);
@@ -411,8 +439,8 @@ function CheckoutPage({ cart, setCart, notify }) {
     const oc = code || orderCode();
     const lines = cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty));
     const text = ["ĐƠN HÀNG " + oc, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
-      "Địa chỉ: " + f.address.trim(), "Khu vực: " + f.area, "Sản phẩm:", ...lines,
-      "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(f.area),
+      "Địa chỉ: " + fullAddr, ...(newAddr ? ["Địa chỉ mới (sau sáp nhập): " + newAddr] : []), "Khu vực: " + area, "Sản phẩm:", ...lines,
+      "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(area),
       "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(proof ? ["Ảnh đã chuyển khoản: có gửi kèm"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
     const order = { code: oc, text, phone, total: sub };
     const finish = (o, files) => { setSentFiles(files || null); setDone(o); setCart([]); window.scrollTo(0, 0); };
@@ -423,7 +451,7 @@ function CheckoutPage({ cart, setCart, notify }) {
     (async () => {
       let file = orderFile;
       try {
-        if (!file) file = await makeOrderImage({ code: oc, items: cart, sub, info: { name: f.name.trim(), phone, address: f.address.trim(), area: f.area, note: f.note.trim() } });
+        if (!file) file = await makeOrderImage({ code: oc, items: cart, sub, info: { name: f.name.trim(), phone, address: fullAddr, newAddr, area, note: f.note.trim() } });
       } catch { file = null; }
       let sent = false;
       if (proof) {
@@ -541,13 +569,23 @@ function CheckoutPage({ cart, setCart, notify }) {
             <input id="co-name" value={f.name} onChange={set("name")} autoComplete="name"/>{err.name && <em>{err.name}</em>}</label>
           <label className="co-field"><span>Số điện thoại *</span>
             <input id="co-phone" value={f.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="VD: 0912345678"/>{err.phone && <em>{err.phone}</em>}</label>
-          <label className="co-field"><span>Khu vực giao hàng *</span>
-            <select id="co-area" value={f.area} onChange={set("area")}>
-              <option value="">Chọn khu vực</option>
-              {AREAS.map(a => <option key={a}>{a}</option>)}
-            </select>{err.area && <em>{err.area}</em>}</label>
-          <label className="co-field"><span>Địa chỉ nhận hàng *</span>
-            <input id="co-address" value={f.address} onChange={set("address")} autoComplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện"/>{err.address && <em>{err.address}</em>}</label>
+          <label className="co-field"><span>Tỉnh / thành *</span>
+            <select id="co-prov" value={f.prov} onChange={pick("prov")} disabled={!geo}>
+              <option value="">{geo ? "Chọn tỉnh/thành" : geoErr ? "Chưa tải được, tải lại trang" : "Đang tải..."}</option>
+              {geo?.p.map(x => <option key={x[0]} value={x[0]}>{x[1]}</option>)}
+            </select>{err.prov && <em>{err.prov}</em>}</label>
+          <label className="co-field"><span>Quận / huyện *</span>
+            <select id="co-dist" value={f.dist} onChange={pick("dist")} disabled={!f.prov}>
+              <option value="">Chọn quận/huyện</option>
+              {dists.map(x => <option key={x[0]} value={x[0]}>{x[1]}</option>)}
+            </select>{err.dist && <em>{err.dist}</em>}</label>
+          <label className="co-field"><span>Phường / xã *</span>
+            <select id="co-ward" value={f.ward} onChange={pick("ward")} disabled={!f.dist}>
+              <option value="">Chọn phường/xã</option>
+              {wards.map(x => <option key={x[0]} value={x[0]}>{x[1]}</option>)}
+            </select>{err.ward && <em>{err.ward}</em>}{newAddr && <small className="co-hint">Địa chỉ mới: {newAddr}</small>}</label>
+          <label className="co-field"><span>Số nhà, tên đường *</span>
+            <input id="co-address" value={f.address} onChange={set("address")} autoComplete="address-line1" placeholder="VD: 123 Nguyễn Trãi"/>{err.address && <em>{err.address}</em>}</label>
           <label className="co-field"><span>Ghi chú</span>
             <textarea value={f.note} onChange={set("note")} placeholder="Thời gian nhận hàng, cần lắp đặt, xuất hóa đơn..."/></label>
         </div>
@@ -562,10 +600,10 @@ function CheckoutPage({ cart, setCart, notify }) {
         <div className="co-box co-sum">
           <h2>Tóm tắt đơn hàng</h2>
           <div className="co-row"><span>Tạm tính</span><span>{fmt(sub)}</span></div>
-          <div className="co-row"><span>Vận chuyển</span><span>{shipText(f.area)}</span></div>
+          <div className="co-row"><span>Vận chuyển</span><span>{shipText(area)}</span></div>
           <div className="co-row co-total"><span>Tổng cộng</span><b>{fmt(sub)}</b></div>
           <div className="co-row"><span>Đặt cọc</span><span>{depositOf(sub) == null ? "Báo qua Zalo" : fmt(depositOf(sub))}</span></div>
-          {f.area && f.area !== AREAS[0] && <div className="co-note">Phí giao ngoài nội thành TP. Hồ Chí Minh được báo qua Zalo và cộng thêm khi xác nhận đơn.</div>}
+          {area && area !== AREAS[0] && <div className="co-note">Phí giao ngoài nội thành TP. Hồ Chí Minh được báo qua Zalo và cộng thêm khi xác nhận đơn.</div>}
           <button type="submit" className={"co-btn co-main" + (ready ? " co-ready" : "")} disabled={sending}>{sending ? "Đang gửi đơn..." : btnLabel}</button>
           {ready && needProof && <div className="co-note">Bấm nút trên là đơn hàng và ảnh chuyển khoản được gửi thẳng tới cửa hàng.</div>}
           <div className="co-note">Cần tư vấn trước? <a href={ZALO_URL} {...ext}>Chat Zalo</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>
