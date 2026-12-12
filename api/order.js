@@ -5,7 +5,7 @@
 // Nếu không có TELEGRAM_CHAT_ID trên Vercel thì dùng SHOP_CHAT_ID ghi sẵn bên dưới.
 // Khi chưa cài hoặc Telegram lỗi: trả { ok: false }, trang Đặt hàng tự chuyển sang gửi đơn qua Zalo.
 
-const SHOP_CHAT_ID = ""; // Id Telegram của cửa hàng, ghi khi đã có
+const SHOP_CHAT_ID = "5802719983"; // Id Telegram của cửa hàng (anh Rum)
 
 const hits = new Map();
 const LIMIT = 6, WINDOW_MS = 10 * 60 * 1000;
