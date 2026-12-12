@@ -132,6 +132,18 @@ function copyText(text) {
   return ok;
 }
 const PHONE_RE = /^0\d{9}$/;
+// Kiểm tra địa chỉ có vẻ thật: đủ chữ, có dấu tiếng Việt hoặc có từ như đường, phường, quận, hẻm, p.3, q5...
+const ADDR_WORDS = /\b(duong|pho|phuong|quan|huyen|xa|thi tran|tinh|tp|thanh pho|ap|thon|xom|khu|kp|khom|to|hem|ngo|ngach|kiet|so|lo|chung cu|cc|toa|block|tang|street|st|ward|district)\b|\b[pqf]\.?\s?\d+\b/;
+function addrProblem(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "Nhập địa chỉ nhận hàng";
+  const words = s.split(/[\s,.;/-]+/).filter(Boolean);
+  const plain = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+  const odd = plain.split(/[^a-z]+/).some(w => w.length > 8 || /[bcdfghjklmnpqrstvwxz]{4,}|[aeiouy]{4,}/.test(w));
+  if (s.length < 12 || words.length < 3 || odd || !(/[^\x00-\x7F]/.test(s) || ADDR_WORDS.test(plain)))
+    return "Địa chỉ chưa rõ, ghi đủ số nhà, tên đường, phường/xã, quận/huyện";
+  return "";
+}
 const AREAS = ["TP. Hồ Chí Minh (nội thành)", "TP. Hồ Chí Minh (ngoại thành)", "Tỉnh, thành khác"];
 const shipText = area => area === AREAS[0] ? "Miễn phí" : area ? "Báo phí qua Zalo khi xác nhận đơn" : "Chọn khu vực để xem";
 const depositText = (total, code) => {
@@ -345,7 +357,7 @@ function CheckoutPage({ cart, setCart, notify }) {
   const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const qty = (id, d) => setCart(c => c.map(i => i.id === id ? { ...i, qty: Math.max(1, i.qty + d) } : i));
   const cleanPhone = f.phone.replace(/[\s.]/g, "");
-  const ready = !!(f.name.trim() && PHONE_RE.test(cleanPhone) && f.address.trim() && f.area);
+  const ready = !!(f.name.trim() && PHONE_RE.test(cleanPhone) && !addrProblem(f.address) && f.area);
   const needProof = !!DEPOSIT.bank;
   const btnLabel = ready && needProof ? "Xác nhận đã chuyển khoản cọc" : "Đặt hàng";
   useEffect(() => {
@@ -365,7 +377,7 @@ function CheckoutPage({ cart, setCart, notify }) {
     const er = {};
     if (!f.name.trim()) er.name = "Nhập họ tên người nhận";
     if (!PHONE_RE.test(phone)) er.phone = "Số điện thoại gồm 10 số, bắt đầu bằng 0";
-    if (!f.address.trim()) er.address = "Nhập địa chỉ nhận hàng";
+    if (addrProblem(f.address)) er.address = addrProblem(f.address);
     if (!f.area) er.area = "Chọn khu vực giao hàng";
     setErr(er);
     const bad = ["name", "phone", "area", "address"].find(k => er[k]);
