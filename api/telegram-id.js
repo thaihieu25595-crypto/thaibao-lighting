@@ -13,7 +13,7 @@ function page(res, status, msg) {
 
 export default async function handler(req, res) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  if (!token) return page(res, 200, "Chưa có <b>TELEGRAM_BOT_TOKEN</b> trên Vercel. Thêm mã bot vào đó rồi bấm Redeploy, sau đó mở lại trang này.");
+  if (!token) return page(res, 200, "Chưa có <b>TELEGRAM_BOT_TOKEN</b> trên Vercel. Thêm mã bot vào đó (tick cả Production và Preview) rồi bấm Redeploy, sau đó mở lại trang này.");
   if (Date.now() - last < 15000) return page(res, 429, "Vừa gửi xong, đợi 15 giây rồi tải lại trang.");
   last = Date.now();
   try {
