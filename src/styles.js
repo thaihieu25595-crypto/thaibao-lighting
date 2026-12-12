@@ -414,4 +414,11 @@ a{color:inherit;}
 .co-proof-has img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;}
 .co-proof-has div{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
 .co-proof-has .co-copy{cursor:pointer;}
+.co-sent h1{color:#15803d;}
+.co-sent-imgs{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;}
+.co-sent-imgs img{width:46%;max-height:300px;object-fit:contain;object-position:top;border:1px solid #e5e7eb;border-radius:8px;background:#f6f7f9;}
+.co-ready{background:#16a34a;}
+@media(max-width:640px){
+.co-bar-ready .co-btn{padding:10px 14px;line-height:1.3;max-width:62%;font-size:13px;}
+}
 `;
