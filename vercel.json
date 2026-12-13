@@ -71,6 +71,371 @@
       "source": "/san-pham/den-op-tran-otpl3509t800",
       "destination": "/san-pham/den-op-tran-otpl3509t600",
       "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt72",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt39",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt38",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt52109",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt34e",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt5209",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt71",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt75",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt56t",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt56d",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt55t",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt55d",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt43",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt35",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt47",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt15",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt63",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt60",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt52154",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt52141",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt51",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt36",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt32",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt42",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt521443",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5247",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5602",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt33c",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt33nd",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt33n",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt57",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4801",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt52k014",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt70",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt77",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt37",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt54d",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt54v",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt5225",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt46",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt5228",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt8910",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt45",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4808",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5277",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt78",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5216",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt48011",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt42055",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt74",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5218",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt44",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4224",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt42001",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5213",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt5214",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt31b",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt31a",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt31d",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt31c",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt9288d",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt9288t",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt59",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt41",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt521442",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4240",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4201",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4293",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4203",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt1096",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt4256",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt2795",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt2794",
+      "destination": "/quat-tran",
+      "permanent": true
     }
   ]
 }
