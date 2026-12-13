@@ -1,4 +1,76 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/san-pham/den-op-tran-otpl3510-800",
+      "destination": "/san-pham/den-op-tran-otpl3510-600",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl42-800",
+      "destination": "/san-pham/den-op-tran-otpl42-600",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-mat-trang-vk128-600",
+      "destination": "/san-pham/den-mat-trang-vk128-400",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ota02-800",
+      "destination": "/san-pham/den-op-tran-ota02-600",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ota03-800",
+      "destination": "/san-pham/den-op-tran-ota03-480",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-rt5691t55",
+      "destination": "/san-pham/den-roi-rt5691t40",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-rt5691t70",
+      "destination": "/san-pham/den-roi-rt5691t40",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl2206t800",
+      "destination": "/san-pham/den-chum-pha-le-tpl2206t600",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl2206t1000",
+      "destination": "/san-pham/den-chum-pha-le-tpl2206t600",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt52153",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-den-qt73",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-qt6004",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thd141",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl3509t800",
+      "destination": "/san-pham/den-op-tran-otpl3509t600",
+      "permanent": true
+    }
+  ]
 }
