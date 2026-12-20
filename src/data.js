@@ -1,3 +1,4 @@
+import { VARIANT_GROUPS } from "./variants.js";
 import { SPACES, spacePath } from "./catalog.js";
 import { ARTICLES, articlePath } from "./articles.js";
 
@@ -1413,6 +1414,34 @@ PRODUCTS.forEach(p => {
   if (p.code) p.name = p.name + " – " + p.code;
   p.slug = slugify(p.name);
 });
+
+// Gộp các mẫu khác kích thước thành 1 nhóm: p.variants (giá thấp tới cao), p.lead = mẫu đại diện.
+const byId = new Map(PRODUCTS.map(p => [p.id, p]));
+VARIANT_GROUPS.forEach(ids => {
+  const vs = ids.map(id => byId.get(id)).filter(Boolean);
+  if (vs.length < 2) return;
+  vs.forEach(v => { v.variants = vs; v.lead = vs[0]; });
+});
+// Mã chung của nhóm, ví dụ OTPL088T600 -> OTPL088
+export const modelCode = p => {
+  if (!p.code) return "";
+  if (!p.variants) return p.code;
+  const m = p.code.match(/^([A-Za-z][A-Za-z-]*\d+)[TLNDV]\d{1,4}((?:\s.*)?)$/);
+  return m ? m[1] + m[2] : p.code;
+};
+// Kích thước để hiện trên nút chọn size, lấy từ mô tả
+export const sizeLabel = p => {
+  const d = p.desc.split(/Còn (?:mã|cỡ|thêm)|Có thêm cỡ/i)[0];
+  const m = d.match(/[ØLWD]\s?\d{2,4}(?:\s?x\s?[ØLWDH]?\s?\d{2,4})*/);
+  return m ? m[0].replace(/\s+/g, " ") : p.code;
+};
+// Danh sách hiển thị: mỗi nhóm chỉ 1 ô
+export const LISTING = PRODUCTS.filter(p => !p.lead || p.lead === p);
+export const toListing = list => {
+  const seen = new Set(), out = [];
+  list.forEach(p => { const l = p.lead || p; if (!seen.has(l.id)) { seen.add(l.id); out.push(l); } });
+  return out;
+};
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
 export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat" };

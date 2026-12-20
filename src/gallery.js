@@ -413,4 +413,6 @@ export const GALLERY = {
  ],
  "VPL158": []
 };
-export const galleryFor = p => [p.img, ...((p.code && GALLERY[p.code.toUpperCase()]) || [])];
+const own = p => [p.img, ...((p.code && GALLERY[p.code.toUpperCase()]) || [])];
+// Hình của mẫu đang chọn đứng trước, sau đó là hình của các kích thước khác cùng mẫu
+export const galleryFor = p => [...new Set([...own(p), ...(p.variants || []).filter(v => v !== p).flatMap(own)])];
