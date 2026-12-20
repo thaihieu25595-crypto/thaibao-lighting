@@ -630,4 +630,14 @@ a{color:inherit;}
 .xs-meteor{width:80px;}
 .xmas-hi{left:10px;bottom:92px;font-size:12.5px;max-width:calc(100vw - 84px);}
 }
+
+.pg{display:flex;flex-direction:column;min-width:0;}
+.pg-main{position:relative;}
+.pg-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:24px;line-height:1;cursor:pointer;color:#333;}
+.pg-prev{left:8px;}.pg-next{right:8px;}
+.pg-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px;}
+.pg-thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;}
+.pg-thumb{flex:0 0 64px;height:64px;padding:0;border:2px solid transparent;border-radius:6px;background:#f4f4f4;cursor:pointer;overflow:hidden;}
+.pg-thumb.on{border-color:var(--gold,#c9a227);}
+.pg-thumb img{width:100%;height:100%;object-fit:contain;}
 `;

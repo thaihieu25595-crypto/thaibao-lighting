@@ -1,4 +1,5 @@
-﻿import { useState, useRef, useEffect, useContext, useMemo } from "react";
+﻿import { ProductGallery } from "./ProductGallery.jsx";
+import { useState, useRef, useEffect, useContext, useMemo } from "react";
 import {
   CATALOGUES_TRANG_TRI, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
@@ -804,7 +805,7 @@ export default function App({ initialPath = "/" }) {
         <div className="breadcrumb"><Link to="/">Trang chủ</Link> › <Link to={pathFor(product.category)}>{catLabel(product.category)}</Link> › {product.name}</div>
         <div className="product-card">
           <div className="modal-grid">
-            <div className="modal-img"><img src={product.img} alt={product.name+(product.code?" "+product.code:"")} width="800" height="800"/></div>
+            <ProductGallery product={product}/>
             <div className="modal-info">
               {product.tag&&<div className="modal-tag">{product.tag}</div>}
               <h1 className="modal-name">{baseName(product)}{product.code&&<span className="modal-code">Mã: {product.code}</span>}</h1>
