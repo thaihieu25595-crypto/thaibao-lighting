@@ -9,7 +9,7 @@ import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
 import {
   PromoBar, SpacePicker, SpacePage, HomeTabs, ListingGrid, VideoBlock, BlogTeaser, BlogPage, PostPage,
-  VoucherBlock, VoucherPage, useFestive, FESTIVE_BANNER, Garland, Snow,
+  VoucherBlock, VoucherPage, useFestive, FESTIVE_BANNER, Garland, Snow, XmasDefs, Baubles, Sparkles, XmasGreeting,
 } from "./Extras.jsx";
 
 const sideLabel = k => { const l = catLabel(k); return l.charAt(0) + l.slice(1).toLowerCase(); };
@@ -716,7 +716,7 @@ export default function App({ initialPath = "/" }) {
     <NavContext.Provider value={navigate}>
       <style>{css}</style>
       <PromoBar festive={festive}/>
-      {festive&&<Snow/>}
+      {festive&&<><XmasDefs/><Garland strip/><Snow/><XmasGreeting/></>}
       <header className="header">
         <Link to="/" className="logo">
           <img className="logo-pic" src="/logo/logo-ngang.png" width="233" height="56" alt="Thái Bảo Lighting – Chuyên cung cấp đèn trang trí"/>
@@ -748,6 +748,7 @@ export default function App({ initialPath = "/" }) {
           {banners.map((b,i)=>(
             <div key={i} className={"banner-slide"+(i===bannerIdx%banners.length?" active":"")+(b.festive?" xmas-slide":"")}>
               {b.img?<div className="banner-bg" style={{backgroundImage:`url(${b.img})`}}/>:<div className="banner-bg xmas-bg"/>}
+              {b.festive&&<Sparkles/>}
               <div className="banner-content">
                 <div className="banner-badge">{b.badge}</div>
                 <div className="banner-tag">{b.tag}</div>
@@ -760,7 +761,7 @@ export default function App({ initialPath = "/" }) {
               </div>
             </div>
           ))}
-          {festive&&<Garland/>}
+          {festive&&<><Garland/><Baubles/></>}
           <div className="banner-dots">{banners.map((_,i)=><button key={i} aria-label={"Ảnh "+(i+1)} className={"bdot"+(i===bannerIdx%banners.length?" on":"")} onClick={()=>setBannerIdx(i)}/>)}</div>
         </div>
         <div className="benefits">

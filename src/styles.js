@@ -544,17 +544,6 @@ a{color:inherit;}
   linear-gradient(135deg,#0b1d3a 0%,#123a6b 55%,#6b1414 100%);}
 .xmas-slide .banner-badge{background:#15803d;}
 .xmas-slide .banner-tag{color:#ffd166;}
-.xmas-lights{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around;z-index:4;pointer-events:none;}
-.xmas-lights::before{content:'';position:absolute;left:0;right:0;top:5px;height:2px;background:rgba(20,30,20,.8);}
-.xmas-lights i{position:relative;width:9px;height:14px;border-radius:50%;margin-top:10px;background:#ffd166;box-shadow:0 2px 10px 2px rgba(255,209,102,.8);animation:xtw 1.6s ease-in-out infinite alternate;}
-.xmas-lights i::before{content:'';position:absolute;top:-5px;left:2px;width:5px;height:5px;background:#2b2b2b;border-radius:1px;}
-.xmas-lights i:nth-child(even){margin-top:16px;}
-.xmas-lights i:nth-child(4n+1){background:#ff5a5f;box-shadow:0 2px 10px 2px rgba(255,90,95,.8);}
-.xmas-lights i:nth-child(4n+2){background:#4ade80;box-shadow:0 2px 10px 2px rgba(74,222,128,.8);animation-delay:.5s;}
-.xmas-lights i:nth-child(4n+3){background:#60a5fa;box-shadow:0 2px 10px 2px rgba(96,165,250,.8);animation-delay:1s;}
-.xmas-lights i:nth-child(4n){animation-delay:.25s;}
-@keyframes xtw{from{opacity:1;}to{opacity:.35;box-shadow:none;}}
-@media(prefers-reduced-motion:reduce){.xmas-lights i{animation:none;}.promo-item{transition:none;}}
 @media(max-width:1100px){.tab-grid .shelf-card:nth-child(n+7){display:none;}}
 @media(max-width:900px){.space-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.post-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:640px){
@@ -595,6 +584,50 @@ a{color:inherit;}
 .voucher-page .about-hero{padding:24px 16px;}
 .voucher-page .about-hero h1{font-size:22px;}
 .voucher-page .contact-form input,.voucher-page .contact-form textarea{font-size:16px;}
-.xmas-lights i:nth-child(odd){display:none;}
+}
+/* ===== Giáng sinh: dây đèn, quả châu, sao, tuyết đọng, lời chúc ===== */
+.xmas-strip,.xmas-lights{display:flex;overflow:hidden;pointer-events:none;}
+.xmas-strip{height:30px;background:linear-gradient(#0A4A8F,#0b3f78);margin-bottom:-2px;}
+.xmas-lights{position:absolute;top:0;left:0;right:0;height:30px;z-index:4;}
+.gl-tile{flex:0 0 80px;display:block;overflow:visible;}
+.gb{animation:gbTw 2.2s ease-in-out infinite alternate;}
+.gb-glow{animation:gbGlow 2.2s ease-in-out infinite alternate;animation-delay:inherit;}
+@keyframes gbTw{0%{opacity:1;}100%{opacity:.5;}}
+@keyframes gbGlow{0%{opacity:1;}100%{opacity:.15;}}
+.banner-xmas::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:26px;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 46px 15px at 50% 100%,#fff 92%,transparent 100%) 0 100%/72px 22px repeat-x,
+  radial-gradient(ellipse 30px 11px at 50% 100%,#fff 92%,transparent 100%) 36px 100%/58px 18px repeat-x,
+  linear-gradient(#fff,#fff) 0 100%/100% 7px no-repeat;
+  filter:drop-shadow(0 -2px 3px rgba(30,60,110,.25));}
+.banner-xmas .banner-dots{bottom:22px;}
+.xmas-baubles{position:absolute;top:0;right:0;height:100%;width:190px;z-index:4;pointer-events:none;}
+.bauble{position:absolute;top:0;transform-origin:50% 0;animation:bSwing 3.2s ease-in-out infinite alternate;}
+.bauble svg{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));}
+@keyframes bSwing{from{transform:rotate(-5deg);}to{transform:rotate(5deg);}}
+.xmas-sparkles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.xs-star{position:absolute;animation:xsTw 2.8s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,220,140,.9));}
+@keyframes xsTw{0%,100%{opacity:.15;transform:scale(.5) rotate(0);}50%{opacity:1;transform:scale(1) rotate(45deg);}}
+.xs-meteor{position:absolute;top:12%;left:70%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,236,180,0),#fff6d8);transform:rotate(-24deg);opacity:0;animation:xsMeteor 7s ease-in 2s infinite;}
+@keyframes xsMeteor{0%{opacity:0;transform:translate(0,0) rotate(-24deg);}4%{opacity:1;}14%{opacity:0;transform:translate(-320px,145px) rotate(-24deg);}100%{opacity:0;transform:translate(-320px,145px) rotate(-24deg);}}
+.xmas-slide .banner-title{background:linear-gradient(180deg,#fff7dc 0%,#ffd77a 55%,#e8a93a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 8px rgba(255,190,80,.35));}
+.xmas-slide .banner-badge{background:linear-gradient(90deg,#b91c1c,#15803d);letter-spacing:.12em;}
+.xmas-slide .banner-tag{color:#ffd166;}
+.xmas-slide .banner-sub{color:rgba(255,255,255,.88);}
+.xmas-hi{position:fixed;left:14px;bottom:20px;z-index:320;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 100px));background:linear-gradient(120deg,#7f1d1d,#b91c1c 55%,#15803d);color:#fff;border-radius:14px;padding:11px 12px 11px 14px;font-size:13.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3);border:1px solid rgba(255,215,120,.55);animation:hiIn .5s ease;}
+.xmas-hi b{color:#ffe7a3;}
+.xmas-hi-ico{font-size:24px;flex-shrink:0;}
+.xmas-hi button{background:rgba(255,255,255,.18);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;flex-shrink:0;}
+@keyframes hiIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.gb,.gb-glow,.bauble,.xs-star,.xs-meteor,.xmas-hi{animation:none;}.xs-star{opacity:.8;}}
+@media(max-width:640px){
+.xmas-strip{height:26px;}
+.xmas-lights{height:26px;}
+.gl-tile{flex-basis:70px;width:70px;}
+.xmas-baubles{width:120px;transform:scale(.72);transform-origin:100% 0;}
+.bauble-3{display:none;}
+.banner-xmas::after{height:20px;}
+.banner-xmas .banner-dots{bottom:18px;}
+.xs-meteor{width:80px;}
+.xmas-hi{left:10px;bottom:92px;font-size:12.5px;max-width:calc(100vw - 84px);}
 }
 `;

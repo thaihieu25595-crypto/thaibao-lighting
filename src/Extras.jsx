@@ -378,16 +378,142 @@ export function useFestive() {
 
 export const FESTIVE_BANNER = {
   festive: true,
-  tag: "GIÁNG SINH · NĂM MỚI",
+  tag: "GIÁNG SINH 2026 · NĂM MỚI 2027",
   title: "Nhà Sáng Ấm\nĐón Năm Mới",
   sub: "Đèn chùm, đèn thả, quạt trần đèn cho nhà đón Tết. Bảo hành 1 năm, miễn phí giao nội thành TP. Hồ Chí Minh.",
-  badge: "🎄 MÙA LỄ CUỐI NĂM",
+  badge: "🎄 MERRY CHRISTMAS",
 };
 
-export function Garland() {
-  return <div className="xmas-lights" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i}/>)}</div>;
+// Màu bóng đèn trên dây: vàng ấm, đỏ, xanh ngọc, xanh lá, trắng ấm
+const BULB_COLORS = ["#FFD166", "#FF4D4F", "#38BDF8", "#34D399", "#FFF4D6"];
+
+// Gradient dùng chung cho quầng sáng bóng đèn và quả châu (khai báo một lần)
+export function XmasDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+      <defs>
+        {BULB_COLORS.map((c, i) => (
+          <radialGradient key={i} id={"xg" + i}>
+            <stop offset="0" stopColor={c} stopOpacity=".85"/>
+            <stop offset="1" stopColor={c} stopOpacity="0"/>
+          </radialGradient>
+        ))}
+        {[["#ff6b6b", "#b91c1c"], ["#ffe08a", "#b7791f"], ["#7dd3fc", "#1d4ed8"], ["#86efac", "#15803d"]].map(([a, b], i) => (
+          <radialGradient key={i} id={"xb" + i} cx=".35" cy=".3" r=".75">
+            <stop offset="0" stopColor="#fff" stopOpacity=".95"/>
+            <stop offset=".18" stopColor={a}/>
+            <stop offset="1" stopColor={b}/>
+          </radialGradient>
+        ))}
+      </defs>
+    </svg>
+  );
 }
 
+// Dây đèn: mỗi đoạn 80px là một nhịp dây võng với 2 bóng đèn nhấp nháy lệch nhịp
+function GarlandTile({ n }) {
+  const bulb = (x, k, delay) => {
+    const c = (n * 2 + k) % BULB_COLORS.length;
+    return (
+      <g className="gb" style={{ animationDelay: delay + "s" }}>
+        <circle cx={x} cy="19" r="10" fill={"url(#xg" + c + ")"} className="gb-glow"/>
+        <rect x={x - 1.8} y="9.5" width="3.6" height="3.2" rx=".8" fill="#2f3b2f"/>
+        <ellipse cx={x} cy="17.5" rx="3.3" ry="4.8" fill={BULB_COLORS[c]}/>
+        <ellipse cx={x - 1} cy="16" rx=".9" ry="1.6" fill="#fff" opacity=".7"/>
+      </g>
+    );
+  };
+  return (
+    <svg className="gl-tile" viewBox="0 0 80 30" width="80" height="30" aria-hidden="true" focusable="false">
+      <path d="M0 3 Q20 17 40 3 Q60 17 80 3" fill="none" stroke="#24402c" strokeWidth="1.6"/>
+      {bulb(20, 0, (n % 5) * 0.37)}
+      {bulb(60, 1, ((n + 2) % 5) * 0.41)}
+    </svg>
+  );
+}
+export function Garland({ strip }) {
+  return (
+    <div className={strip ? "xmas-strip" : "xmas-lights"} aria-hidden="true">
+      {Array.from({ length: 26 }, (_, i) => <GarlandTile key={i} n={i}/>)}
+    </div>
+  );
+}
+
+// Quả châu treo lủng lẳng góc phải banner
+export function Baubles() {
+  const items = [
+    { right: 22, len: 46, size: 34, c: 0, d: 0 },
+    { right: 70, len: 86, size: 26, c: 1, d: .6 },
+    { right: 112, len: 30, size: 22, c: 2, d: 1.2 },
+    { right: 150, len: 64, size: 28, c: 3, d: .3 },
+  ];
+  return (
+    <div className="xmas-baubles" aria-hidden="true">
+      {items.map((b, i) => (
+        <span key={i} className={"bauble bauble-" + i} style={{ right: b.right, animationDelay: b.d + "s" }}>
+          <svg width={b.size} height={b.len + b.size} viewBox={`0 0 ${b.size} ${b.len + b.size}`}>
+            <line x1={b.size / 2} y1="0" x2={b.size / 2} y2={b.len} stroke="#d9c38a" strokeWidth="1"/>
+            <rect x={b.size / 2 - 4} y={b.len - 2} width="8" height="6" rx="1.5" fill="#c9a24a"/>
+            <circle cx={b.size / 2} cy={b.len + b.size / 2 + 2} r={b.size / 2 - 2} fill={"url(#xb" + b.c + ")"}/>
+          </svg>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// Sao lấp lánh và sao băng trên slide Giáng sinh
+const STAR_SPOTS = [[62, 18, 14, 0], [74, 40, 9, .8], [88, 22, 11, 1.6], [56, 62, 8, 2.1], [82, 70, 12, .4], [94, 48, 7, 1.2], [68, 82, 9, 2.6], [46, 30, 7, 1.9]];
+export function Sparkles() {
+  return (
+    <div className="xmas-sparkles" aria-hidden="true">
+      {STAR_SPOTS.map(([x, y, s, d], i) => (
+        <svg key={i} className="xs-star" style={{ left: x + "%", top: y + "%", width: s * 2, height: s * 2, animationDelay: d + "s" }} viewBox="0 0 20 20">
+          <path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z" fill="#FFE7A3"/>
+        </svg>
+      ))}
+      <i className="xs-meteor"/>
+    </div>
+  );
+}
+
+// Lời chúc hiện một lần mỗi phiên, tự ẩn sau vài giây
+export function XmasGreeting() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let t;
+    try { if (sessionStorage.getItem("tb-xmas-hi")) return; sessionStorage.setItem("tb-xmas-hi", "1"); } catch { /* bỏ qua */ }
+    const t0 = setTimeout(() => { setShow(true); t = setTimeout(() => setShow(false), 7000); }, 1500);
+    return () => { clearTimeout(t0); clearTimeout(t); };
+  }, []);
+  if (!show) return null;
+  return (
+    <div className="xmas-hi" role="status">
+      <span className="xmas-hi-ico" aria-hidden="true">🎄</span>
+      <span><b>Giáng sinh an lành!</b> Thái Bảo Lighting chúc nhà nhà sáng đèn, năm mới đủ đầy.</span>
+      <button onClick={() => setShow(false)} aria-label="Đóng lời chúc">✕</button>
+    </div>
+  );
+}
+
+// Tuyết rơi 3 lớp xa gần: lớp xa hạt nhỏ, mờ, rơi chậm; lớp gần hạt to, có bông tuyết 6 cánh xoay nhẹ.
+// Gió đổi hướng chậm. Tạm dừng khi khách chuyển tab, không chạy khi máy bật chế độ giảm chuyển động.
+function crystal(size) {
+  const c = document.createElement("canvas");
+  const s = Math.ceil(size * 2 + 4); c.width = c.height = s;
+  const x = c.getContext("2d");
+  x.translate(s / 2, s / 2);
+  x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = Math.max(1, size / 7); x.lineCap = "round";
+  x.shadowColor = "rgba(120,160,210,.9)"; x.shadowBlur = 2;
+  for (let k = 0; k < 6; k++) {
+    x.rotate(Math.PI / 3);
+    x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -size);
+    x.moveTo(0, -size * .55); x.lineTo(size * .28, -size * .78);
+    x.moveTo(0, -size * .55); x.lineTo(-size * .28, -size * .78);
+    x.stroke();
+  }
+  return c;
+}
 export function Snow() {
   const ref = useRef(null);
   useEffect(() => {
@@ -397,20 +523,40 @@ export function Snow() {
     let w = 0, h = 0, raf = 0, last = 0;
     const resize = () => { w = window.innerWidth; h = window.innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
     resize();
-    const N = w < 640 ? 18 : 36;
-    const flakes = Array.from({ length: N }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.2,
-      v: 0.35 + Math.random() * 0.6, d: Math.random() * Math.PI * 2, a: 0.45 + Math.random() * 0.4,
-    }));
+    const N = w < 640 ? 42 : 85;
+    const sprites = [crystal(5), crystal(7), crystal(9)];
+    const make = top => {
+      const z = Math.random();
+      return {
+        x: Math.random() * w, y: top ? -10 - Math.random() * 40 : Math.random() * h, z,
+        r: .8 + z * 2.4, v: .25 + z * 1.05, d: Math.random() * 6.3, a: .35 + z * .5,
+        tw: Math.random() < .3 ? Math.random() * 6.3 : null,
+        sp: z > .72 && Math.random() < .45 ? sprites[Math.floor(Math.random() * 3)] : null,
+        rot: Math.random() * 6.3, vr: (Math.random() - .5) * .02,
+      };
+    };
+    const flakes = Array.from({ length: N }, () => make(false)).sort((a, b) => a.z - b.z);
     const draw = t => {
       const k = last ? Math.min((t - last) / 16.7, 3) : 1; last = t;
+      const wind = Math.sin(t / 5200) * .45 + Math.sin(t / 2300) * .15;
       x.clearRect(0, 0, w, h);
-      for (const f of flakes) {
-        f.y += f.v * k; f.d += 0.01 * k; f.x += Math.sin(f.d) * 0.3 * k;
-        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
-        x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        x.fillStyle = "rgba(170,198,230," + f.a + ")"; x.fill();
+      for (let i = 0; i < flakes.length; i++) {
+        let f = flakes[i];
+        f.y += f.v * k; f.d += .012 * k; f.x += (Math.sin(f.d) * .35 + wind * (.4 + f.z)) * k; f.rot += f.vr * k;
+        if (f.y > h + 12 || f.x < -20 || f.x > w + 20) { f = flakes[i] = Object.assign(make(true), { z: f.z }); }
+        let a = f.a;
+        if (f.tw != null) { f.tw += .06 * k; a *= .55 + .45 * Math.abs(Math.sin(f.tw)); }
+        x.globalAlpha = a;
+        if (f.sp) {
+          x.save(); x.translate(f.x, f.y); x.rotate(f.rot);
+          x.drawImage(f.sp, -f.sp.width / 2, -f.sp.height / 2); x.restore();
+        } else {
+          x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283);
+          x.fillStyle = f.z > .5 ? "#ffffff" : "#d6e6f8"; x.shadowColor = "rgba(110,150,200,.55)"; x.shadowBlur = f.z > .5 ? 3 : 0;
+          x.fill(); x.shadowBlur = 0;
+        }
       }
+      x.globalAlpha = 1;
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
