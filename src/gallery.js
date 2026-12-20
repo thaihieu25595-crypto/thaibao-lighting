@@ -382,6 +382,35 @@ export const GALLERY = {
  "OTQ8310VANG": [
   "/products/g/den-op-tran-kem-quat-otq8310vang-2.jpg",
   "/products/g/den-op-tran-kem-quat-otq8310vang-3.jpg"
- ]
+ ],
+ "VDC02": [
+  "/products/g/den-gan-tuong-vdc02-2.jpg",
+  "/products/g/den-gan-tuong-vdc02-3.jpg"
+ ],
+ "VDC06": [
+  "/products/g/den-gan-tuong-vdc06-2.jpg",
+  "/products/g/den-gan-tuong-vdc06-3.jpg"
+ ],
+ "VK120": [
+  "/products/g/den-gan-tuong-vk120-2.jpg"
+ ],
+ "VK123": [
+  "/products/g/den-gan-tuong-vk123-2.jpg",
+  "/products/g/den-gan-tuong-vk123-3.jpg",
+  "/products/g/den-gan-tuong-vk123-4.jpg"
+ ],
+ "VKB003": [
+  "/products/g/den-gan-tuong-vkb003-2.jpg",
+  "/products/g/den-gan-tuong-vkb003-3.jpg",
+  "/products/g/den-gan-tuong-vkb003-4.jpg"
+ ],
+ "VNT2233": [
+  "/products/g/den-gan-tuong-vnt2233-2.jpg",
+  "/products/g/den-gan-tuong-vnt2233-3.jpg"
+ ],
+ "VNT6691": [
+  "/products/g/den-gan-tuong-vnt6691-3.jpg"
+ ],
+ "VPL158": []
 };
 export const galleryFor = p => [p.img, ...((p.code && GALLERY[p.code.toUpperCase()]) || [])];
