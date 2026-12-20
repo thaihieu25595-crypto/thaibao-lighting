@@ -1,3 +1,6 @@
+import { SPACES, spacePath } from "./catalog.js";
+import { ARTICLES, articlePath } from "./articles.js";
+
 export const CATALOGUES_TRANG_TRI = [
   { name: "ĐÈN TRANG TRÍ ANDORA LIGHT 2025", img: "/catalogue/andora.jpg", pdf: "1e9CwAhTaAWgy-EWe9vnnR4y802OB4CYU" },
   { name: "ĐÈN TRANG TRÍ VERONIA LIGHTING 2026", img: "/catalogue/veronia.jpg", pdf: "15zo5zQPDJcH9RIFCtA9x4ATTsGM9lwk6" },
@@ -1341,12 +1344,34 @@ export const NAV_ITEMS = [
   { label: "QUẠT TRẦN ĐÈN", key: "quat-tran" },
   { label: "THIẾT BỊ ĐIỆN", key: "thiet-bi-dien" },
   { label: "CATALOGUE", key: "catalogue" },
+  { label: "GÓC ÁNH SÁNG", key: "blog" },
   { label: "LIÊN HỆ", key: "contact" },
 ];
 export const BANNERS = [
   { img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80", tag:"ĐÈN TRANG TRÍ CAO CẤP", title:"Chiếu Sáng\nChuyên Nghiệp", sub:"Hơn 500 mẫu đèn trang trí và chiếu sáng, phục vụ mọi không gian", badge:"GIẢM ĐẾN 30%" },
   { img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80", tag:"QUẠT TRẦN CAO CẤP", title:"Thiết Kế\nĐẳng Cấp", sub:"Quạt trần kết hợp đèn – sang trọng, tiết kiệm điện, điều khiển thông minh", badge:"MẪU MỚI 2025" },
 ];
+// Tab "Bán chạy" trên trang chủ: ghi mã sản phẩm theo thứ tự muốn hiện.
+// Đang là các mẫu em chọn tạm; anh gửi mã các mẫu bán chạy thật thì thay vào đây.
+export const BEST_SELLER_CODES = ["OT1101", "TCF29A", "QViFa-108", "TPL71T16B", "VPL122", "OTA42T", "DB74", "THD54"];
+
+// Khối "Xem clip, chọn hàng" trên trang chủ. Mỗi clip một dòng:
+//   { src: "/videos/ten-file.mp4", poster: "/videos/ten-file.jpg", title: "Đèn chùm pha lê lắp phòng khách", code: "TPL8882T800" }
+// hoặc clip YouTube: { youtube: "mã-video", title: "...", code: "..." }
+// code là mã sản phẩm trong clip, để khách bấm mua ngay dưới clip. Chưa có clip thì khối hiện link fanpage.
+export const VIDEOS = [];
+
+// Thanh ưu đãi trên cùng
+export const PROMOS = [
+  { icon: "🛡️", text: "Bảo hành 1 năm, đổi mới 7 ngày nếu lỗi nhà sản xuất", to: "/chinh-sach-bao-hanh" },
+  { icon: "🚚", text: "Miễn phí giao hàng nội thành TP. Hồ Chí Minh", to: "/huong-dan-mua-hang" },
+  { icon: "💳", text: "Đặt cọc 30%, phần còn lại trả khi nhận hàng", to: "/huong-dan-mua-hang" },
+  { icon: "📷", text: "Gửi ảnh lắp đặt thực tế, nhận ưu đãi 5% cho đơn sau", to: "/uu-dai-anh-lap-dat" },
+];
+
+// Ưu đãi ảnh lắp đặt
+export const VOUCHER_PERCENT = 5;
+
 export const fmt = n => n.toLocaleString("vi-VN") + "₫";
 
 // ===== Thông tin liên hệ & website =====
@@ -1390,7 +1415,7 @@ PRODUCTS.forEach(p => {
 });
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -1408,6 +1433,16 @@ export function resolveRoute(rawPath) {
   if (pageKey) return { page: pageKey, path };
   const catKey = CATEGORY_KEYS.find(k => "/" + k === path);
   if (catKey) return { page: "shop", cat: catKey, path };
+  const sp = path.match(/^\/khong-gian\/([^/]+)$/);
+  if (sp) {
+    const space = SPACES.find(x => x.key === sp[1]);
+    if (space) return { page: "space", space, path };
+  }
+  const ar = path.match(/^\/goc-anh-sang\/([^/]+)$/);
+  if (ar) {
+    const post = ARTICLES.find(a => a.slug === ar[1]);
+    if (post) return { page: "post", post, path };
+  }
   const m = path.match(/^\/san-pham\/([^/]+)$/);
   if (m) {
     const product = PRODUCTS.find(p => p.slug === m[1]);
@@ -1419,6 +1454,8 @@ export function resolveRoute(rawPath) {
 export const ALL_PATHS = [
   ...Object.values(PAGE_PATHS),
   ...CATEGORY_KEYS.map(k => "/" + k),
+  ...SPACES.map(x => spacePath(x.key)),
+  ...ARTICLES.map(a => articlePath(a.slug)),
   ...PRODUCTS.map(productPath),
 ];
 
@@ -1459,6 +1496,24 @@ export function getMeta(route) {
     case "warranty": return {
       title: "Chính sách bảo hành và đổi trả" + tail,
       desc: "Thái Bảo Lighting bảo hành 1 năm cho mọi sản phẩm, đổi mới trong 7 ngày đầu nếu lỗi do nhà sản xuất. Gọi hoặc nhắn Zalo " + HOTLINE_DISPLAY + " để được hỗ trợ.",
+    };
+    case "blog": return {
+      title: "Góc ánh sáng: kiến thức chọn đèn, quạt trần" + tail,
+      desc: "Cách chọn kích thước đèn chùm, nhiệt độ màu ánh sáng, đèn thả bàn ăn, quạt trần đèn và đèn thông tầng. Kinh nghiệm thực tế từ Thái Bảo Lighting.",
+    };
+    case "post": return {
+      title: route.post.title + tail,
+      desc: clip(route.post.short),
+      image: route.post.cover,
+    };
+    case "space": return {
+      title: "Đèn trang trí cho " + route.space.label.toLowerCase() + tail,
+      desc: clip(route.space.intro + " Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
+      image: route.space.img,
+    };
+    case "voucher": return {
+      title: "Gửi ảnh lắp đặt, nhận ưu đãi " + VOUCHER_PERCENT + "% đơn sau" + tail,
+      desc: "Khách đã mua đèn tại Thái Bảo Lighting gửi ảnh lắp đặt thực tế để nhận mã ưu đãi " + VOUCHER_PERCENT + "% cho đơn hàng tiếp theo.",
     };
     case "checkout": return {
       title: "Đặt hàng" + tail,

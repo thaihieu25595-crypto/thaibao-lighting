@@ -25,7 +25,7 @@ function headFor(route) {
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.desc)}" />`,
     meta.noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${esc(url)}" />`,
-    `<meta property="og:type" content="${route.page === 'product' ? 'product' : 'website'}" />`,
+    `<meta property="og:type" content="${route.page === 'product' ? 'product' : route.page === 'post' ? 'article' : 'website'}" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
     `<meta property="og:locale" content="vi_VN" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
@@ -46,6 +46,22 @@ function headFor(route) {
       address: { '@type': 'PostalAddress', addressLocality: 'Thành phố Hồ Chí Minh', addressCountry: 'VN' },
       openingHours: 'Mo-Su 08:00-20:00',
       sameAs: [ZALO_URL, FACEBOOK_URL].filter(Boolean),
+    }))
+  }
+  if (route.page === 'post') {
+    const a = route.post
+    tags.push(jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: a.title,
+      description: a.short,
+      image: abs(a.cover),
+      datePublished: a.date,
+      dateModified: a.date,
+      inLanguage: 'vi',
+      mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' },
+      publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: SITE_URL + '/logo/logo-thai-bao.png' } },
     }))
   }
   if (route.page === 'product') {
