@@ -1,8 +1,9 @@
-﻿import { useState, useRef, useEffect, useContext, useMemo } from "react";
+﻿import { ProductGallery } from "./ProductGallery.jsx";
+import { useState, useRef, useEffect, useContext, useMemo } from "react";
 import {
-  CATALOGUES_TRANG_TRI, PRODUCTS, NAV_ITEMS, BANNERS, fmt,
+  CATALOGUES_TRANG_TRI, PRODUCTS, LISTING, toListing, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
-  pathFor, productPath, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT,
+  pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT,
 } from "./data.js";
 import { css } from "./styles.js";
 import ChatBot from "./ChatBot.jsx";
@@ -32,7 +33,7 @@ function ShopPage({ cat, items, onAdd }) {
             {CATEGORY_KEYS.map(k => (
               <li key={k}>
                 <Link to={pathFor(k)} className={k === cat ? "on" : ""}>
-                  {sideLabel(k)}<span>({PRODUCTS.filter(p => p.category === k).length})</span>
+                  {sideLabel(k)}<span>({LISTING.filter(p => p.category === k).length})</span>
                 </Link>
               </li>
             ))}
@@ -47,7 +48,7 @@ function ShopPage({ cat, items, onAdd }) {
 // Trang chủ: mỗi danh mục một hàng 4 sản phẩm và nút xem tất cả
 function HomeShelves({ onAdd }) {
   return CATEGORY_KEYS.map(k => {
-    const list = PRODUCTS.filter(p => p.category === k);
+    const list = LISTING.filter(p => p.category === k);
     if (!list.length) return null;
     return (
       <div className="section home-shelf" key={k}>
@@ -385,7 +386,7 @@ function CheckoutPage({ cart, setCart, notify }) {
       return;
     }
     const oc = code || orderCode();
-    const lines = cart.map((i, n) => (n + 1) + ". " + i.name + " x" + i.qty + " = " + fmt(i.price * i.qty));
+    const lines = cart.map((i, n) => (n + 1) + ". " + i.name + (i.variants ? " (" + sizeLabel(i) + ")" : "") + " x" + i.qty + " = " + fmt(i.price * i.qty));
     const text = ["ĐƠN HÀNG " + oc, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + fullAddr, ...(newAddr ? ["Địa chỉ mới (sau sáp nhập): " + newAddr] : []), "Khu vực: " + area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(area),
@@ -684,8 +685,13 @@ export default function App({ initialPath = "/" }) {
     applyHead(resolveRoute(path));
   }, [path]);
 
-  const navigate = to => {
+  const navigate = (to, keep) => {
     setSearching(false);
+    if (keep) {
+      // Đổi kích thước trong trang sản phẩm: giữ nguyên chỗ đang xem và số lượng
+      if (to !== path) { window.history.replaceState(null, "", to); setPath(to); }
+      return;
+    }
     setDqty(1);
     if (to !== path) {
       scrollByPath.set(path, window.scrollY);
@@ -707,9 +713,9 @@ export default function App({ initialPath = "/" }) {
   const items = cart.reduce((s,i)=>s+i.qty,0);
   const sub = cart.reduce((s,i)=>s+i.price*i.qty,0);
   const gotoShop = k => navigate(pathFor(k));
-  const shopItems = page==="shop" ? PRODUCTS.filter(p=>p.category===cat) : [];
-  const searchItems = search ? PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())) : PRODUCTS;
-  const related = product ? PRODUCTS.filter(p=>p.category===product.category&&p.id!==product.id).slice(0,8) : [];
+  const shopItems = page==="shop" ? LISTING.filter(p=>p.category===cat) : [];
+  const searchItems = search ? toListing(PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()))) : LISTING;
+  const related = product ? LISTING.filter(p=>p.category===product.category&&p.id!==(product.lead||product).id).slice(0,8) : [];
   const view = searching ? "search" : page;
 
   return (
@@ -804,11 +810,20 @@ export default function App({ initialPath = "/" }) {
         <div className="breadcrumb"><Link to="/">Trang chủ</Link> › <Link to={pathFor(product.category)}>{catLabel(product.category)}</Link> › {product.name}</div>
         <div className="product-card">
           <div className="modal-grid">
-            <div className="modal-img"><img src={product.img} alt={product.name+(product.code?" "+product.code:"")} width="800" height="800"/></div>
+            <ProductGallery product={product}/>
             <div className="modal-info">
               {product.tag&&<div className="modal-tag">{product.tag}</div>}
               <h1 className="modal-name">{baseName(product)}{product.code&&<span className="modal-code">Mã: {product.code}</span>}</h1>
               <div className="modal-price"><span className="mn">{fmt(product.price)}</span>{product.originalPrice&&<span className="mo">{fmt(product.originalPrice)}</span>}</div>
+              {product.variants&&product.variants.length>1&&<div className="size-pick">
+                <div className="size-pick-label">Chọn kích thước:</div>
+                <div className="size-opts">{product.variants.map(v=>(
+                  <a key={v.id} href={productPath(v)} className={"size-opt"+(v.id===product.id?" on":"")}
+                    onClick={e=>{ if(e.button===0&&!e.metaKey&&!e.ctrlKey){ e.preventDefault(); navigate(productPath(v), true); } }}>
+                    <b>{sizeLabel(v)}</b><small>{v.code} · {fmt(v.price)}</small>
+                  </a>))}
+                </div>
+              </div>}
               <p className="modal-desc">{product.desc}</p>
               <div className="modal-qty">
                 <label>Số lượng:</label>

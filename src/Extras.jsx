@@ -2,7 +2,7 @@
 // khối clip, Góc ánh sáng, ưu đãi ảnh lắp đặt và hiệu ứng Giáng sinh.
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
-  PRODUCTS, PROMOS, VIDEOS, BEST_SELLER_CODES, VOUCHER_PERCENT, fmt, productPath,
+  PRODUCTS, LISTING, toListing, PROMOS, VIDEOS, BEST_SELLER_CODES, VOUCHER_PERCENT, fmt, productPath,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL,
 } from "./data.js";
 import {
@@ -60,7 +60,7 @@ export function SpacePicker() {
 }
 
 export function SpacePage({ space, onAdd }) {
-  const items = useMemo(() => spaceItems(space, PRODUCTS), [space]);
+  const items = useMemo(() => spaceItems(space, LISTING), [space]);
   return (
     <div className="section shop">
       <div className="shop-top">
@@ -77,11 +77,11 @@ export function SpacePage({ space, onAdd }) {
 }
 
 // ===== 3. Tab trang chủ: Mới về, Bán chạy, Đang giảm =====
-const bestSellers = () => BEST_SELLER_CODES.map(c => PRODUCTS.find(p => p.code === c)).filter(Boolean);
+const bestSellers = () => toListing(BEST_SELLER_CODES.map(c => PRODUCTS.find(p => p.code === c)).filter(Boolean));
 const TABS = [
-  { key: "moi", label: "Mới về", list: () => newArrivals(PRODUCTS) },
+  { key: "moi", label: "Mới về", list: () => newArrivals(LISTING) },
   { key: "ban-chay", label: "Bán chạy", list: bestSellers },
-  { key: "giam", label: "Đang giảm", list: () => onSale(PRODUCTS) },
+  { key: "giam", label: "Đang giảm", list: () => onSale(LISTING) },
 ];
 export function HomeTabs({ onAdd }) {
   const [tab, setTab] = useState(TABS[0].key);
