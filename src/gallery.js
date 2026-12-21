@@ -1,6 +1,10 @@
 // Hình thêm cho trang sản phẩm, lấy từ thư mục hình gốc của hãng (mã QR in trong catalogue).
 // Khoá = mã sản phẩm (viết hoa). Hình chính vẫn là product.img.
 export const GALLERY = {
+ "CN01": [
+  "/products/g/den-gan-tuong-cn01-2.jpg",
+  "/products/g/den-gan-tuong-cn01-3.jpg"
+ ],
  "CN02": [
   "/products/g/den-gan-tuong-cn02-2.jpg",
   "/products/g/den-gan-tuong-cn02-3.jpg"
@@ -16,6 +20,10 @@ export const GALLERY = {
  "CN11": [
   "/products/g/den-gan-tuong-cn11-2.jpg",
   "/products/g/den-gan-tuong-cn11-3.jpg"
+ ],
+ "CN12": [
+  "/products/g/den-gan-tuong-cn12-2.jpg",
+  "/products/g/den-gan-tuong-cn12-3.jpg"
  ],
  "CN14": [
   "/products/g/den-gan-tuong-cn14-2.jpg",
@@ -416,6 +424,14 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vdc02-2.jpg",
   "/products/g/den-gan-tuong-vdc02-3.jpg"
  ],
+ "VDC03": [
+  "/products/g/den-gan-tuong-vdc03-2.jpg",
+  "/products/g/den-gan-tuong-vdc03-3.jpg"
+ ],
+ "VDC04": [
+  "/products/g/den-gan-tuong-vdc04-2.jpg",
+  "/products/g/den-gan-tuong-vdc04-3.jpg"
+ ],
  "VDC05T1": [
   "/products/g/den-gan-tuong-vdc05t1-2.jpg",
   "/products/g/den-gan-tuong-vdc05t1-3.jpg"
@@ -488,6 +504,10 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vdc9802t2-2.jpg",
   "/products/g/den-gan-tuong-vdc9802t2-3.jpg"
  ],
+ "VDC9809T1": [
+  "/products/g/den-gan-tuong-vdc9809t1-2.jpg",
+  "/products/g/den-gan-tuong-vdc9809t1-3.jpg"
+ ],
  "VDC9903T2": [
   "/products/g/den-gan-tuong-vdc9903t2-2.jpg",
   "/products/g/den-gan-tuong-vdc9903t2-3.jpg",
@@ -505,6 +525,18 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vdn507-2.jpg",
   "/products/g/den-gan-tuong-vdn507-3.jpg",
   "/products/g/den-gan-tuong-vdn507-4.jpg"
+ ],
+ "VDN53": [
+  "/products/g/den-gan-tuong-vdn53-2.jpg",
+  "/products/g/den-gan-tuong-vdn53-3.jpg"
+ ],
+ "VDN54": [
+  "/products/g/den-gan-tuong-vdn54-2.jpg",
+  "/products/g/den-gan-tuong-vdn54-3.jpg"
+ ],
+ "VDN55": [
+  "/products/g/den-gan-tuong-vdn55-2.jpg",
+  "/products/g/den-gan-tuong-vdn55-3.jpg"
  ],
  "VDN551": [
   "/products/g/den-gan-tuong-vdn551-2.jpg",
@@ -543,9 +575,21 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vk104-2.jpg",
   "/products/g/den-gan-tuong-vk104-3.jpg"
  ],
+ "VK106": [
+  "/products/g/den-gan-tuong-vk106-2.jpg",
+  "/products/g/den-gan-tuong-vk106-3.jpg"
+ ],
  "VK110": [
   "/products/g/den-gan-tuong-vk110-2.jpg",
   "/products/g/den-gan-tuong-vk110-3.jpg"
+ ],
+ "VK113": [
+  "/products/g/den-gan-tuong-vk113-2.jpg",
+  "/products/g/den-gan-tuong-vk113-3.jpg"
+ ],
+ "VK114": [
+  "/products/g/den-gan-tuong-vk114-2.jpg",
+  "/products/g/den-gan-tuong-vk114-3.jpg"
  ],
  "VK118": [
   "/products/g/den-gan-tuong-vk118-2.jpg",
@@ -558,6 +602,10 @@ export const GALLERY = {
  ],
  "VK120": [
   "/products/g/den-gan-tuong-vk120-2.jpg"
+ ],
+ "VK121": [
+  "/products/g/den-gan-tuong-vk121-2.jpg",
+  "/products/g/den-gan-tuong-vk121-3.jpg"
  ],
  "VK122": [
   "/products/g/den-gan-tuong-vk122-2.jpg",
@@ -572,9 +620,17 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vk124-2.jpg",
   "/products/g/den-gan-tuong-vk124-3.jpg"
  ],
+ "VK13": [
+  "/products/g/den-gan-tuong-vk13-2.jpg",
+  "/products/g/den-gan-tuong-vk13-3.jpg"
+ ],
  "VK130D": [
   "/products/g/den-gan-tuong-vk130d-2.jpg",
   "/products/g/den-gan-tuong-vk130d-3.jpg"
+ ],
+ "VK130T": [
+  "/products/g/den-gan-tuong-vk130t-2.jpg",
+  "/products/g/den-gan-tuong-vk130t-3.jpg"
  ],
  "VK131T3": [
   "/products/g/den-gan-tuong-vk131t3-2.jpg",
@@ -595,6 +651,14 @@ export const GALLERY = {
  "VK135": [
   "/products/g/den-gan-tuong-vk135-2.jpg",
   "/products/g/den-gan-tuong-vk135-3.jpg"
+ ],
+ "VK136": [
+  "/products/g/den-gan-tuong-vk136-2.jpg",
+  "/products/g/den-gan-tuong-vk136-3.jpg"
+ ],
+ "VK140": [
+  "/products/g/den-gan-tuong-vk140-2.jpg",
+  "/products/g/den-gan-tuong-vk140-3.jpg"
  ],
  "VK141": [
   "/products/g/den-gan-tuong-vk141-2.jpg",
@@ -667,14 +731,34 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vk2272-2.jpg",
   "/products/g/den-gan-tuong-vk2272-3.jpg"
  ],
+ "VK27": [
+  "/products/g/den-gan-tuong-vk27-2.jpg",
+  "/products/g/den-gan-tuong-vk27-3.jpg"
+ ],
+ "VK39B": [
+  "/products/g/den-gan-tuong-vk39b-2.jpg",
+  "/products/g/den-gan-tuong-vk39b-3.jpg"
+ ],
  "VK50": [
   "/products/g/den-gan-tuong-vk50-2.jpg",
   "/products/g/den-gan-tuong-vk50-3.jpg",
   "/products/g/den-gan-tuong-vk50-4.jpg"
  ],
+ "VK69": [
+  "/products/g/den-gan-tuong-vk69-2.jpg",
+  "/products/g/den-gan-tuong-vk69-3.jpg"
+ ],
  "VK71": [
   "/products/g/den-gan-tuong-vk71-2.jpg",
   "/products/g/den-gan-tuong-vk71-3.jpg"
+ ],
+ "VK89": [
+  "/products/g/den-gan-tuong-vk89-2.jpg",
+  "/products/g/den-gan-tuong-vk89-3.jpg"
+ ],
+ "VK90T1": [
+  "/products/g/den-gan-tuong-vk90t1-2.jpg",
+  "/products/g/den-gan-tuong-vk90t1-3.jpg"
  ],
  "VK90T2": [
   "/products/g/den-gan-tuong-vk90t2-2.jpg",
@@ -739,6 +823,10 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vnt101s-2.jpg",
   "/products/g/den-gan-tuong-vnt101s-3.jpg"
  ],
+ "VNT103": [
+  "/products/g/den-gan-tuong-vnt103-2.jpg",
+  "/products/g/den-gan-tuong-vnt103-3.jpg"
+ ],
  "VNT104": [
   "/products/g/den-gan-tuong-vnt104-2.jpg",
   "/products/g/den-gan-tuong-vnt104-3.jpg",
@@ -773,8 +861,23 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vnt124-2.jpg",
   "/products/g/den-gan-tuong-vnt124-3.jpg"
  ],
+ "VNT144T1": [
+  "/products/g/den-gan-tuong-vnt144t1-2.jpg",
+  "/products/g/den-gan-tuong-vnt144t1-3.jpg"
+ ],
  "VNT144T2": [
   "/products/g/den-gan-tuong-vnt144t2-2.jpg"
+ ],
+ "VNT153": [
+  "/products/g/den-gan-tuong-vnt153-2.jpg",
+  "/products/g/den-gan-tuong-vnt153-3.jpg"
+ ],
+ "VNT155": [
+  "/products/g/den-gan-tuong-vnt155-2.jpg"
+ ],
+ "VNT159": [
+  "/products/g/den-gan-tuong-vnt159-2.jpg",
+  "/products/g/den-gan-tuong-vnt159-3.jpg"
  ],
  "VNT160": [
   "/products/g/den-gan-tuong-vnt160-2.jpg",
@@ -881,6 +984,10 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vnt2233-2.jpg",
   "/products/g/den-gan-tuong-vnt2233-3.jpg"
  ],
+ "VNT225": [
+  "/products/g/den-gan-tuong-vnt225-2.jpg",
+  "/products/g/den-gan-tuong-vnt225-3.jpg"
+ ],
  "VNT2253": [
   "/products/g/den-gan-tuong-vnt2253-2.jpg"
  ],
@@ -931,12 +1038,21 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vnt306-2.jpg",
   "/products/g/den-gan-tuong-vnt306-3.jpg"
  ],
+ "VNT341": [
+  "/products/g/den-gan-tuong-vnt341-2.jpg",
+  "/products/g/den-gan-tuong-vnt341-3.jpg",
+  "/products/g/den-gan-tuong-vnt341-4.jpg"
+ ],
  "VNT634": [
   "/products/g/den-gan-tuong-vnt634-2.jpg",
   "/products/g/den-gan-tuong-vnt634-3.jpg"
  ],
  "VNT6607": [
   "/products/g/den-gan-tuong-vnt6607-2.jpg"
+ ],
+ "VNT6613": [
+  "/products/g/den-gan-tuong-vnt6613-2.jpg",
+  "/products/g/den-gan-tuong-vnt6613-3.jpg"
  ],
  "VNT6625": [
   "/products/g/den-gan-tuong-vnt6625-2.jpg",
@@ -945,6 +1061,10 @@ export const GALLERY = {
  "VNT6633": [
   "/products/g/den-gan-tuong-vnt6633-2.jpg",
   "/products/g/den-gan-tuong-vnt6633-3.jpg"
+ ],
+ "VNT6635": [
+  "/products/g/den-gan-tuong-vnt6635-2.jpg",
+  "/products/g/den-gan-tuong-vnt6635-3.jpg"
  ],
  "VNT6680": [
   "/products/g/den-gan-tuong-vnt6680-2.jpg",
@@ -962,6 +1082,10 @@ export const GALLERY = {
  "VNT6692": [
   "/products/g/den-gan-tuong-vnt6692-2.jpg",
   "/products/g/den-gan-tuong-vnt6692-3.jpg"
+ ],
+ "VNT6698": [
+  "/products/g/den-gan-tuong-vnt6698-2.jpg",
+  "/products/g/den-gan-tuong-vnt6698-3.jpg"
  ],
  "VNT6720": [
   "/products/g/den-gan-tuong-vnt6720-2.jpg",
@@ -988,6 +1112,10 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vnt692-2.jpg",
   "/products/g/den-gan-tuong-vnt692-3.jpg"
  ],
+ "VNT6980": [
+  "/products/g/den-gan-tuong-vnt6980-2.jpg",
+  "/products/g/den-gan-tuong-vnt6980-3.jpg"
+ ],
  "VNT70": [
   "/products/g/den-gan-tuong-vnt70-2.jpg",
   "/products/g/den-gan-tuong-vnt70-3.jpg"
@@ -999,6 +1127,10 @@ export const GALLERY = {
  "VNT76": [
   "/products/g/den-gan-tuong-vnt76-2.jpg",
   "/products/g/den-gan-tuong-vnt76-3.jpg"
+ ],
+ "VNT8079": [
+  "/products/g/den-gan-tuong-vnt8079-2.jpg",
+  "/products/g/den-gan-tuong-vnt8079-3.jpg"
  ],
  "VNT81": [
   "/products/g/den-gan-tuong-vnt81-2.jpg"
@@ -1014,6 +1146,11 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vnt865-4.jpg"
  ],
  "VNTBD102": [],
+ "VNTBD105T1": [
+  "/products/g/den-gan-tuong-vntbd105t1-2.jpg",
+  "/products/g/den-gan-tuong-vntbd105t1-3.jpg",
+  "/products/g/den-gan-tuong-vntbd105t1-4.jpg"
+ ],
  "VNTBD253": [
   "/products/g/den-gan-tuong-vntbd253-2.jpg",
   "/products/g/den-gan-tuong-vntbd253-3.jpg"
@@ -1052,6 +1189,10 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vpl16-2.jpg",
   "/products/g/den-gan-tuong-vpl16-3.jpg"
  ],
+ "VPL19": [
+  "/products/g/den-gan-tuong-vpl19-2.jpg",
+  "/products/g/den-gan-tuong-vpl19-3.jpg"
+ ],
  "VPL21": [
   "/products/g/den-gan-tuong-vpl21-2.jpg",
   "/products/g/den-gan-tuong-vpl21-3.jpg"
@@ -1071,6 +1212,9 @@ export const GALLERY = {
  "VPL27V": [
   "/products/g/den-gan-tuong-vpl27v-2.jpg",
   "/products/g/den-gan-tuong-vpl27v-3.jpg"
+ ],
+ "VPL28": [
+  "/products/g/den-gan-tuong-vpl28-2.jpg"
  ],
  "VPL30": [
   "/products/g/den-gan-tuong-vpl30-2.jpg",
@@ -1098,6 +1242,10 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vpl51t500-2.jpg",
   "/products/g/den-gan-tuong-vpl51t500-3.jpg"
  ],
+ "VPL8021": [
+  "/products/g/den-gan-tuong-vpl8021-2.jpg",
+  "/products/g/den-gan-tuong-vpl8021-3.jpg"
+ ],
  "VPL8163": [
   "/products/g/den-gan-tuong-vpl8163-2.jpg",
   "/products/g/den-gan-tuong-vpl8163-3.jpg"
@@ -1109,6 +1257,10 @@ export const GALLERY = {
  "VPL88198": [
   "/products/g/den-gan-tuong-vpl88198-2.jpg",
   "/products/g/den-gan-tuong-vpl88198-3.jpg"
+ ],
+ "VPL88207": [
+  "/products/g/den-gan-tuong-vpl88207-2.jpg",
+  "/products/g/den-gan-tuong-vpl88207-3.jpg"
  ],
  "VPL88220": [
   "/products/g/den-gan-tuong-vpl88220-2.jpg"
@@ -1150,9 +1302,17 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-vt05-2.jpg",
   "/products/g/den-gan-tuong-vt05-3.jpg"
  ],
+ "VT06": [
+  "/products/g/den-gan-tuong-vt06-2.jpg",
+  "/products/g/den-gan-tuong-vt06-3.jpg"
+ ],
  "VT08": [
   "/products/g/den-gan-tuong-vt08-2.jpg",
   "/products/g/den-gan-tuong-vt08-3.jpg"
+ ],
+ "VT09": [
+  "/products/g/den-gan-tuong-vt09-2.jpg",
+  "/products/g/den-gan-tuong-vt09-3.jpg"
  ],
  "VT10": [
   "/products/g/den-gan-tuong-vt10-2.jpg",
@@ -1176,6 +1336,10 @@ export const GALLERY = {
  ],
  "VT17": [
   "/products/g/den-gan-tuong-vt17-2.jpg"
+ ],
+ "VT20": [
+  "/products/g/den-gan-tuong-vt20-2.jpg",
+  "/products/g/den-gan-tuong-vt20-3.jpg"
  ],
  "VT21T1": [
   "/products/g/den-gan-tuong-vt21t1-2.jpg",
@@ -1201,6 +1365,10 @@ export const GALLERY = {
  "VT2803": [
   "/products/g/den-gan-tuong-vt2803-2.jpg",
   "/products/g/den-gan-tuong-vt2803-3.jpg"
+ ],
+ "VT28T1": [
+  "/products/g/den-gan-tuong-vt28t1-2.jpg",
+  "/products/g/den-gan-tuong-vt28t1-3.jpg"
  ],
  "VT29T1": [
   "/products/g/den-gan-tuong-vt29t1-2.jpg",
