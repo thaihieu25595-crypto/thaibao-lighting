@@ -29,10 +29,191 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-cn14-2.jpg",
   "/products/g/den-gan-tuong-cn14-3.jpg"
  ],
+ "DB03": [],
+ "DB07": [
+  "/products/g/den-ban-db07-2.jpg"
+ ],
+ "DB08": [
+  "/products/g/den-ban-db08-2.jpg"
+ ],
+ "DB102": [],
+ "DB110": [
+  "/products/g/den-ban-db110-2.jpg"
+ ],
+ "DB141": [],
+ "DB18": [],
+ "DB1916": [],
+ "DB201": [],
+ "DB211": [],
+ "DB25": [
+  "/products/g/den-ban-db25-2.jpg",
+  "/products/g/den-ban-db25-3.jpg"
+ ],
+ "DB27": [
+  "/products/g/den-ban-db27-2.jpg"
+ ],
+ "DB28": [
+  "/products/g/den-ban-db28-2.jpg"
+ ],
+ "DB3080": [
+  "/products/g/den-ban-db3080-2.jpg"
+ ],
+ "DB3096T": [],
+ "DB32": [
+  "/products/g/den-ban-db32-2.jpg",
+  "/products/g/den-ban-db32-3.jpg"
+ ],
+ "DB34": [
+  "/products/g/den-ban-db34-2.jpg"
+ ],
+ "DB38": [
+  "/products/g/den-ban-db38-2.jpg"
+ ],
+ "DB39B": [
+  "/products/g/den-ban-db39b-2.jpg",
+  "/products/g/den-ban-db39b-3.jpg"
+ ],
+ "DB40": [
+  "/products/g/den-ban-db40-2.jpg"
+ ],
+ "DB41": [],
+ "DB42": [
+  "/products/g/den-ban-db42-2.jpg",
+  "/products/g/den-ban-db42-3.jpg"
+ ],
+ "DB45": [
+  "/products/g/den-ban-db45-2.jpg"
+ ],
+ "DB47": [
+  "/products/g/den-ban-db47-2.jpg",
+  "/products/g/den-ban-db47-3.jpg"
+ ],
+ "DB48": [
+  "/products/g/den-ban-db48-2.jpg"
+ ],
+ "DB5012": [],
+ "DB51": [
+  "/products/g/den-ban-db51-2.jpg"
+ ],
+ "DB53": [
+  "/products/g/den-ban-db53-2.jpg"
+ ],
+ "DB54": [
+  "/products/g/den-ban-db54-2.jpg"
+ ],
+ "DB55": [
+  "/products/g/den-ban-db55-2.jpg",
+  "/products/g/den-ban-db55-3.jpg"
+ ],
+ "DB56": [
+  "/products/g/den-ban-db56-2.jpg",
+  "/products/g/den-ban-db56-3.jpg"
+ ],
+ "DB58": [
+  "/products/g/den-ban-db58-2.jpg",
+  "/products/g/den-ban-db58-3.jpg"
+ ],
+ "DB59": [
+  "/products/g/den-ban-db59-2.jpg"
+ ],
+ "DB60": [
+  "/products/g/den-ban-db60-2.jpg",
+  "/products/g/den-ban-db60-3.jpg"
+ ],
+ "DB61": [
+  "/products/g/den-ban-db61-2.jpg"
+ ],
+ "DB63": [],
+ "DB66": [],
+ "DB73": [],
+ "DB74": [],
+ "DB75": [],
+ "DB80": [],
+ "DB8001": [],
+ "DB8017": [
+  "/products/g/den-ban-db8017-2.jpg"
+ ],
+ "DB8062": [
+  "/products/g/den-ban-db8062-2.jpg"
+ ],
+ "DB81": [],
+ "DB8119T4": [],
+ "DB8172": [
+  "/products/g/den-ban-db8172-2.jpg"
+ ],
+ "DB82": [],
+ "DB83": [],
+ "DB84": [],
+ "DB85": [],
+ "DB93": [],
+ "DB94": [],
+ "DB95": [],
+ "DB99": [],
+ "DBK02B": [
+  "/products/g/den-ban-dbk02b-2.jpg"
+ ],
+ "DD02T2": [
+  "/products/g/den-dung-dd02t2-2.jpg",
+  "/products/g/den-dung-dd02t2-3.jpg"
+ ],
+ "DD066": [
+  "/products/g/den-dung-dd066-2.jpg"
+ ],
+ "DD07": [
+  "/products/g/den-dung-dd07-2.jpg"
+ ],
+ "DD08": [
+  "/products/g/den-dung-dd08-2.jpg",
+  "/products/g/den-dung-dd08-3.jpg"
+ ],
+ "DD09": [
+  "/products/g/den-dung-dd09-2.jpg"
+ ],
+ "DD110": [
+  "/products/g/den-dung-dd110-2.jpg"
+ ],
+ "DD12": [
+  "/products/g/den-dung-dd12-2.jpg"
+ ],
+ "DD14": [
+  "/products/g/den-dung-dd14-2.jpg"
+ ],
+ "DD17": [
+  "/products/g/den-dung-dd17-2.jpg"
+ ],
+ "DD18B": [
+  "/products/g/den-dung-dd18b-2.jpg"
+ ],
+ "DD18D": [
+  "/products/g/den-dung-dd18d-2.jpg"
+ ],
  "DD20": [
   "/products/g/den-dung-dd20-2.jpg",
   "/products/g/den-dung-dd20-3.jpg"
  ],
+ "DD22": [
+  "/products/g/den-dung-dd22-2.jpg",
+  "/products/g/den-dung-dd22-3.jpg"
+ ],
+ "DD3060": [
+  "/products/g/den-dung-dd3060-2.jpg",
+  "/products/g/den-dung-dd3060-3.jpg"
+ ],
+ "DD3080": [
+  "/products/g/den-dung-dd3080-2.jpg",
+  "/products/g/den-dung-dd3080-3.jpg"
+ ],
+ "DD32": [
+  "/products/g/den-dung-dd32-2.jpg",
+  "/products/g/den-dung-dd32-3.jpg"
+ ],
+ "DD376": [],
+ "DD56": [
+  "/products/g/den-dung-dd56-2.jpg",
+  "/products/g/den-dung-dd56-3.jpg"
+ ],
+ "DD794": [],
+ "DD8119T6": [],
  "DH2911": [
   "/products/g/dong-ho-treo-tuong-dh2911-2.jpg",
   "/products/g/dong-ho-treo-tuong-dh2911-3.jpg",
@@ -1827,6 +2008,9 @@ export const GALLERY = {
  "VPL05": [
   "/products/g/den-gan-tuong-vpl05-2.jpg",
   "/products/g/den-gan-tuong-vpl05-3.jpg"
+ ],
+ "VPL110": [
+  "/products/g/den-gan-tuong-vpl110-2.jpg"
  ],
  "VPL12": [
   "/products/g/den-gan-tuong-vpl12-2.jpg",
