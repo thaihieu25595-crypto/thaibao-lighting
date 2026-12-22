@@ -60,6 +60,14 @@ export const GALLERY = {
   "/products/g/den-gan-tuong-cn14-3.jpg"
  ],
  "DB03": [],
+ "DB04": [
+  "/products/g/den-ban-db04-2.jpg",
+  "/products/g/den-ban-db04-3.jpg"
+ ],
+ "DB057": [
+  "/products/g/den-ban-db057-2.jpg",
+  "/products/g/den-ban-db057-3.jpg"
+ ],
  "DB07": [
   "/products/g/den-ban-db07-2.jpg"
  ],
@@ -69,6 +77,18 @@ export const GALLERY = {
  "DB102": [],
  "DB110": [
   "/products/g/den-ban-db110-2.jpg"
+ ],
+ "DB12": [
+  "/products/g/den-ban-db12-2.jpg",
+  "/products/g/den-ban-db12-3.jpg"
+ ],
+ "DB13": [
+  "/products/g/den-ban-db13-2.jpg",
+  "/products/g/den-ban-db13-3.jpg"
+ ],
+ "DB14": [
+  "/products/g/den-ban-db14-2.jpg",
+  "/products/g/den-ban-db14-3.jpg"
  ],
  "DB141": [],
  "DB18": [],
@@ -85,8 +105,23 @@ export const GALLERY = {
  "DB28": [
   "/products/g/den-ban-db28-2.jpg"
  ],
+ "DB3016": [
+  "/products/g/den-ban-db3016-2.jpg"
+ ],
+ "DB3032": [
+  "/products/g/den-ban-db3032-2.jpg",
+  "/products/g/den-ban-db3032-3.jpg"
+ ],
+ "DB3068": [
+  "/products/g/den-ban-db3068-2.jpg",
+  "/products/g/den-ban-db3068-3.jpg"
+ ],
  "DB3080": [
   "/products/g/den-ban-db3080-2.jpg"
+ ],
+ "DB3084": [
+  "/products/g/den-ban-db3084-2.jpg",
+  "/products/g/den-ban-db3084-3.jpg"
  ],
  "DB3096T": [],
  "DB32": [
@@ -110,6 +145,10 @@ export const GALLERY = {
  "DB42": [
   "/products/g/den-ban-db42-2.jpg",
   "/products/g/den-ban-db42-3.jpg"
+ ],
+ "DB43": [
+  "/products/g/den-ban-db43-2.jpg",
+  "/products/g/den-ban-db43-3.jpg"
  ],
  "DB45": [
   "/products/g/den-ban-db45-2.jpg"
@@ -155,9 +194,20 @@ export const GALLERY = {
  ],
  "DB63": [],
  "DB66": [],
+ "DB70": [
+  "/products/g/den-ban-db70-2.jpg",
+  "/products/g/den-ban-db70-3.jpg"
+ ],
+ "DB72": [
+  "/products/g/den-ban-db72-2.jpg"
+ ],
  "DB73": [],
  "DB74": [],
  "DB75": [],
+ "DB76": [
+  "/products/g/den-ban-db76-2.jpg",
+  "/products/g/den-ban-db76-3.jpg"
+ ],
  "DB80": [],
  "DB8001": [],
  "DB8017": [
@@ -225,6 +275,10 @@ export const GALLERY = {
   "/products/g/den-dung-dd22-2.jpg",
   "/products/g/den-dung-dd22-3.jpg"
  ],
+ "DD3032": [
+  "/products/g/den-dung-dd3032-2.jpg",
+  "/products/g/den-dung-dd3032-3.jpg"
+ ],
  "DD3060": [
   "/products/g/den-dung-dd3060-2.jpg",
   "/products/g/den-dung-dd3060-3.jpg"
@@ -232,6 +286,10 @@ export const GALLERY = {
  "DD3080": [
   "/products/g/den-dung-dd3080-2.jpg",
   "/products/g/den-dung-dd3080-3.jpg"
+ ],
+ "DD3084": [
+  "/products/g/den-dung-dd3084-2.jpg",
+  "/products/g/den-dung-dd3084-3.jpg"
  ],
  "DD32": [
   "/products/g/den-dung-dd32-2.jpg",
@@ -244,6 +302,7 @@ export const GALLERY = {
  ],
  "DD794": [],
  "DD8119T6": [],
+ "DD8172": [],
  "DH2911": [
   "/products/g/dong-ho-treo-tuong-dh2911-2.jpg",
   "/products/g/dong-ho-treo-tuong-dh2911-3.jpg",
@@ -730,6 +789,11 @@ export const GALLERY = {
  ],
  "RT15": [],
  "RT16": [],
+ "RT41T48": [
+  "/products/g/den-roi-rt41t48-2.jpg",
+  "/products/g/den-roi-rt41t48-3.jpg"
+ ],
+ "RT41T60": [],
  "RT5533T58 NÂU": [
   "/products/g/den-roi-rt5533t58-nau-2.jpg"
  ],
