@@ -17,6 +17,20 @@ export const GALLERY = {
   "/products/g/den-am-cau-thang-act02s-2.jpg",
   "/products/g/den-am-cau-thang-act02s-3.jpg"
  ],
+ "ACT03": [
+  "/products/g/den-am-cau-thang-act03-2.jpg",
+  "/products/g/den-am-cau-thang-act03-3.jpg"
+ ],
+ "ACT04": [
+  "/products/g/den-am-cau-thang-act04-2.jpg",
+  "/products/g/den-am-cau-thang-act04-3.jpg"
+ ],
+ "ACT05": [
+  "/products/g/den-am-cau-thang-act05-2.jpg"
+ ],
+ "ACT06": [
+  "/products/g/den-am-cau-thang-act06-2.jpg"
+ ],
  "CN01": [
   "/products/g/den-gan-tuong-cn01-2.jpg",
   "/products/g/den-gan-tuong-cn01-3.jpg"
@@ -710,8 +724,26 @@ export const GALLERY = {
   "/products/g/den-op-tran-kem-quat-otq8310vang-2.jpg",
   "/products/g/den-op-tran-kem-quat-otq8310vang-3.jpg"
  ],
+ "RT08-01": [
+  "/products/g/den-roi-rt08-01-2.jpg",
+  "/products/g/den-roi-rt08-01-3.jpg"
+ ],
  "RT15": [],
  "RT16": [],
+ "RT5533T58 NÂU": [
+  "/products/g/den-roi-rt5533t58-nau-2.jpg"
+ ],
+ "RT5543": [
+  "/products/g/den-roi-rt5543-2.jpg",
+  "/products/g/den-roi-rt5543-3.jpg"
+ ],
+ "RT5677T42 BẠC": [
+  "/products/g/den-roi-rt5677t42-bac-2.jpg"
+ ],
+ "RT5677T58 NÂU": [
+  "/products/g/den-roi-rt5677t58-nau-2.jpg",
+  "/products/g/den-roi-rt5677t58-nau-3.jpg"
+ ],
  "RT5691T40": [
   "/products/g/den-roi-rt5691t40-2.jpg"
  ],
@@ -730,6 +762,14 @@ export const GALLERY = {
  "RT5936T42 ĐEN": [
   "/products/g/den-roi-rt5936t42-den-2.jpg",
   "/products/g/den-roi-rt5936t42-den-3.jpg"
+ ],
+ "RT60": [
+  "/products/g/den-roi-rt60-2.jpg",
+  "/products/g/den-roi-rt60-3.jpg"
+ ],
+ "RT6037": [
+  "/products/g/den-roi-rt6037-2.jpg",
+  "/products/g/den-roi-rt6037-3.jpg"
  ],
  "RT6038T58": [
   "/products/g/den-roi-rt6038t58-2.jpg",
@@ -750,11 +790,29 @@ export const GALLERY = {
  "RT91T2": [
   "/products/g/den-roi-rt91t2-2.jpg"
  ],
+ "RTA110T2 TRẮNG": [
+  "/products/g/den-roi-rta110t2-trang-2.jpg",
+  "/products/g/den-roi-rta110t2-trang-3.jpg"
+ ],
+ "RTA110T2 ĐEN": [
+  "/products/g/den-roi-rta110t2-den-2.jpg"
+ ],
+ "RTA110T3 TRẮNG": [
+  "/products/g/den-roi-rta110t3-trang-2.jpg",
+  "/products/g/den-roi-rta110t3-trang-3.jpg"
+ ],
+ "RTA110T3 ĐEN": [
+  "/products/g/den-roi-rta110t3-den-2.jpg"
+ ],
  "RTA193T420": [
   "/products/g/den-roi-rta193t420-2.jpg"
  ],
  "RTA193T580": [
   "/products/g/den-roi-rta193t580-2.jpg"
+ ],
+ "RTA80S BẠC": [
+  "/products/g/den-roi-rta80s-bac-2.jpg",
+  "/products/g/den-roi-rta80s-bac-3.jpg"
  ],
  "TCF01A": [
   "/products/g/den-tha-tcf01a-2.jpg",
@@ -2284,6 +2342,22 @@ export const GALLERY = {
  "VPL9663": [
   "/products/g/den-gan-tuong-vpl9663-2.jpg",
   "/products/g/den-gan-tuong-vpl9663-3.jpg"
+ ],
+ "VRT21": [
+  "/products/g/den-roi-vrt21-2.jpg",
+  "/products/g/den-roi-vrt21-3.jpg"
+ ],
+ "VRT22": [
+  "/products/g/den-roi-vrt22-2.jpg",
+  "/products/g/den-roi-vrt22-3.jpg"
+ ],
+ "VRT23": [
+  "/products/g/den-roi-vrt23-2.jpg",
+  "/products/g/den-roi-vrt23-3.jpg"
+ ],
+ "VRT24": [
+  "/products/g/den-roi-vrt24-2.jpg",
+  "/products/g/den-roi-vrt24-3.jpg"
  ],
  "VRT25": [
   "/products/g/den-roi-vrt25-2.jpg",
