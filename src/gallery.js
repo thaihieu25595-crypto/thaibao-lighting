@@ -424,6 +424,203 @@ export const GALLERY = {
   "/products/g/den-op-tran-kem-quat-otq8310vang-2.jpg",
   "/products/g/den-op-tran-kem-quat-otq8310vang-3.jpg"
  ],
+ "TCF01A": [
+  "/products/g/den-tha-tcf01a-2.jpg",
+  "/products/g/den-tha-tcf01a-3.jpg"
+ ],
+ "TCF01B": [
+  "/products/g/den-tha-tcf01b-2.jpg",
+  "/products/g/den-tha-tcf01b-3.jpg"
+ ],
+ "TCF01C": [
+  "/products/g/den-tha-tcf01c-2.jpg",
+  "/products/g/den-tha-tcf01c-3.jpg"
+ ],
+ "TCF01E": [
+  "/products/g/den-tha-tcf01e-2.jpg",
+  "/products/g/den-tha-tcf01e-3.jpg"
+ ],
+ "TCF03": [
+  "/products/g/den-tha-tcf03-2.jpg",
+  "/products/g/den-tha-tcf03-3.jpg"
+ ],
+ "TCF04": [
+  "/products/g/den-tha-tcf04-2.jpg"
+ ],
+ "TCF04KL": [
+  "/products/g/den-tha-tcf04kl-2.jpg",
+  "/products/g/den-tha-tcf04kl-3.jpg"
+ ],
+ "TCF05T1": [
+  "/products/g/den-tha-tcf05t1-2.jpg",
+  "/products/g/den-tha-tcf05t1-3.jpg"
+ ],
+ "TCF05T3": [
+  "/products/g/den-tha-tcf05t3-2.jpg",
+  "/products/g/den-tha-tcf05t3-3.jpg"
+ ],
+ "TCF11T1": [
+  "/products/g/den-tha-tcf11t1-2.jpg",
+  "/products/g/den-tha-tcf11t1-3.jpg"
+ ],
+ "TCF11T3": [
+  "/products/g/den-tha-tcf11t3-2.jpg"
+ ],
+ "TCF17T1": [
+  "/products/g/den-tha-tcf17t1-2.jpg"
+ ],
+ "TCF17T3": [
+  "/products/g/den-tha-tcf17t3-2.jpg",
+  "/products/g/den-tha-tcf17t3-3.jpg"
+ ],
+ "TCF18": [
+  "/products/g/den-tha-tcf18-2.jpg",
+  "/products/g/den-tha-tcf18-3.jpg"
+ ],
+ "TCF199": [
+  "/products/g/den-tha-tcf199-2.jpg",
+  "/products/g/den-tha-tcf199-3.jpg"
+ ],
+ "TCF22": [
+  "/products/g/den-tha-tcf22-2.jpg",
+  "/products/g/den-tha-tcf22-3.jpg"
+ ],
+ "TCF24": [
+  "/products/g/den-tha-tcf24-2.jpg",
+  "/products/g/den-tha-tcf24-3.jpg"
+ ],
+ "TCF25": [
+  "/products/g/den-tha-tcf25-2.jpg",
+  "/products/g/den-tha-tcf25-3.jpg"
+ ],
+ "TCF27A": [
+  "/products/g/den-tha-tcf27a-2.jpg",
+  "/products/g/den-tha-tcf27a-3.jpg"
+ ],
+ "TCF27B": [
+  "/products/g/den-tha-tcf27b-2.jpg",
+  "/products/g/den-tha-tcf27b-3.jpg"
+ ],
+ "TCF27C": [
+  "/products/g/den-tha-tcf27c-2.jpg",
+  "/products/g/den-tha-tcf27c-3.jpg"
+ ],
+ "TCF28": [
+  "/products/g/den-tha-tcf28-2.jpg",
+  "/products/g/den-tha-tcf28-3.jpg"
+ ],
+ "TCF29A": [
+  "/products/g/den-tha-tcf29a-2.jpg",
+  "/products/g/den-tha-tcf29a-3.jpg"
+ ],
+ "TCF29B": [
+  "/products/g/den-tha-tcf29b-2.jpg",
+  "/products/g/den-tha-tcf29b-3.jpg"
+ ],
+ "TCF30T1": [
+  "/products/g/den-tha-tcf30t1-2.jpg",
+  "/products/g/den-tha-tcf30t1-3.jpg"
+ ],
+ "TCF30T3": [
+  "/products/g/den-tha-tcf30t3-2.jpg",
+  "/products/g/den-tha-tcf30t3-3.jpg"
+ ],
+ "TCF31T1": [
+  "/products/g/den-tha-tcf31t1-2.jpg",
+  "/products/g/den-tha-tcf31t1-3.jpg"
+ ],
+ "TCF31T3": [
+  "/products/g/den-tha-tcf31t3-2.jpg",
+  "/products/g/den-tha-tcf31t3-3.jpg"
+ ],
+ "TCF33T3": [
+  "/products/g/den-tha-tcf33t3-2.jpg",
+  "/products/g/den-tha-tcf33t3-3.jpg"
+ ],
+ "TCF34": [
+  "/products/g/den-tha-tcf34-2.jpg",
+  "/products/g/den-tha-tcf34-3.jpg"
+ ],
+ "TCF35T3": [
+  "/products/g/den-tha-tcf35t3-2.jpg",
+  "/products/g/den-tha-tcf35t3-3.jpg"
+ ],
+ "TCF50T220": [
+  "/products/g/den-tha-tcf50t220-2.jpg",
+  "/products/g/den-tha-tcf50t220-3.jpg"
+ ],
+ "TCF60": [
+  "/products/g/den-tha-tcf60-2.jpg",
+  "/products/g/den-tha-tcf60-3.jpg"
+ ],
+ "TCF61D": [
+  "/products/g/den-tha-tcf61d-2.jpg",
+  "/products/g/den-tha-tcf61d-3.jpg"
+ ],
+ "TCF61T": [
+  "/products/g/den-tha-tcf61t-2.jpg",
+  "/products/g/den-tha-tcf61t-3.jpg"
+ ],
+ "TCF61T3": [
+  "/products/g/den-tha-tcf61t3-2.jpg",
+  "/products/g/den-tha-tcf61t3-3.jpg"
+ ],
+ "TCF62": [
+  "/products/g/den-tha-tcf62-2.jpg",
+  "/products/g/den-tha-tcf62-3.jpg"
+ ],
+ "TCF64T1": [],
+ "TCF64T3": [
+  "/products/g/den-tha-tcf64t3-2.jpg",
+  "/products/g/den-tha-tcf64t3-3.jpg"
+ ],
+ "TCF65D": [
+  "/products/g/den-tha-tcf65d-2.jpg"
+ ],
+ "TCF65T": [
+  "/products/g/den-tha-tcf65t-2.jpg",
+  "/products/g/den-tha-tcf65t-3.jpg"
+ ],
+ "TCF65T3": [
+  "/products/g/den-tha-tcf65t3-2.jpg",
+  "/products/g/den-tha-tcf65t3-3.jpg"
+ ],
+ "TCF74": [
+  "/products/g/den-tha-tcf74-2.jpg",
+  "/products/g/den-tha-tcf74-3.jpg"
+ ],
+ "TCF76": [
+  "/products/g/den-tha-tcf76-3.jpg"
+ ],
+ "TCF84": [
+  "/products/g/den-tha-tcf84-2.jpg",
+  "/products/g/den-tha-tcf84-3.jpg"
+ ],
+ "TCF88T1A": [
+  "/products/g/den-tha-tcf88t1a-2.jpg"
+ ],
+ "TCF88T1B": [
+  "/products/g/den-tha-tcf88t1b-2.jpg"
+ ],
+ "TCF88T1C": [
+  "/products/g/den-tha-tcf88t1c-2.jpg"
+ ],
+ "TCF88T3": [
+  "/products/g/den-tha-tcf88t3-2.jpg",
+  "/products/g/den-tha-tcf88t3-3.jpg"
+ ],
+ "TCF91": [
+  "/products/g/den-tha-tcf91-2.jpg",
+  "/products/g/den-tha-tcf91-3.jpg"
+ ],
+ "TCF92": [
+  "/products/g/den-tha-tcf92-2.jpg",
+  "/products/g/den-tha-tcf92-3.jpg"
+ ],
+ "TCF93": [
+  "/products/g/den-tha-tcf93-2.jpg",
+  "/products/g/den-tha-tcf93-3.jpg"
+ ],
  "THD1100": [
   "/products/g/den-tha-thd1100-2.jpg",
   "/products/g/den-tha-thd1100-3.jpg"
@@ -445,6 +642,10 @@ export const GALLERY = {
  "THD20": [
   "/products/g/den-tha-thd20-2.jpg",
   "/products/g/den-tha-thd20-3.jpg"
+ ],
+ "THD22T1": [
+  "/products/g/den-tha-thd22t1-2.jpg",
+  "/products/g/den-tha-thd22t1-3.jpg"
  ],
  "THD41": [
   "/products/g/den-tha-thd41-2.jpg"
