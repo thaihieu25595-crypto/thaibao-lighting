@@ -22,6 +22,31 @@ function tooMany(ip) {
   return list.length > LIMIT;
 }
 
+// Câu bot chưa trả lời được: gửi về Telegram cửa hàng để anh bổ sung câu trả lời vào src/chatFaq.js.
+// Dùng chung TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID với api/order.js. Không gửi trùng một câu trong 1 ngày.
+const SHOP_CHAT_ID = "5802719983";
+const sentGaps = new Map();
+const GAP_LIMIT_PER_HOUR = 30;
+let gapTimes = [];
+async function reportGap(question, answer) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token) return;
+  const key = question.toLowerCase().replace(/\s+/g, " ").trim().slice(0, 200);
+  const now = Date.now();
+  if (sentGaps.has(key) && now - sentGaps.get(key) < 24 * 3600 * 1000) return;
+  gapTimes = gapTimes.filter(t => now - t < 3600 * 1000);
+  if (gapTimes.length >= GAP_LIMIT_PER_HOUR) return;
+  sentGaps.set(key, now); gapTimes.push(now);
+  if (sentGaps.size > 2000) sentGaps.clear();
+  const text = ["❓ KHÁCH HỎI, BOT CHƯA TRẢ LỜI ĐỦ", "", "Khách hỏi: " + question.slice(0, 500), "", "Bot đã trả lời: " + answer.slice(0, 800), "",
+    "Anh nhắn câu trả lời đúng cho Claude để thêm vào chatbot."].join("\n");
+  const chats = String(process.env.TELEGRAM_CHAT_ID || SHOP_CHAT_ID).split(",").map(x => x.trim()).filter(Boolean);
+  await Promise.all(chats.map(async c => {
+    const f = new FormData(); f.append("chat_id", c); f.append("text", text);
+    try { await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", body: f, signal: AbortSignal.timeout(8000) }); } catch { /* bỏ qua */ }
+  }));
+}
+
 async function ask(model, key, contents, systemPrompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
@@ -72,7 +97,10 @@ export default async function handler(req, res) {
       console.warn("gemini", out.status);
       return res.status(200).json({ fallback: true, reason: out.status === 429 ? "quota" : "error" });
     }
-    const reply = out.text.replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*\*\s+/gm, "- ");
+    const gap = /\[\s*CAN_NV\s*\]/i.test(out.text);
+    const reply = out.text.replace(/\[\s*CAN_NV\s*\]/gi, "").trim()
+      .replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*\*\s+/gm, "- ");
+    if (gap) await reportGap(contents[contents.length - 1].parts[0].text, reply);
     return res.status(200).json({ reply });
   } catch (e) {
     console.warn("gemini", e?.name);
