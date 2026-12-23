@@ -1659,6 +1659,14 @@ export const PROMOS = [
 
 // Ưu đãi ảnh lắp đặt
 export const VOUCHER_PERCENT = 5;
+// Địa chỉ cửa hàng hoặc kho để khách đến xem hàng. Điền vào là web tự hiện địa chỉ và bản đồ
+// ở trang Liên hệ, chân trang và trang sản phẩm. mapUrl: link Google Maps của cửa hàng (nếu có).
+export const STORE = { address: "", mapUrl: "" };
+// Đánh giá THẬT của khách (lấy từ Zalo, fanpage, có sự đồng ý của khách). Danh sách trống thì web không hiện mục này.
+// Mỗi mục: { name: "Chị Lan", place: "Quận 7", text: "lời khách viết", product: "Đèn chùm T-8400", img: "/danh-gia/lan.jpg" }
+export const REVIEWS = [];
+// Ảnh công trình đã lắp THẬT. Mỗi mục: { img: "/cong-trinh/ten-anh.jpg", title: "Nhà phố Thủ Đức", product: "Đèn chùm pha lê" }
+export const PROJECTS = [];
 
 export const fmt = n => n.toLocaleString("vi-VN") + "₫";
 

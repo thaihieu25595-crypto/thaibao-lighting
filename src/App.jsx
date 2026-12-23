@@ -3,14 +3,14 @@ import { useState, useRef, useEffect, useContext, useMemo } from "react";
 import {
   CATALOGUES_TRANG_TRI, PRODUCTS, LISTING, toListing, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
-  pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT,
+  pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT, STORE,
 } from "./data.js";
 import { css } from "./styles.js";
 import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
 import {
   PromoBar, SpacePicker, SpacePage, HomeTabs, ListingGrid, VideoBlock, BlogTeaser, BlogPage, PostPage,
-  VoucherBlock, VoucherPage, useFestive, FESTIVE_BANNER, Garland, Snow, XmasDefs, Baubles, Sparkles, XmasGreeting,
+  VoucherBlock, VoucherPage, SpecTable, StoreAddress, TrustSection, useFestive, FESTIVE_BANNER, Garland, Snow, XmasDefs, Baubles, Sparkles, XmasGreeting,
 } from "./Extras.jsx";
 
 const sideLabel = k => { const l = catLabel(k); return l.charAt(0) + l.slice(1).toLowerCase(); };
@@ -733,7 +733,19 @@ export default function App({ initialPath = "/" }) {
   const gotoShop = k => navigate(pathFor(k));
   const shopItems = page==="shop" ? LISTING.filter(p=>p.category===cat) : [];
   const searchItems = search ? toListing(PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()))) : LISTING;
-  const related = product ? LISTING.filter(p=>p.category===product.category&&p.id!==(product.lead||product).id).slice(0,8) : [];
+  // Sản phẩm cùng loại: cùng tên loại trước (đèn chùm thì đèn chùm), rồi cùng nhóm, giá gần nhau trước
+  const related = useMemo(() => {
+    if (!product) return [];
+    const lead = product.lead || product;
+    const base = n => n.split(" – ")[0];
+    const fam = n => base(n).split(" ").slice(0, 2).join(" ");
+    const pool = LISTING.filter(p => p.category === product.category && p.id !== lead.id && p.id !== product.id && p.code !== lead.code);
+    const near = a => [...a].sort((x, y) => Math.abs(x.price - product.price) - Math.abs(y.price - product.price));
+    const same = pool.filter(p => base(p.name) === base(product.name));
+    const kin = pool.filter(p => base(p.name) !== base(product.name) && fam(p.name) === fam(product.name));
+    const rest = pool.filter(p => fam(p.name) !== fam(product.name));
+    return [...near(same), ...near(kin), ...near(rest)].slice(0, 8);
+  }, [product]);
   const view = searching ? "search" : page;
 
   return (
@@ -796,6 +808,7 @@ export default function App({ initialPath = "/" }) {
         <SpacePicker/>
         <HomeTabs onAdd={addCart}/>
         <VoucherBlock/>
+        <TrustSection/>
         <VideoBlock onAdd={addCart}/>
         <HomeShelves onAdd={addCart}/>
         <BlogTeaser/>
@@ -843,6 +856,7 @@ export default function App({ initialPath = "/" }) {
                 </div>
               </div>}
               <p className="modal-desc">{product.desc}</p>
+              <SpecTable product={product}/>
               <div className="modal-qty">
                 <label>Số lượng:</label>
                 <button className="qbtn" onClick={()=>setDqty(q=>Math.max(1,q-1))}>−</button>
@@ -855,6 +869,7 @@ export default function App({ initialPath = "/" }) {
               </div>
               <a className="btn-zalo" href={ZALO_URL} {...ext}>💬 Chat Zalo để được tư vấn</a>
               <div className="modal-contact">Hoặc gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> để đặt hàng</div>
+              {STORE.address&&<div className="modal-store">Xem hàng trực tiếp tại cửa hàng:<StoreAddress/></div>}
             </div>
           </div>
         </div>
@@ -863,6 +878,7 @@ export default function App({ initialPath = "/" }) {
           <button className="buy-bar-add" aria-label="Thêm vào giỏ hàng" onClick={()=>addCart(product,dqty)}>🛒</button>
           <button className="buy-bar-buy" onClick={()=>buyNow(product,dqty)}>Mua ngay</button>
         </div>
+        <TrustSection limit={3}/>
         {related.length>0&&<>
           <div className="section-header"><h2 className="section-title">Sản phẩm cùng loại</h2></div>
           <div className="shelf-grid">{related.map(p=><ProductCard key={p.id} p={p} onAdd={addCart}/>)}</div>
@@ -898,11 +914,12 @@ export default function App({ initialPath = "/" }) {
             <div className="contact-item"><div className="contact-icon">📞</div><div><div className="contact-label">Hotline</div><div className="contact-value"><a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></div></div></div>
             <div className="contact-item"><div className="contact-icon">💬</div><div><div className="contact-label">Zalo</div><div className="contact-value"><a href={ZALO_URL} {...ext}>{HOTLINE_DISPLAY}</a></div></div></div>
             {FACEBOOK_URL&&<div className="contact-item"><div className="contact-icon">👍</div><div><div className="contact-label">Facebook</div><div className="contact-value"><a href={FACEBOOK_URL} {...ext}>Thái Bảo - Lighting</a></div></div></div>}
-            <div className="contact-item"><div className="contact-icon">📍</div><div><div className="contact-label">Địa chỉ</div><div className="contact-value">TP. Hồ Chí Minh, Việt Nam</div></div></div>
+            <div className="contact-item"><div className="contact-icon">📍</div><div><div className="contact-label">Địa chỉ</div><div className="contact-value">{STORE.address||"TP. Hồ Chí Minh, Việt Nam"}</div></div></div>
             <div className="contact-item"><div className="contact-icon">🕐</div><div><div className="contact-label">Giờ làm việc</div><div className="contact-value">8:00 – 20:00, Thứ 2 – Chủ nhật</div></div></div>
           </div>
           <div className="contact-box"><h2>Gửi Tin Nhắn</h2>
             <ContactForm/>
+            {STORE.address&&<div style={{marginTop:18}}><StoreAddress map/></div>}
           </div>
         </div>
       </div>}
@@ -958,7 +975,7 @@ export default function App({ initialPath = "/" }) {
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
             {FACEBOOK_URL&&<p style={{marginTop:6}}>👍 <a href={FACEBOOK_URL} {...ext}>Fanpage Facebook</a></p>}
-            <p style={{marginTop:6}}>📍 TP. Hồ Chí Minh, Việt Nam</p>
+            <p style={{marginTop:6}}>📍 {STORE.address?<a href={STORE.mapUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(STORE.address)} {...ext}>{STORE.address}</a>:"TP. Hồ Chí Minh, Việt Nam"}</p>
             <p style={{marginTop:6}}>🕐 8:00 – 20:00 mỗi ngày</p>
           </div>
         </div>
