@@ -22,10 +22,7 @@ function tooMany(ip) {
   return list.length > LIMIT;
 }
 
-let systemPrompt;
-
-async function ask(model, key, contents) {
-  systemPrompt ||= buildSystemPrompt();
+async function ask(model, key, contents, systemPrompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
@@ -65,8 +62,12 @@ export default async function handler(req, res) {
 
   try {
     const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-    let out = await ask(model, key, contents);
-    if (out.status === 404 && model !== BACKUP_MODEL) out = await ask(BACKUP_MODEL, key, contents);
+    // Chọn sản phẩm theo 3 câu gần nhất của khách, câu mới nhất đứng đầu
+    const query = contents.filter(c => c.role === "user").slice(-3).reverse().map(c => c.parts[0].text).join(" \n ");
+    const systemPrompt = buildSystemPrompt(query);
+    let out = await ask(model, key, contents, systemPrompt);
+    if (out.status === 404 && model !== BACKUP_MODEL) out = await ask(BACKUP_MODEL, key, contents, systemPrompt);
+    if (out.status === 429 || out.status >= 500) { await new Promise(r => setTimeout(r, 1500)); out = await ask(model, key, contents, systemPrompt); }
     if (out.status !== 200 || !out.text) {
       console.warn("gemini", out.status);
       return res.status(200).json({ fallback: true, reason: out.status === 429 ? "quota" : "error" });
