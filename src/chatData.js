@@ -61,6 +61,11 @@ export function pickProducts(text, max = 30) {
   const t = norm(text);
   const compact = t.replace(/ /g, "");
   const byCode = PRODUCTS.filter(p => p.code && p.code.length >= 3 && compact.includes(slugify(p.code).replace(/-/g, "")));
+  // Khách gõ mã mẫu không kèm cỡ, ví dụ "T-8400" thì lấy các cỡ T-8400/600, /800...
+  for (const m of String(text).matchAll(/[a-zA-ZĐđ]{1,6}[-\s]?\d{2,}[a-zA-Z0-9]*/g)) {
+    const k = slugify(m[0]).replace(/-/g, "");
+    if (k.length >= 4) byCode.push(...PRODUCTS.filter(p => p.code && slugify(p.code).replace(/-/g, "").startsWith(k)).slice(0, 6));
+  }
   // Khách hay gõ tắt mã quạt QViFa, ví dụ "qt39" là QViFa-39
   const fan = compact.match(/(?:qt|qvifa|quat)(\d{2,4})/);
   if (fan) byCode.push(...PRODUCTS.filter(p => new RegExp("^QViFa-" + fan[1] + "(?:\\b|/|$)", "i").test(p.code || "")));
