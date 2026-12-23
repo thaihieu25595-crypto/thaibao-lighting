@@ -199,7 +199,7 @@ function wrapText(x, text, maxW) {
   if (line) out.push(line);
   return out.length ? out : [""];
 }
-async function makeOrderImage({ code, info, items, sub }) {
+async function makeOrderImage({ code, info, items, sub, pay }) {
   try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch { /* bỏ qua */ }
   const imgs = await Promise.all(items.map(i => loadImg(i.img)));
   const W = 1080, P = 56, F = "Montserrat, Arial, sans-serif";
@@ -247,7 +247,7 @@ async function makeOrderImage({ code, info, items, sub }) {
   });
   y += 30;
   // Tổng tiền
-  const dep = depositOf(sub);
+  const dep = pay === "cod" ? null : depositOf(sub);
   const line = (k, v, big, color) => { font(big ? 36 : 30, big); text(k, P, y, big ? "#1a1a2a" : "#666"); font(big ? 40 : 30, true); text(v, W - P, y, color || "#1a1a2a", "right"); y += big ? 60 : 48; };
   line("Tạm tính", fmt(sub));
   line("Vận chuyển", shipText(info.area));
@@ -258,6 +258,10 @@ async function makeOrderImage({ code, info, items, sub }) {
     line("Đã chuyển cọc " + DEPOSIT.percent + "%", fmt(dep), false, "#15803d");
     line("Còn lại khi nhận hàng", fmt(sub - dep));
     font(26); text("Ảnh chuyển khoản cọc gửi kèm ảnh này.", P, y + 6, "#15803d"); y += 40;
+  } else if (pay === "cod") {
+    y += 6;
+    x.fillStyle = "#eff6ff"; x.fillRect(P - 16, y - 46, W - P * 2 + 32, 74);
+    line("Thanh toán khi nhận hàng (COD)", fmt(sub), false, "#0D5EAF");
   }
   y += 40;
   x.fillStyle = "#f6f7f9"; x.fillRect(0, y, W, 110);
@@ -323,6 +327,8 @@ function CheckoutPage({ cart, setCart, notify }) {
   const [err, setErr] = useState({});
   const [done, setDone] = useState(null);
   const [proof, setProof] = useState(null);
+  // Cách thanh toán: cod = trả hết khi nhận hàng, deposit = chuyển cọc trước
+  const [pay, setPay] = useState("cod");
   // Mã đơn có ngay khi mở trang, để khách chuyển cọc trước rồi ghi đúng nội dung
   const [code, setCode] = useState("");
   useEffect(() => { setCode(orderCode()); }, []);
@@ -347,18 +353,19 @@ function CheckoutPage({ cart, setCart, notify }) {
   const cleanPhone = f.phone.replace(/[\s.]/g, "");
   const voucherCode = f.voucher.trim().toUpperCase().slice(0, 30);
   const ready = !!(f.name.trim() && PHONE_RE.test(cleanPhone) && wardName && !streetProblem(f.address));
-  const needProof = !!DEPOSIT.bank;
+  const isCod = pay === "cod";
+  const needProof = !isCod && !!DEPOSIT.bank;
   const btnLabel = ready && needProof ? "Xác nhận đã chuyển khoản cọc" : "Đặt hàng";
   useEffect(() => {
     setOrderFile(null);
     if (!ready || !code || !cart.length) return;
     let off = false;
     const t = setTimeout(() => {
-      makeOrderImage({ code, items: cart, sub, info: { name: f.name.trim(), phone: cleanPhone, address: fullAddr, newAddr, area, note: f.note.trim(), voucher: voucherCode } })
+      makeOrderImage({ code, items: cart, sub, pay, info: { name: f.name.trim(), phone: cleanPhone, address: fullAddr, newAddr, area, note: f.note.trim(), voucher: voucherCode } })
         .then(fl => { if (!off) setOrderFile(fl); }).catch(() => {});
     }, 300);
     return () => { off = true; clearTimeout(t); };
-  }, [ready, code, cart, f.name, f.phone, fullAddr, newAddr, area, f.note, voucherCode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, code, cart, pay, f.name, f.phone, fullAddr, newAddr, area, f.note, voucherCode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = e => {
     e.preventDefault();
@@ -390,8 +397,11 @@ function CheckoutPage({ cart, setCart, notify }) {
     const text = ["ĐƠN HÀNG " + oc, "Người nhận: " + f.name.trim(), "SĐT: " + phone,
       "Địa chỉ: " + fullAddr, ...(newAddr ? ["Địa chỉ mới (sau sáp nhập): " + newAddr] : []), "Khu vực: " + area, "Sản phẩm:", ...lines,
       "Tạm tính: " + fmt(sub), "Vận chuyển: " + shipText(area),
-      "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)", ...(voucherCode ? ["Mã ưu đãi: " + voucherCode + " (kiểm tra mã, trừ " + VOUCHER_PERCENT + "% vào phần còn lại)"] : []), ...(proof ? ["Ảnh đã chuyển khoản: có gửi kèm"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
-    const order = { code: oc, text, phone, total: sub };
+      ...(isCod
+        ? ["Thanh toán: SHIP COD, khách trả toàn bộ " + fmt(sub) + " khi nhận hàng (không cọc)"]
+        : ["Thanh toán: ĐẶT CỌC", "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)"]),
+      ...(voucherCode ? ["Mã ưu đãi: " + voucherCode + " (kiểm tra mã, trừ " + VOUCHER_PERCENT + "% vào " + (isCod ? "tổng đơn" : "phần còn lại") + ")"] : []), ...(proof && !isCod ? ["Ảnh đã chuyển khoản: có gửi kèm"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
+    const order = { code: oc, text, phone, total: sub, pay };
     const finish = (o, files) => { setSentFiles(files || null); setDone(o); setCart([]); window.scrollTo(0, 0); };
     if (sending) return;
     // Gửi đơn, ảnh đơn hàng và ảnh chuyển khoản thẳng về Telegram của cửa hàng.
@@ -400,19 +410,19 @@ function CheckoutPage({ cart, setCart, notify }) {
     (async () => {
       let file = orderFile;
       try {
-        if (!file) file = await makeOrderImage({ code: oc, items: cart, sub, info: { name: f.name.trim(), phone, address: fullAddr, newAddr, area, note: f.note.trim(), voucher: voucherCode } });
+        if (!file) file = await makeOrderImage({ code: oc, items: cart, sub, pay, info: { name: f.name.trim(), phone, address: fullAddr, newAddr, area, note: f.note.trim(), voucher: voucherCode } });
       } catch { file = null; }
       let sent = false;
-      if (proof) {
+      if (proof || isCod) {
         try {
-          const [orderImg, proofImg] = await Promise.all([file ? fileToDataUrl(file) : null, shrinkImage(proof)]);
-          const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: oc, text, orderImg, proofImg }) });
+          const [orderImg, proofImg] = await Promise.all([file ? fileToDataUrl(file) : null, proof && !isCod ? shrinkImage(proof) : null]);
+          const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: oc, text, orderImg, proofImg, pay }) });
           const data = await r.json().catch(() => ({}));
           sent = !!data.ok;
         } catch { sent = false; }
       }
       setSending(false);
-      finish(sent ? { ...order, sent: true } : order, file ? [file, proof].filter(Boolean) : null);
+      finish(sent ? { ...order, sent: true } : order, file ? [file, isCod ? null : proof].filter(Boolean) : null);
     })();
   };
 
@@ -439,7 +449,7 @@ function CheckoutPage({ cart, setCart, notify }) {
       <div className="co-box co-done co-sent">
         <div className="co-done-icon">✓</div>
         <h1>Đã gửi đơn {done.code}</h1>
-        <p>Cửa hàng đã nhận đơn hàng và ảnh chuyển khoản cọc của anh/chị. Nhân viên sẽ gọi số {done.phone} để xác nhận đơn và thời gian giao.</p>
+        <p>{done.pay === "cod" ? "Cửa hàng đã nhận đơn hàng của anh/chị. Anh/chị trả tiền khi nhận hàng." : "Cửa hàng đã nhận đơn hàng và ảnh chuyển khoản cọc của anh/chị."} Nhân viên sẽ gọi số {done.phone} để xác nhận đơn và thời gian giao.</p>
         {sentFiles && <SentPreview files={sentFiles}/>}
         <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Cần gấp? Gọi {HOTLINE_DISPLAY}</a>
         <button className="co-link" onClick={leave}>Tiếp tục xem sản phẩm →</button>
@@ -456,18 +466,21 @@ function CheckoutPage({ cart, setCart, notify }) {
         <ol className="co-steps">
           <li>Bấm <b>Chép đơn và mở Zalo</b>, máy tự chép đơn và mở khung chat với cửa hàng</li>
           <li>Trong Zalo, giữ ngón tay ở ô chat, chọn <b>Dán</b></li>
+          {done.pay === "cod" ? <li>Bấm <b>Gửi</b>. Anh/chị trả tiền khi nhận hàng</li> : <>
           <li>Bấm <b>Gửi</b>, rồi chuyển khoản cọc theo thông tin bên dưới</li>
-          <li>Gửi ảnh đã chuyển khoản vào khung chat Zalo</li>
+          <li>Gửi ảnh đã chuyển khoản vào khung chat Zalo</li></>}
           <li>Nhân viên gọi xác nhận đơn và thời gian giao</li>
         </ol>
         {done.copied && <div className="co-copied">✓ Đã chép đơn. Trong Zalo, giữ ngón tay ở ô chat, chọn Dán rồi bấm Gửi.</div>}
         <a className="co-btn co-zalo co-big" href={ZALO_URL} onClick={sendZalo}>💬 {done.opened ? "Mở lại Zalo để gửi đơn" : "Chép đơn và mở Zalo"}</a>
         <button className="co-btn co-sms" onClick={copyOnly}>📋 Chép nội dung đơn</button>
         <a className="co-btn co-call" href={"tel:" + HOTLINE}>📞 Không gửi được? Gọi {HOTLINE_DISPLAY}</a>
+        {done.pay !== "cod" && <>
         <div className="co-label">Đặt cọc để giữ đơn</div>
         <DepositBox total={done.total} code={done.code} notify={notify}/>
         <ProofPicker file={proof} setFile={setProof} notify={notify}/>
-        {proof && (canShare
+        </>}
+        {done.pay !== "cod" && proof && (canShare
           ? <><button className="co-btn co-zalo" onClick={shareProof}>📎 Gửi ảnh chuyển khoản qua Zalo</button>
               <div className="co-note">Bấm nút trên, chọn Zalo rồi chọn Thái Bảo Lighting để gửi ảnh.</div></>
           : <div className="co-note">Trong khung chat Zalo với cửa hàng, bấm biểu tượng ảnh và gửi ảnh chuyển khoản này.</div>)}
@@ -543,9 +556,12 @@ function CheckoutPage({ cart, setCart, notify }) {
         </div>
         <div className="co-box">
           <h2>Thanh toán</h2>
-          <label className="co-radio"><input type="radio" checked readOnly/> <span><b>Đặt cọc, phần còn lại trả khi nhận hàng</b><small>Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
+          <label className={"co-radio" + (isCod ? "" : " co-off")}><input type="radio" name="pay" checked={isCod} onChange={() => setPay("cod")}/> <span><b>Ship COD, trả tiền khi nhận hàng</b><small>Không cần chuyển khoản trước. Nhân viên gọi xác nhận đơn trước khi giao.</small></span></label>
+          <label className={"co-radio" + (isCod ? " co-off" : "")}><input type="radio" name="pay" checked={!isCod} onChange={() => setPay("deposit")}/> <span><b>Đặt cọc {DEPOSIT.percent}%, phần còn lại trả khi nhận hàng</b><small>Chuyển khoản cọc để giữ hàng, phù hợp đơn lớn hoặc hàng đặt riêng.</small></span></label>
+          {!isCod && <>
           <DepositBox total={sub} code={code} notify={notify}/>
           <ProofPicker file={proof} setFile={setProof} notify={notify} required={needProof}/>
+          </>}
         </div>
       </div>
       <div className="co-col co-side">
@@ -554,10 +570,12 @@ function CheckoutPage({ cart, setCart, notify }) {
           <div className="co-row"><span>Tạm tính</span><span>{fmt(sub)}</span></div>
           <div className="co-row"><span>Vận chuyển</span><span>{shipText(area)}</span></div>
           <div className="co-row co-total"><span>Tổng cộng</span><b>{fmt(sub)}</b></div>
-          <div className="co-row"><span>Đặt cọc</span><span>{depositOf(sub) == null ? "Báo qua Zalo" : fmt(depositOf(sub))}</span></div>
+          {isCod
+            ? <div className="co-row"><span>Thanh toán</span><span>Khi nhận hàng</span></div>
+            : <div className="co-row"><span>Đặt cọc</span><span>{depositOf(sub) == null ? "Báo qua Zalo" : fmt(depositOf(sub))}</span></div>}
           {area && area !== AREAS[0] && <div className="co-note">Phí giao ngoài nội thành TP. Hồ Chí Minh được báo qua Zalo và cộng thêm khi xác nhận đơn.</div>}
           <button type="submit" className={"co-btn co-main" + (ready ? " co-ready" : "")} disabled={sending}>{sending ? "Đang gửi đơn..." : btnLabel}</button>
-          {ready && needProof && <div className="co-note">Bấm nút trên là đơn hàng và ảnh chuyển khoản được gửi thẳng tới cửa hàng.</div>}
+          {ready && <div className="co-note">{needProof ? "Bấm nút trên là đơn hàng và ảnh chuyển khoản được gửi thẳng tới cửa hàng." : "Bấm nút trên là đơn hàng được gửi thẳng tới cửa hàng."}</div>}
           <div className="co-note">Cần tư vấn trước? <a href={ZALO_URL} {...ext}>Chat Zalo</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>
         </div>
       </div>
@@ -895,9 +913,9 @@ export default function App({ initialPath = "/" }) {
           <li>Chọn mẫu đèn theo danh mục hoặc tìm theo mã sản phẩm, bấm 🛒 để thêm vào giỏ hàng.</li>
           <li>Mở giỏ hàng và bấm <b>Đặt hàng</b>.</li>
           <li>Điền họ tên, số điện thoại, chọn tỉnh/thành, quận/huyện, phường/xã và ghi số nhà, tên đường.</li>
-          <li>Chuyển khoản cọc {DEPOSIT.percent}% giá trị đơn theo mã QR hiện trên trang, nội dung ghi mã đơn.</li>
-          <li>Đính kèm ảnh đã chuyển khoản và bấm <b>Xác nhận đã chuyển khoản cọc</b>.</li>
-          <li>Nhân viên gọi xác nhận đơn và thời gian giao. Phần còn lại anh/chị trả tiền mặt khi nhận hàng.</li>
+          <li>Chọn cách thanh toán: <b>Ship COD</b>, trả toàn bộ khi nhận hàng, hoặc <b>Đặt cọc {DEPOSIT.percent}%</b> bằng chuyển khoản theo mã QR trên trang rồi đính kèm ảnh đã chuyển khoản.</li>
+          <li>Bấm <b>Đặt hàng</b>. Đơn được gửi thẳng tới cửa hàng.</li>
+          <li>Nhân viên gọi xác nhận đơn và thời gian giao. Anh/chị trả tiền mặt khi nhận hàng (phần còn lại nếu đã cọc).</li>
         </ol></div>
         <div className="about-section" id="phi-giao-hang"><h2>Phí giao hàng</h2>
           <p><b>Nội thành TP. Hồ Chí Minh:</b> miễn phí giao hàng.</p>

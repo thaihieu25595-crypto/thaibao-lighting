@@ -359,6 +359,9 @@ a{color:inherit;}
 .co-radio{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--blue);border-radius:8px;padding:12px;background:#f3f8fd;}
 .co-radio input{margin-top:3px;accent-color:var(--blue);}
 .co-radio small{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
+.co-radio+.co-radio{margin-top:8px;}
+.co-radio{cursor:pointer;}
+.co-radio.co-off{border-color:#e5e7eb;background:#fff;}
 .co-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-bottom:8px;}
 .co-row span:last-child{text-align:right;}
 .co-total{border-top:1px solid var(--border);padding-top:10px;color:var(--text);font-weight:600;}
