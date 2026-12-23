@@ -18,7 +18,7 @@ async function getAnswer(history, question) {
       const data = await r.json();
       if (data.reply) {
         const zalo = /zalo/i.test(data.reply);
-        return { text: data.reply, products: findProducts(data.reply), zalo };
+        return { text: data.reply, products: findProducts(data.reply, 4, true), zalo };
       }
     }
   } catch { /* dùng câu trả lời có sẵn */ }

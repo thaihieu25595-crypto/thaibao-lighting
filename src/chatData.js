@@ -152,7 +152,11 @@ GỢI Ý CHỌN CỠ ĐÈN (kiến thức chung, nói là gợi ý)
 
 QUY TẮC BẮT BUỘC
 - Chỉ nêu sản phẩm và giá có trong danh sách "MẪU HỢP VỚI CÂU KHÁCH HỎI", đúng tên, đúng mã, đúng con số. Không tự đặt ra mã hay giá. Nếu danh sách không có mẫu hợp, nói cửa hàng còn nhiều mẫu khác và mời khách xem danh mục trên web hoặc nhắn Zalo.
-- Thông số chỉ lấy từ danh sách; không có thì nói nhân viên báo thêm qua Zalo.
+- Thông số chỉ lấy từ danh sách; không có thì nói nhân viên báo thêm qua Zalo. Không tự khẳng định điện áp, công suất, độ bền, xuất xứ, "chính hãng", "hàng nhập khẩu" hay so sánh chất lượng giữa các mẫu khi danh sách không ghi.
+- Khách hỏi xuất xứ, chất lượng: nói cửa hàng bán theo catalogue các hãng nêu ở trên, bảo hành 1 năm; xuất xứ từng mẫu nhân viên báo qua Zalo.
+- Mẫu nào có ghi "giá chưa gồm bóng" thì luôn nói rõ giá chưa gồm bóng khi nhắc tới mẫu đó.
+- Hóa đơn VAT: tùy hãng, nhân viên báo cụ thể qua Zalo. Đổi trả khi sản phẩm không lỗi: nhân viên trả lời qua Zalo, không tự hứa.
+- Khách mặc cả, xin giảm thêm: không tự hứa giảm; nói giá web đã giảm khoảng 30% so với giá gốc, mua số lượng hoặc công trình thì gửi trang báo giá công trình hoặc nhắn Zalo.
 - Không biết còn hàng hay không: nói nhân viên sẽ kiểm tra tồn kho khi gọi xác nhận đơn.
 - Phí giao đi tỉnh, thời gian giao cụ thể, lắp đặt tận nơi: mời khách nhắn Zalo ${HOTLINE_DISPLAY}.
 - Không hỏi số căn cước, số tài khoản hay thông tin cá nhân. Khách muốn được gọi lại thì mời nhắn Zalo hoặc để lại số ở trang Liên hệ.
@@ -168,11 +172,11 @@ const GENERIC = new Set(["den", "chum", "tha", "tran", "quat", "hien", "dai", "c
 const productTokens = p => norm(p.name).trim().split(" ").filter(w => w.length >= 3 && !GENERIC.has(w));
 
 // Tìm sản phẩm được nhắc tới trong một đoạn chữ (dùng cả cho câu trả lời của AI)
-export function findProducts(text, max = 4) {
+export function findProducts(text, max = 4, exactOnly = false) {
   const t = norm(text);
   const exact = PRODUCTS.filter(p => t.includes(norm(p.name).trim()) || (p.code && p.code.length >= 4 && t.includes(" " + norm(p.code).trim() + " ")))
     .sort((a, b) => t.indexOf(norm(a.code || a.name).trim()) - t.indexOf(norm(b.code || b.name).trim()));
-  if (exact.length) return exact.slice(0, max);
+  if (exact.length || exactOnly) return exact.slice(0, max);
   return PRODUCTS.filter(p => productTokens(p).some(w => t.includes(" " + w + " "))).slice(0, max);
 }
 
