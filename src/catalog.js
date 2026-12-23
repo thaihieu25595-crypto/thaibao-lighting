@@ -148,3 +148,36 @@ export const newArrivals = (products, n = 8) =>
 // Đang giảm: mẫu dưới 15 triệu tiết kiệm nhiều tiền nhất so với giá niêm yết, xen kẽ các danh mục
 export const onSale = (products, n = 8) =>
   mix(products.filter(p => p.originalPrice > p.price && p.price <= 15e6).sort((a, b) => (b.originalPrice - b.price) - (a.originalPrice - a.price)), p => p.category, n);
+
+// Bảng thông số trên trang sản phẩm: chỉ lấy những gì mô tả (từ catalogue) có ghi, không tự thêm
+export function specsOf(p) {
+  const d = String(p.desc || "").split(/Còn (?:mã|cỡ|thêm)|Có thêm cỡ/i)[0];
+  const rows = [];
+  const uniq = a => [...new Set(a.map(s => s.replace(/\s+/g, " ").trim()))];
+  const size = d.match(/(?:Ø|[LWHD])\s?\d[\d.,]*(?:\s*(?:mm|cm))?(?:\s*[x×]\s*(?:Ø|[LWHD])?\s?\d[\d.,]*(?:\s*(?:mm|cm))?)*/);
+  const span = d.match(/sải cánh\s*[\d.]+\s*mm|\d{2}\s*inch/i);
+  if (size) rows.push(["Kích thước", size[0].replace(/\s*[x×]\s*/g, " x ").replace(/[.,]+$/, "")]);
+  else if (span) rows.push(["Kích thước", span[0]]);
+  const bulbs = uniq(d.match(/(?:\d+\s*bóng\s*)?(?:E14|E27|E12|G9|G4|GU10|MR16)(?:\s*x\s*\d+)?/gi) || []);
+  if (bulbs.length) rows.push(["Bóng đèn", bulbs.join(", ")]);
+  const watt = uniq(d.match(/\d+(?:[.,]\d+)?\s*W\b/g) || []);
+  if (watt.length) rows.push(["Công suất", watt.join(", ")]);
+  const light = [];
+  if (/LED/i.test(d)) light.push("LED");
+  const mode = d.match(/\d\s*chế độ (?:màu|ánh sáng)|đổi màu/i);
+  if (mode) light.push(mode[0]);
+  const kel = uniq(d.match(/\d{4}\s*K\b/g) || []);
+  if (kel.length) light.push(kel.join(", "));
+  const tone = d.match(/ánh sáng (?:vàng|trắng|trung tính)/i);
+  if (tone && !kel.length) light.push(tone[0]);
+  if (light.length) rows.push(["Ánh sáng", light.join(", ")]);
+  const cap = w => w.trim().charAt(0).toUpperCase() + w.trim().slice(1).toLowerCase();
+  const mats = [...new Set(MATERIALS.map(m => (p.name + " " + d).match(new RegExp(m.re.source, "gi")) || []).flat().map(w => cap(w.replace(/[,.]$/, ""))))];
+  if (mats.length) rows.push(["Chất liệu", mats.join(", ")]);
+  const motor = d.match(/động cơ\s+(?:DC|AC)[^.,;]*/i);
+  if (motor) rows.push(["Động cơ", motor[0].replace(/^động cơ\s+/i, "")]);
+  const ip = d.match(/IP\d{2}/);
+  if (ip) rows.push(["Chống nước", ip[0]]);
+  if (/chưa gồm bóng/i.test(d)) rows.push(["Ghi chú", "Giá chưa gồm bóng"]);
+  return rows;
+}

@@ -3,11 +3,11 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
   PRODUCTS, LISTING, toListing, PROMOS, VIDEOS, BEST_SELLER_CODES, VOUCHER_PERCENT, fmt, productPath,
-  HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL,
+  HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, STORE, REVIEWS, PROJECTS,
 } from "./data.js";
 import {
   SPACES, spacePath, spaceItems, typeOf, PRICE_RANGES, SIZE_RANGES, MATERIALS, SORTS,
-  applyFilters, sizeOf, materialsOf, newArrivals, onSale,
+  applyFilters, sizeOf, materialsOf, newArrivals, onSale, specsOf,
 } from "./catalog.js";
 import { ARTICLES, articlePath, fmtDate } from "./articles.js";
 import { Link, ProductCard, baseName } from "./shared.jsx";
@@ -566,4 +566,57 @@ export function Snow() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", onVis); };
   }, []);
   return <canvas ref={ref} className="snow" aria-hidden="true"/>;
+}
+
+// Bảng thông số sản phẩm
+export function SpecTable({ product }) {
+  const rows = [["Mã sản phẩm", product.code], ...specsOf(product), ["Bảo hành", "1 năm, đổi mới 7 ngày nếu lỗi nhà sản xuất"]].filter(r => r[1]);
+  return (
+    <table className="spec-table"><tbody>
+      {rows.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}
+    </tbody></table>
+  );
+}
+
+// Địa chỉ cửa hàng và bản đồ. Chỉ hiện khi đã điền STORE.address trong data.js
+const mapLink = () => STORE.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(STORE.address);
+export function StoreAddress({ map }) {
+  if (!STORE.address) return null;
+  return (
+    <div className="store-addr">
+      <div className="store-addr-line">📍 <b>{STORE.address}</b></div>
+      <a className="store-addr-go" href={mapLink()} target="_blank" rel="noopener noreferrer">Chỉ đường trên Google Maps →</a>
+      {map && <iframe className="store-map" title={"Bản đồ " + STORE.address} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+        src={"https://www.google.com/maps?q=" + encodeURIComponent(STORE.address) + "&output=embed"}/>}
+    </div>
+  );
+}
+
+// Khách nói gì và ảnh công trình đã lắp. Chỉ dùng đánh giá, ảnh thật của khách; danh sách trống thì không hiện
+export function TrustSection({ limit }) {
+  const reviews = limit ? REVIEWS.slice(0, limit) : REVIEWS;
+  if (!reviews.length && !PROJECTS.length) return null;
+  return (
+    <div className="section trust">
+      {reviews.length > 0 && <>
+        <div className="section-header"><h2 className="section-title">Khách hàng nói gì</h2></div>
+        <div className="review-grid">{reviews.map((r, i) => (
+          <figure className="review-card" key={i}>
+            {r.img && <img src={r.img} alt={"Ảnh lắp đặt của " + r.name} loading="lazy"/>}
+            <blockquote>{r.text}</blockquote>
+            <figcaption><b>{r.name}</b>{r.place && <span> · {r.place}</span>}{r.product && <small>{r.product}</small>}</figcaption>
+          </figure>))}
+        </div>
+      </>}
+      {PROJECTS.length > 0 && <>
+        <div className="section-header"><h2 className="section-title">Công trình đã lắp</h2></div>
+        <div className="project-grid">{PROJECTS.map((p, i) => (
+          <figure className="project-card" key={i}>
+            <img src={p.img} alt={p.title || "Công trình đã lắp"} loading="lazy"/>
+            {(p.title || p.product) && <figcaption><b>{p.title}</b>{p.product && <small>{p.product}</small>}</figcaption>}
+          </figure>))}
+        </div>
+      </>}
+    </div>
+  );
 }
