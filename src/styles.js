@@ -112,6 +112,12 @@ body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);}
 .spec-table th,.spec-table td{border:1px solid #e5e7eb;padding:7px 10px;text-align:left;vertical-align:top;}
 .spec-table th{width:38%;background:#f6f8fb;font-weight:600;color:var(--text);}
 .modal-store{margin-top:12px;font-size:13px;color:var(--muted);}
+.modal-store a{color:var(--blue);font-weight:600;}
+.shop-intro{font-size:14px;line-height:1.65;color:var(--muted);margin:-8px 0 18px;max-width:900px;}
+.shop-intro a{color:var(--blue);font-weight:600;}
+.quote-lead{font-size:14px;line-height:1.7;margin-bottom:12px;}
+.quote-points{padding-left:18px;font-size:14px;line-height:1.9;}
+.contact-form select{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:11px 14px;font-size:13px;font-family:inherit;margin-bottom:12px;background:#fff;}
 .store-addr{margin-top:6px;font-size:14px;}
 .store-addr-line{color:var(--text);}
 .store-addr-go{display:inline-block;margin-top:4px;color:var(--blue);font-weight:600;font-size:13px;}

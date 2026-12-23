@@ -1,5 +1,5 @@
 import { VARIANT_GROUPS } from "./variants.js";
-import { SPACES, spacePath } from "./catalog.js";
+import { SPACES, spacePath, specsOf } from "./catalog.js";
 import { ARTICLES, articlePath } from "./articles.js";
 
 export const CATALOGUES_TRANG_TRI = [
@@ -1739,7 +1739,7 @@ export const toListing = list => {
 };
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "thiet-bi-dien"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -1791,6 +1791,7 @@ const CATEGORY_META = {
   "thiet-bi-dien": { title: "Thiết bị điện dân dụng, công tắc thông minh", desc: "Công tắc cảm ứng, thiết bị điện thông minh cho nhà ở và công trình. Tư vấn lắp đặt đồng bộ cùng hệ thống chiếu sáng." },
 };
 
+const sizeSpec = p => ((specsOf(p).find(r => r[0] === "Kích thước") || [])[1] || "").split(" x ")[0];
 const clip = (s, n = 158) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…";
 
 // Tiêu đề, mô tả cho từng trang (dùng cho Google và khi chia sẻ link)
@@ -1808,6 +1809,10 @@ export function getMeta(route) {
     case "catalogue": return {
       title: "Catalogue đèn trang trí và chiếu sáng 2025–2026" + tail,
       desc: "Xem trực tuyến catalogue đèn trang trí Andora, Veronia, 355, Hufa, 79 Lighting, quạt trần Qvifa và nhiều hãng khác. Liên hệ để nhận báo giá chiết khấu.",
+    };
+    case "quote": return {
+      title: "Báo giá đèn cho công trình, nhà thầu, kiến trúc sư" + tail,
+      desc: "Gửi danh sách đèn, quạt trần cần cho công trình để nhận báo giá chiết khấu theo số lượng. Thái Bảo Lighting gọi lại tư vấn trong giờ làm việc.",
     };
     case "contact": return {
       title: "Liên hệ" + tail,
@@ -1851,11 +1856,20 @@ export function getMeta(route) {
     case "product": {
       const p = route.product;
       return {
-        title: p.name + " – giá " + fmt(p.price) + tail,
-        desc: clip(p.desc + " Giá " + fmt(p.price) + ". Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
+        title: p.name + (sizeSpec(p) ? " " + sizeSpec(p) : "") + " – giá " + fmt(p.price) + tail,
+        desc: clip(p.name + ": " + (specsOf(p).filter(r => r[0] !== "Ghi chú").map(r => r[1]).join(", ") || p.desc.replace(/\.$/, "")) + ". Giá " + fmt(p.price) + ". Ship COD toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh, bảo hành 1 năm. Zalo " + HOTLINE_DISPLAY + "."),
         image: p.img,
       };
     }
     default: return { title: "Không tìm thấy trang" + tail, desc: "Trang bạn tìm không tồn tại. Xem các mẫu đèn trang trí, quạt trần đèn tại Thái Bảo Lighting.", noindex: true };
   }
 }
+
+// Đoạn giới thiệu hiện trên đầu trang danh mục, viết theo những chữ khách hay tìm trên Google
+export const CATEGORY_INTRO = {
+  "den-trang-tri": "Đèn chùm pha lê, đèn chùm đồng, đèn gắn tường, đèn tường đồng, đèn bàn, đèn đứng và đèn rọi tranh cho phòng khách, phòng ngủ, sảnh và cầu thang. Mỗi mẫu có mã, kích thước và giá rõ ràng; cùng một mẫu có nhiều cỡ để chọn.",
+  "den-tha": "Đèn thả trần cho bàn ăn, quầy bar, đầu giường và giếng trời: đèn thả đồng, đèn thả pha lê, đèn thả LED hiện đại. Chọn theo chiều dài hoặc đường kính hợp với bàn và trần nhà.",
+  "mam-op-tran": "Đèn ốp trần, đèn mâm LED, đèn ốp trần pha lê, đèn ốp trần đồng và đèn ốp trần kèm quạt cho nhà trần thấp. Nhiều mẫu LED 3 chế độ màu, đổi được ánh sáng trắng, trung tính, vàng.",
+  "quat-tran": "Quạt trần đèn, quạt trần cánh gỗ, quạt sát trần, quạt trần giấu cánh và quạt trần mini. Nhiều mẫu dùng động cơ DC tiết kiệm điện, có đèn LED và điều khiển từ xa.",
+  "thiet-bi-dien": "Thiết bị điện dân dụng và đèn pha cho nhà ở, sân vườn và công trình.",
+};
