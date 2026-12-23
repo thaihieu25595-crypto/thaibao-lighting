@@ -3,7 +3,7 @@ import { useState, useRef, useEffect, useContext, useMemo } from "react";
 import {
   CATALOGUES_TRANG_TRI, PRODUCTS, LISTING, toListing, NAV_ITEMS, BANNERS, fmt,
   HOTLINE, HOTLINE_DISPLAY, ZALO_URL, FACEBOOK_URL, SITE_URL, CATEGORY_KEYS,
-  pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT, STORE,
+  pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT, STORE, CATEGORY_INTRO,
 } from "./data.js";
 import { css } from "./styles.js";
 import ChatBot from "./ChatBot.jsx";
@@ -23,6 +23,7 @@ function ShopPage({ cat, items, onAdd }) {
         <div className="shop-crumb"><Link to="/">Trang chủ</Link><span>/</span><h1>{catLabel(cat)}</h1></div>
         <div className="shop-count">{items.length === 0 ? "Chưa có sản phẩm" : items.length + " sản phẩm"}</div>
       </div>
+      {CATEGORY_INTRO[cat] && <p className="shop-intro">{CATEGORY_INTRO[cat]} Ship COD toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh, bảo hành 1 năm. Mua cho công trình? <Link to="/bao-gia-cong-trinh">Gửi yêu cầu báo giá</Link>.</p>}
       <div className="shop-layout">
         <div className="shop-main">
           <ListingGrid key={"cat:" + cat} listKey={"cat:" + cat} items={items} onAdd={onAdd}/>
@@ -638,6 +639,53 @@ function ContactForm() {
   );
 }
 
+// Trang "Báo giá công trình": nhà thầu, kiến trúc sư gửi danh sách cần báo giá, tin về Telegram qua /api/contact
+const ROLES = ["Chủ nhà", "Nhà thầu", "Kiến trúc sư, thiết kế", "Chủ đầu tư", "Đại lý"];
+const PROJECT_TYPES = ["Nhà phố", "Biệt thự", "Căn hộ", "Khách sạn, nhà hàng, quán", "Văn phòng, showroom", "Khác"];
+function QuoteForm() {
+  const [state, setState] = useState("idle");
+  const [err, setErr] = useState("");
+  const submit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const g = k => String(f.get(k) || "").trim();
+    const phone = g("phone").replace(/[\s.-]/g, "");
+    if (g("name").length < 2) return setErr("Anh/chị nhập họ tên.");
+    if (!/^(0|\+84)\d{9}$/.test(phone)) return setErr("Số điện thoại chưa đúng, cần 10 số, ví dụ 0935 351 095.");
+    if (!g("list")) return setErr("Anh/chị ghi danh sách mã đèn, số lượng hoặc mô tả nhu cầu.");
+    const message = [
+      "Khách là: " + (g("role") || "chưa chọn"),
+      "Công trình: " + (g("type") || "chưa chọn") + (g("place") ? ", " + g("place") : ""),
+      ...(g("when") ? ["Cần hàng: " + g("when")] : []),
+      "Danh sách, nhu cầu:", g("list"),
+    ].join("\n").slice(0, 1500);
+    setErr(""); setState("sending");
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "quote", name: g("name"), phone, email: g("email"), message, website: g("website") }) });
+      const j = await r.json().catch(() => ({}));
+      setState(j.ok ? "sent" : "error");
+    } catch { setState("error"); }
+  };
+  if (state === "sent") return <div className="contact-sent"><b>Đã gửi yêu cầu báo giá.</b> Thái Bảo Lighting sẽ gọi lại cho anh/chị trong giờ làm việc 8:00 – 20:00.</div>;
+  return (
+    <form className="contact-form" onSubmit={submit} noValidate>
+      <input name="name" placeholder="Họ và tên *" autoComplete="name"/>
+      <input name="phone" placeholder="Số điện thoại *" type="tel" inputMode="tel" autoComplete="tel"/>
+      <input name="email" placeholder="Email (không bắt buộc)" type="email" autoComplete="email"/>
+      <select name="role" defaultValue=""><option value="">Anh/chị là...</option>{ROLES.map(r => <option key={r}>{r}</option>)}</select>
+      <select name="type" defaultValue=""><option value="">Loại công trình...</option>{PROJECT_TYPES.map(r => <option key={r}>{r}</option>)}</select>
+      <input name="place" placeholder="Khu vực công trình, VD: Thủ Đức, TP. HCM"/>
+      <input name="when" placeholder="Khi nào cần hàng (không bắt buộc)"/>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="contact-hp"/>
+      <textarea name="list" maxLength={1200} placeholder={"Danh sách cần báo giá *\nVD: OTPL088T800 x 2, đèn thả bàn ăn dài 1m2 x 1, đèn tường hành lang x 10..."}/>
+      {err && <div className="contact-err">{err}</div>}
+      {state === "error" && <div className="contact-err">Chưa gửi được. Anh/chị gửi danh sách qua <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>}
+      <button type="submit" className="contact-submit" disabled={state === "sending"}>{state === "sending" ? "ĐANG GỬI..." : "GỬI YÊU CẦU BÁO GIÁ"}</button>
+    </form>
+  );
+}
+
 const catLabel = k => NAV_ITEMS.find(n => n.key === k)?.label || "Sản phẩm";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -869,6 +917,7 @@ export default function App({ initialPath = "/" }) {
               </div>
               <a className="btn-zalo" href={ZALO_URL} {...ext}>💬 Chat Zalo để được tư vấn</a>
               <div className="modal-contact">Hoặc gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> để đặt hàng</div>
+              <div className="modal-store">Mua số lượng cho công trình? <Link to={pathFor("quote")}>Gửi yêu cầu báo giá</Link></div>
               {STORE.address&&<div className="modal-store">Xem hàng trực tiếp tại cửa hàng:<StoreAddress/></div>}
             </div>
           </div>
@@ -905,6 +954,22 @@ export default function App({ initialPath = "/" }) {
           <div className="about-card"><div className="icon">🔧</div><h3>Gia Công Theo Yêu Cầu</h3><p>Nhận gia công đèn theo thiết kế riêng cho các công trình đặc biệt.</p></div>
         </div>
         <div className="about-section"><h2>Về Chúng Tôi</h2><p>Thái Bảo Lighting là đơn vị chuyên cung cấp giải pháp chiếu sáng và trang trí nội thất toàn quốc. Với danh mục sản phẩm đa dạng từ phân khúc bình dân đến cao cấp, chúng tôi phục vụ mọi nhu cầu từ gia đình, căn hộ đến công trình xây dựng quy mô lớn.</p><p>Chúng tôi luôn lấy chất lượng sản phẩm và sự hài lòng của khách hàng làm nền tảng phát triển.</p></div>
+      </div>}
+
+      {view==="quote"&&<div className="contact-page">
+        <div className="section-header" style={{marginBottom:16}}><h1 className="section-title">🏗 BÁO GIÁ CHO CÔNG TRÌNH</h1></div>
+        <div className="contact-grid">
+          <div className="contact-box"><h2>Dành cho nhà thầu, kiến trúc sư, chủ đầu tư</h2>
+            <p className="quote-lead">Gửi danh sách mã đèn và số lượng, hoặc chỉ cần mô tả công trình. Cửa hàng gọi lại tư vấn chọn mẫu và báo giá theo số lượng.</p>
+            <ul className="quote-points">
+              <li>Báo giá theo số lượng, chiết khấu cho đại lý và nhà thầu</li>
+              <li>Sản phẩm nào không có sẵn, cửa hàng nhận gia công theo yêu cầu</li>
+              <li>Giao hàng toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh</li>
+              <li>Có bản vẽ hoặc ảnh mặt bằng? Gửi qua <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></li>
+            </ul>
+          </div>
+          <div className="contact-box"><h2>Gửi yêu cầu báo giá</h2><QuoteForm/></div>
+        </div>
       </div>}
 
       {view==="contact"&&<div className="contact-page">
@@ -970,7 +1035,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-grid">
           <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
-          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
+          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
           <div><h4>LIÊN HỆ</h4>
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
