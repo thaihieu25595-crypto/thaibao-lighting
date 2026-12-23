@@ -1653,7 +1653,7 @@ export const VIDEOS = [];
 export const PROMOS = [
   { icon: "🛡️", text: "Bảo hành 1 năm, đổi mới 7 ngày nếu lỗi nhà sản xuất", to: "/chinh-sach-bao-hanh" },
   { icon: "🚚", text: "Miễn phí giao hàng nội thành TP. Hồ Chí Minh", to: "/huong-dan-mua-hang" },
-  { icon: "💳", text: "Đặt cọc 30%, phần còn lại trả khi nhận hàng", to: "/huong-dan-mua-hang" },
+  { icon: "💳", text: "Ship COD trả tiền khi nhận, hoặc đặt cọc 30%", to: "/huong-dan-mua-hang" },
   { icon: "📷", text: "Gửi ảnh lắp đặt thực tế, nhận ưu đãi 5% cho đơn sau", to: "/uu-dai-anh-lap-dat" },
 ];
 
@@ -1807,7 +1807,7 @@ export function getMeta(route) {
     };
     case "guide": return {
       title: "Hướng dẫn mua hàng và phí giao hàng" + tail,
-      desc: "Cách đặt mua đèn trang trí tại Thái Bảo Lighting: chọn mẫu, đặt hàng, cọc 30% qua chuyển khoản, phần còn lại trả khi nhận hàng. Miễn phí giao nội thành TP. Hồ Chí Minh.",
+      desc: "Cách đặt mua đèn trang trí tại Thái Bảo Lighting: chọn mẫu, đặt hàng, ship COD trả tiền khi nhận hoặc cọc 30% qua chuyển khoản. Miễn phí giao nội thành TP. Hồ Chí Minh.",
     };
     case "warranty": return {
       title: "Chính sách bảo hành và đổi trả" + tail,
@@ -1833,7 +1833,7 @@ export function getMeta(route) {
     };
     case "checkout": return {
       title: "Đặt hàng" + tail,
-      desc: "Đặt hàng đèn trang trí tại Thái Bảo Lighting: cọc 30% bằng chuyển khoản, phần còn lại trả khi nhận hàng.",
+      desc: "Đặt hàng đèn trang trí tại Thái Bảo Lighting: ship COD trả tiền khi nhận hàng, hoặc đặt cọc 30% bằng chuyển khoản.",
       noindex: true,
     };
     case "shop": {

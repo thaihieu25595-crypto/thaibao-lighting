@@ -38,6 +38,14 @@ async function sendTo(token, chatId, text, photos) {
   m.append("chat_id", chatId);
   m.append("text", text);
   if (!(await tg(token, "sendMessage", m))) return false;
+  if (!photos.length) return true;
+  if (photos.length === 1) {
+    const one = new FormData();
+    one.append("chat_id", chatId);
+    one.append("photo", photos[0].blob, "p0.jpg");
+    if (photos[0].caption) one.append("caption", photos[0].caption);
+    return tg(token, "sendPhoto", one);
+  }
   const g = new FormData();
   g.append("chat_id", chatId);
   g.append("media", JSON.stringify(photos.map((p, n) => ({ type: "photo", media: "attach://p" + n, ...(p.caption ? { caption: p.caption } : {}) }))));
@@ -62,12 +70,14 @@ export default async function handler(req, res) {
   const text = String(body?.text || "").slice(0, 3500);
   const order = toBlob(body?.orderImg);
   const proof = toBlob(body?.proofImg);
-  if (!/^TB\d{10}$/.test(code) || !text.trim() || !proof) return res.status(400).json({ ok: false, reason: "bad" });
+  const cod = body?.pay === "cod";
+  // Đơn ship COD không cần ảnh chuyển khoản; đơn đặt cọc vẫn bắt buộc
+  if (!/^TB\d{10}$/.test(code) || !text.trim() || (!cod && !proof)) return res.status(400).json({ ok: false, reason: "bad" });
 
-  const msg = "🛒 ĐƠN HÀNG MỚI TỪ WEBSITE\n\n" + text;
+  const msg = (cod ? "🛒 ĐƠN HÀNG MỚI TỪ WEBSITE (SHIP COD)\n\n" : "🛒 ĐƠN HÀNG MỚI TỪ WEBSITE (ĐẶT CỌC)\n\n") + text;
   const photos = [
     ...(order ? [{ blob: order, caption: "Ảnh đơn hàng " + code }] : []),
-    { blob: proof, caption: "Ảnh chuyển khoản cọc đơn " + code },
+    ...(proof && !cod ? [{ blob: proof, caption: "Ảnh chuyển khoản cọc đơn " + code }] : []),
   ];
   try {
     const results = await Promise.all(chats.map(c => sendTo(token, c, msg, photos)));
