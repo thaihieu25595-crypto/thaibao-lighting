@@ -190,7 +190,7 @@ const CATEGORY_WORDS = [
   ["den-tha", ["den tha", "tha tran", "gieng troi", "ban an", "phong an", "quay bar"]],
   ["mam-op-tran", ["den mam", "mam", "op tran", "phong ngu", "hanh lang"]],
   ["quat-tran", ["quat"]],
-  ["thiet-bi-dien", ["cong tac", "thiet bi dien", "o cam", "smart", "wifi"]],
+  ["thiet-bi-dien", ["cong tac", "thiet bi dien", "o cam", "smart", "wifi", "bong den", "bong led", "day dien", "dui den", "de den", "dieu khien", "remote", "den pha", "tang pho"]],
 ];
 
 const listOf = items => items.map(p => `- ${p.name}: ${fmt(p.price)}`).join("\n");
