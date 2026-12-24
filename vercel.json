@@ -436,6 +436,1891 @@
       "source": "/san-pham/quat-tran-den-qt2794",
       "destination": "/quat-tran",
       "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-9ss-t150-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-9ss-v150-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-12ss-t170-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-12ss-v170-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-18ss-t230-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-18ss-v230-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-24ss-t230-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-tran-pl-24ss-v230-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dtp-36ss-118-v-tt-t-d",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dtp-36ss-118-v-tt-t-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dtp-54ss-118-v-tt-t-d",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dtp-54ss-118-v-tt-t-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dtcr-40br",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-120-v-tt-t-d",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-120-v-tt-t-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dt-36-120-tt-d",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-led-dt-40-120-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-hoc-duong-dcb-36-120-50k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-hoc-duong-plh-40-30120-50k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-led-lwa0047-2s-bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-lddc-12-120-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-lddc-18-180-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-lddc-22-240-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-lddc-12-120-v-tt-t-24",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-lddc-18-180-v-tt-t-24",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-lddc-12-cob-v-tt-t-24",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-3-a3-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-5-a3-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-9-a3-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-15-a3-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-20-t5-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-30-t5-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-40-t5-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-50-t5-v-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/bong-den-led-dob-lb-60-t5-v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-18ss-60-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-18ss-60-dm",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-27ss-60-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-27ss-60-dm",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-36ss-120-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-36ss-120-dm",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-54ss-120-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-tbn-54ss-120-dm",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-vt5-4ss-30-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-vt5-8ss-60-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-vt5-12ss-90-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-vt5-16ss-120-v-tt-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-mangdon-t8-60",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-mangdon-t8-120",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-ncm-200-24",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-ncm-400-24",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-gr-8ss-250-v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-gr-8ss-250-v-ac",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-gr-8ss-500-v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-gr-8ss-500-v-ac",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-gr-8ss-800-v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tru-san-vuon-gr-8ss-800-v-ac",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-cam-co-dcc-7-rgb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-cot-drc-3-v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-nha-tam-qsdh-3030",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-nha-tam-qsdh-3060-tv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-nha-tam-qsdh-3060-02",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-dc-220-12",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-led-day-dc-220-7-rgb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-ec-tov-27-60-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-ec-tov-55-120-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-ec-tov-75-120-t",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-ec-t8-15-60-t-gl",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tuyp-led-ec-t8-30-120-t-gl",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wev502127sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wev502107sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wev5001h-wev5001-7h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-weg5151-51kh-weg51517h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wev5002h-wev5002-7h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-weg5004kh",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/nut-nhan-chuong-weg5401-7h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-bao-weg3032rh",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev1081sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev1181sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wev1081-7sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-wev1181-7sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev1181h-wev1181-7h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wei1171sw-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wev117107sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wei1171h-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wev117107h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev157207h",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev157207sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-weg2021sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef412417w-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-pd-18w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef412417h-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef14821w-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-weg57912sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev138307sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68010sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev7061sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-weg7901hk-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-weg7903hk-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-weg6501-1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-weg6502-1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-weg6503-1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-weg65029-1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68010mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68010mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68020mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68020mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68030mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68030mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68040mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68040mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev7061mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev7061mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68060mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68060mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev7001mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev7001mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev680290mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev680290mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68910mw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wev68910mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-weg55317mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-weg55327mb",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-weg55317mh",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wev5531sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wev5531-7sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wec5542-7sw",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-web7812mh",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wevh5531k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wevh5531myzk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wevh5531-7k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh6801cw-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh6801cyz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh6802cw-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh6802cyz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh6803cw-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh6803cyz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh68029cw-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wegh68029cyz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wevh680290",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wevh680290myz",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/thiet-bi-dien-wev1081myz",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev157207myz",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef108107myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef412417myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev2501myz",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef14821myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wef11821myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wnv138307w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/nut-nhan-chuong-wng5401w-7k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wntg15649w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wzv7841w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmfv7811",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmfv7811myz",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmfv7812",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmfv7812myz",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmf984myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmf421-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmf421myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmf422-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmf422myz-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt501-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt502-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt594-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt503-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt504-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt596-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt505-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt506-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt507-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wmt508-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmt7811-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmt7812-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmt7813-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wmt6891-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmt421-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmt431-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmt422-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wmt432-vn",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-wtfbp55137s-1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/mat-cong-tac-o-cam-wteg6503s-1-g",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev2488b",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-weg24886b-g",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev2501b",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wev2364b",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cong-tac-weg3020b-g",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wchg2836",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wchg28334",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wchg28352",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1061cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1101cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1161cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1201cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1251cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1321cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1401cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1501cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd1631cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2062cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2102cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2162cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2202cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2252cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2322cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2402cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2502cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd2632cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3063cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3103cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3163cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3203cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3253cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3323cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3403cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3503cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd3633cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4204cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4254cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4324cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4164cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4404cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4504cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbd4634cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde20631cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde21631cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde22031cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde22531cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde23231cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde24031cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde25031cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde26331cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde42534cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde43234cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde44034cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde45034cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbde46334cnv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bjs3220na2k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bjs3230na2k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bjs3020na2",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q20lv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q20rv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q10a8v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q08lv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs630qa1v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs630qa2v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-sf-160",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q10a7v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q10d7v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q10d8v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800q30a2v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs630qb1v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbs800qb1v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2250ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2263ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2280ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2210ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2216ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2220ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2225ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2240ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf2232ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf22100ctcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf3310cfcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf33100cfcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf34160cfcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf34200cfcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbsf34250cfcv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbc3601yhv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbc31502yhvs",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbc32001yhvs",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbc3250yhvs",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbc3600yhv",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbw240sky",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/cau-dao-aptomat-bbw250sky",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wk2315k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wk2320k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wk2420k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wk2330",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wk2430",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-wk1330",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes5215-3",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes5215-5",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes332u-3",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes332u-5",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes3332-3",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes3332-5",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes3320-5",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes43415-3",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes43415-5",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes3332-3s1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nes3332-5s1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2790w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2790bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2790wm1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2745w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2745bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2745wm1",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2727w",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/dimmer-chiet-ap-nae2727bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/tu-dien-nep1201",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/tu-dien-ag3-1-5v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-nep1202",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/chuong-dien-nd153bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/tu-dien-nd153w-bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/tu-dien-ndt153w-bk",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa65161",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa65201",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa65251",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa65321",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa66161",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa66201",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa66251",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa66321",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa69161",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa69201",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa69251",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa69321",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-nbd200",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-nhb9801",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-nbd9802",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa10050v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-na1051",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa12050v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa15055v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa20065v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-npa103v",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/hop-dien-nn105",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/phu-kien-dien-nb9601",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/phu-kien-dien-nb9602",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/phu-kien-dien-na105-n",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-f105-0b",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-f4252-6f78",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-f433-6fc",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-f434-6fc",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-f435-6fc",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-nis105-0b",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-nis134-6",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-nis135-6",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-nis143-6",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-nis144-6",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/o-cam-nis145-6",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-hut-nmv2523",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-dien-nwf1670k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-dien-nwf1870k",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-dien-nwf1611be",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sac-nff1618p",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sac-nhf4858g",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/binh-dun-sieu-toc-nkt3018br",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/binh-dun-sieu-toc-nkt2241b",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/binh-dun-sieu-toc-nkt1718be",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/binh-dun-sieu-toc-nkt1889y",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/binh-dun-sieu-toc-nkt1761g",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/noi-com-dien-nrc1850db",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/noi-com-dien-nrc2250g",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/noi-com-dien-nrc1202be",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-hut-am-ndh256",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-hut-am-ndh304",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps128-a",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps200-a",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps300-a",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps400-a",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps250-at",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps370-at",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps550-at",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncps750-at",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nip400",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nip600",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nsp128",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ngp128",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nsp200",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ngp200",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nsp300",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ngp300",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nsp400",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ngp400",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-nclp550",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/may-bom-nuoc-ncp750",
+      "destination": "/thiet-bi-dien",
+      "permanent": true
     }
   ]
 }
