@@ -2,6 +2,13 @@
 // Trên trang danh mục chỉ hiện 1 ô cho cả nhóm, khách chọn kích thước trong trang sản phẩm.
 // Muốn tách hoặc gộp thêm thì sửa danh sách này.
 export const VARIANT_GROUPS = [
+ [2812, 2813],
+ [2814, 2815],
+ [2816, 2817],
+ [2818, 2819],
+ [2823, 2824],
+ [2835, 2836, 2837],
+ [2842, 2843, 2844],
  [104, 102, 103],
  [108, 107],
  [110, 109],
