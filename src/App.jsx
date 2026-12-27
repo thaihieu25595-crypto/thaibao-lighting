@@ -828,6 +828,7 @@ export default function App({ initialPath = "/" }) {
       </nav>
 
       {view==="home"&&<>
+        <h1 className="sr-only">Thái Bảo Lighting (Thai Bao Lighting) – đèn trang trí, đèn chùm, quạt trần đèn</h1>
         <div className={"banner-wrap"+(festive?" banner-xmas":"")}>
           {banners.map((b,i)=>(
             <div key={i} className={"banner-slide"+(i===bannerIdx%banners.length?" active":"")+(b.festive?" xmas-slide":"")}>
@@ -836,7 +837,7 @@ export default function App({ initialPath = "/" }) {
               <div className="banner-content">
                 <div className="banner-badge">{b.badge}</div>
                 <div className="banner-tag">{b.tag}</div>
-                {i===0?<h1 className="banner-title">{b.title}</h1>:<div className="banner-title">{b.title}</div>}
+                <div className="banner-title">{b.title}</div>
                 <p className="banner-sub">{b.sub}</p>
                 <div className="banner-btns">
                   <button className="bbtn-p" onClick={()=>navigate("/catalogue")}>XEM CATALOGUE</button>

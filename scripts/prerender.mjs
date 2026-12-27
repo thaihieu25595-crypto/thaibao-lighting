@@ -37,8 +37,21 @@ function headFor(route) {
   if (route.page === 'home') {
     tags.push(jsonLd({
       '@context': 'https://schema.org',
-      '@type': 'Store',
+      '@type': 'WebSite',
+      '@id': SITE_URL + '/#website',
       name: SITE_NAME,
+      alternateName: ['Thai Bao Lighting', 'Thái Bảo - Lighting', 'ThaiBaoLighting', 'thaibaolighting.com'],
+      url: SITE_URL + '/',
+      inLanguage: 'vi',
+      publisher: { '@id': SITE_URL + '/#store' },
+    }))
+    tags.push(jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'Store',
+      '@id': SITE_URL + '/#store',
+      name: SITE_NAME,
+      alternateName: ['Thai Bao Lighting', 'Thái Bảo - Lighting', 'ThaiBaoLighting'],
+      slogan: 'Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống',
       url: SITE_URL + '/',
       telephone: '+84' + HOTLINE.slice(1),
       image: DEFAULT_IMAGE,
