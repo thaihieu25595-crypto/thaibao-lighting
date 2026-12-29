@@ -6,6 +6,7 @@ import {
   pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT, STORE, CATEGORY_INTRO,
 } from "./data.js";
 import { css } from "./styles.js";
+import { decorFirst } from "./catalog.js";
 import { ComboBlock, ComboPage } from "./Combo.jsx";
 import { comboToCart, comboCss, COMBO_VOUCHER_KEY } from "./combos.js";
 import ChatBot from "./ChatBot.jsx";
@@ -829,7 +830,7 @@ export default function App({ initialPath = "/" }) {
   const sub = cart.reduce((s,i)=>s+i.price*i.qty,0);
   const gotoShop = k => navigate(pathFor(k));
   const shopItems = page==="shop" ? LISTING.filter(p=>p.category===cat) : [];
-  const searchItems = search ? toListing(PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()))) : LISTING;
+  const searchItems = decorFirst(search ? toListing(PRODUCTS.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()))) : LISTING);
   // Sản phẩm cùng loại: cùng tên loại trước (đèn chùm thì đèn chùm), rồi cùng nhóm, giá gần nhau trước
   const related = useMemo(() => {
     if (!product) return [];

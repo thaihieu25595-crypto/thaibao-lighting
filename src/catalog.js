@@ -3,6 +3,11 @@
 
 export const typeOf = p => p.name.split(" – ")[0];
 
+// Đèn trang trí luôn đứng đầu mọi danh sách trộn nhiều nhóm (anh Rum dặn 29/12/2026)
+export const DECOR_CATS = ["den-trang-tri", "den-tha", "mam-op-tran"];
+const decorRank = p => { const i = DECOR_CATS.indexOf(p.category); return i < 0 ? DECOR_CATS.length : 0; };
+export const decorFirst = list => [...list].sort((a, b) => decorRank(a) - decorRank(b));
+
 // Kích thước chính (mm): đường kính Ø, hoặc chiều dài L, hoặc chiều ngang W đầu tiên trong mô tả.
 // Quạt trần lấy theo sải cánh (mm hoặc inch). Chỉ đọc phần mô tả mẫu chính, bỏ phần "Còn mã/còn cỡ".
 export function sizeOf(p) {
@@ -144,10 +149,10 @@ function mix(list, keyOf, n) {
 }
 // Mới về: các mẫu đưa lên web gần nhất (số id lớn nhất)
 export const newArrivals = (products, n = 8) =>
-  mix([...products].sort((a, b) => b.id - a.id).slice(0, 120), typeOf, n);
+  mix(products.filter(p => DECOR_CATS.includes(p.category)).sort((a, b) => b.id - a.id).slice(0, 120), typeOf, n);
 // Đang giảm: mẫu dưới 15 triệu tiết kiệm nhiều tiền nhất so với giá niêm yết, xen kẽ các danh mục
 export const onSale = (products, n = 8) =>
-  mix(products.filter(p => p.originalPrice > p.price && p.price <= 15e6).sort((a, b) => (b.originalPrice - b.price) - (a.originalPrice - a.price)), p => p.category, n);
+  mix(products.filter(p => DECOR_CATS.includes(p.category) && p.originalPrice > p.price && p.price <= 15e6).sort((a, b) => (b.originalPrice - b.price) - (a.originalPrice - a.price)), p => p.category, n);
 
 // Bảng thông số trên trang sản phẩm: chỉ lấy những gì mô tả (từ catalogue) có ghi, không tự thêm
 export function specsOf(p) {
