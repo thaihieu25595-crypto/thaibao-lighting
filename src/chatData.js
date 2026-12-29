@@ -4,7 +4,7 @@ import {
   PRODUCTS, NAV_ITEMS, CATALOGUES_TRANG_TRI, fmt, slugify,
   HOTLINE_DISPLAY, SITE_NAME, SITE_URL, productPath, DEPOSIT, VOUCHER_PERCENT, BEST_SELLER_CODES,
 } from "./data.js";
-import { specsOf, typeOf, SPACES, spaceItems } from "./catalog.js";
+import { specsOf, typeOf, SPACES, spaceItems, decorFirst, DECOR_CATS } from "./catalog.js";
 import { FAQ } from "./chatFaq.js";
 
 export const SHOP_HOURS = "8:00 – 20:00, tất cả các ngày trong tuần";
@@ -84,10 +84,10 @@ export function pickProducts(text, max = 30) {
     pool = (r.length ? r : pool).slice().sort((a, b) => Math.abs(a.price - mid) - Math.abs(b.price - mid));
     narrowed = true;
   }
-  let picked = narrowed ? spread(pool, max) : [];
+  let picked = narrowed ? spread(decorFirst(pool), max) : [];
   if (!narrowed && !byCode.length) {
     const best = BEST_SELLER_CODES.map(c => PRODUCTS.find(p => p.code === c)).filter(Boolean);
-    picked = [...best, ...spread(PRODUCTS, max - best.length)];
+    picked = [...decorFirst(best), ...spread(PRODUCTS.filter(p => DECOR_CATS.includes(p.category)), max - best.length)];
   }
   // "QViFa-108" chứa cả "QViFa-10": bỏ mã ngắn nằm trong mã dài hơn khách đã gõ
   const ck = p => slugify(p.code).replace(/-/g, "");

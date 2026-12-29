@@ -46,7 +46,7 @@ const RAW = [
       ["DDL-15SS-T140-DM", 4, "Bếp"],
       ["OTA44V", 1, "Phòng ngủ 1"],
       ["OTA42T", 1, "Phòng ngủ 2"],
-      ["OTA43T", 1, "Phòng ngủ 3"],
+      ["OTQ03", 1, "Phòng ngủ 3"],
       ["ONL-12SS-T150-V/TT/T-T/D", 3, "2 nhà tắm và ban công"],
     ],
   },

@@ -7,7 +7,7 @@ import {
 } from "./data.js";
 import {
   SPACES, spacePath, spaceItems, typeOf, PRICE_RANGES, SIZE_RANGES, MATERIALS, SORTS,
-  applyFilters, sizeOf, materialsOf, newArrivals, onSale, specsOf,
+  applyFilters, sizeOf, materialsOf, newArrivals, onSale, specsOf, decorFirst,
 } from "./catalog.js";
 import { ARTICLES, articlePath, fmtDate } from "./articles.js";
 import { Link, ProductCard, baseName } from "./shared.jsx";
@@ -77,7 +77,7 @@ export function SpacePage({ space, onAdd }) {
 }
 
 // ===== 3. Tab trang chủ: Mới về, Bán chạy, Đang giảm =====
-const bestSellers = () => toListing(BEST_SELLER_CODES.map(c => PRODUCTS.find(p => p.code === c)).filter(Boolean));
+const bestSellers = () => decorFirst(toListing(BEST_SELLER_CODES.map(c => PRODUCTS.find(p => p.code === c)).filter(Boolean)));
 const TABS = [
   { key: "moi", label: "Mới về", list: () => newArrivals(LISTING) },
   { key: "ban-chay", label: "Bán chạy", list: bestSellers },
