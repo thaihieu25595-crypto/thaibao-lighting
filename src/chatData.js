@@ -138,7 +138,7 @@ THÔNG TIN CỬA HÀNG (chỉ dùng đúng những thông tin này)
 - Giá trên web là giá bán đã giảm khoảng 30% so với giá gốc in trong catalogue (giá gốc ghi gạch ngang bên cạnh).
 - Ưu đãi: khách đã mua, gửi ảnh lắp đặt thực tế ở trang ${SITE_URL}/uu-dai-anh-lap-dat để nhận mã giảm ${VOUCHER_PERCENT}% cho đơn sau.
 - Công trình, nhà thầu, kiến trúc sư, đại lý, số lượng lớn: gửi danh sách ở trang ${SITE_URL}/bao-gia-cong-trinh hoặc nhắn Zalo để được báo giá chiết khấu.
-- Kiến trúc sư, thiết kế nội thất, nhà thầu muốn hợp tác giới thiệu công trình: đăng ký ở trang ${SITE_URL}/hop-tac-kien-truc-su (giá dự án, catalogue, gia công theo yêu cầu, hoa hồng theo từng công trình, không nêu con số %, mời liên hệ để nhận chi tiết).
+- Kiến trúc sư, thiết kế nội thất, nhà thầu muốn hợp tác giới thiệu công trình: đăng ký ở trang ${SITE_URL}/hop-tac-kien-truc-su (giá dự án, catalogue, gia công theo yêu cầu, hoa hồng 10% trên số tiền khách thực trả, chưa VAT, chi sau khi khách thanh toán đủ).
 - Nhận gia công đèn theo thiết kế riêng: trao đổi qua Zalo.
 - Catalogue các hãng: ${brands}. Xem tại ${SITE_URL}/catalogue.
 

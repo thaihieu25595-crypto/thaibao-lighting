@@ -2720,7 +2720,7 @@ export function getMeta(route) {
     };
     case "partner": return {
       title: "Hợp tác kiến trúc sư, nhà thầu, nhận hoa hồng công trình" + tail,
-      desc: "Chương trình hợp tác cho kiến trúc sư, thiết kế nội thất và nhà thầu: giá dự án, catalogue đầy đủ, gia công đèn theo yêu cầu, báo giá nhanh và hoa hồng cho mỗi công trình giới thiệu.",
+      desc: "Chương trình hợp tác cho kiến trúc sư, thiết kế nội thất và nhà thầu: giá dự án, catalogue đầy đủ, gia công đèn theo yêu cầu, báo giá nhanh và hoa hồng 10% cho mỗi công trình giới thiệu.",
     };
     case "combo": return {
       title: "Combo đèn trọn bộ căn hộ 2 phòng ngủ, 3 phòng ngủ" + tail,
