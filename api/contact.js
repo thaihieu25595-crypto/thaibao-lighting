@@ -39,8 +39,9 @@ export default async function handler(req, res) {
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (tooMany(ip)) return res.status(200).json({ ok: false, reason: "rate" });
 
-  const quote = body?.kind === "quote";
-  const text = [quote ? "🏗 YÊU CẦU BÁO GIÁ CÔNG TRÌNH" : "💬 TIN NHẮN TỪ TRANG LIÊN HỆ", "", "Họ tên: " + name, "Điện thoại: " + phone,
+  const kind = body?.kind;
+  const heading = kind === "quote" ? "🏗 YÊU CẦU BÁO GIÁ CÔNG TRÌNH" : kind === "partner" ? "🤝 ĐĂNG KÝ HỢP TÁC (KTS, NHÀ THẦU)" : "💬 TIN NHẮN TỪ TRANG LIÊN HỆ";
+  const text = [heading, "", "Họ tên: " + name, "Điện thoại: " + phone,
     ...(email ? ["Email: " + email] : []), "", "Nội dung:", message || "(khách không ghi nội dung, cần gọi lại tư vấn)"].join("\n");
   try {
     const results = await Promise.all(chats.map(async c => {
