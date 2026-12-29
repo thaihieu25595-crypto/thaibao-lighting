@@ -655,7 +655,8 @@ a{color:inherit;}
 }
 
 .pg{display:flex;flex-direction:column;min-width:0;}
-.pg-main{position:relative;}
+.pg-main{position:relative;height:auto;aspect-ratio:1/1;background:#f4f4f4;}
+.pg-main img{object-fit:contain;}
 .pg-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:24px;line-height:1;cursor:pointer;color:#333;}
 .pg-prev{left:8px;}.pg-next{right:8px;}
 .pg-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px;}
