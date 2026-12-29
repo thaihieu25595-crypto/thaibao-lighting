@@ -2828,11 +2828,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-sat-tran-qvifa-33-vang",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-sat-tran-qvifa-36",
       "destination": "/quat-tran",
       "permanent": true
@@ -2863,11 +2858,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-sat-tran-qvifa-81",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-sat-tran-qvifa-900-coffee",
       "destination": "/quat-tran",
       "permanent": true
@@ -2883,22 +2873,7 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-101",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-go-qvifa-106",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-108",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-109",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -2919,16 +2894,6 @@
     },
     {
       "source": "/san-pham/quat-tran-canh-go-qvifa-16",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-26",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-43",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -2958,11 +2923,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-600",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-go-qvifa-600vf06",
       "destination": "/quat-tran",
       "permanent": true
@@ -2978,17 +2938,7 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-605",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-go-qvifa-606",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-607",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3008,16 +2958,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-76",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-76vf59",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-go-qvifa-76vf60",
       "destination": "/quat-tran",
       "permanent": true
@@ -3029,11 +2969,6 @@
     },
     {
       "source": "/san-pham/quat-tran-canh-go-qvifa-78-396",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-go-qvifa-85",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3058,17 +2993,7 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-06",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-06-238",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-06-392",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3079,26 +3004,6 @@
     },
     {
       "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-436",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-438",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-79",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-79-led",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-04-21-den",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3153,11 +3058,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-423",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-427",
       "destination": "/quat-tran",
       "permanent": true
@@ -3168,17 +3068,7 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-430",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-431",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-432",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3213,16 +3103,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49vf12",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49vf73-den",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-49vf73-led",
       "destination": "/quat-tran",
       "permanent": true
@@ -3238,11 +3118,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-55",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-56-trang",
       "destination": "/quat-tran",
       "permanent": true
@@ -3254,11 +3129,6 @@
     },
     {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-58-vang",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-63-177",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3283,11 +3153,6 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-canh-nhua-qvifa-94",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-95",
       "destination": "/quat-tran",
       "permanent": true
@@ -3299,11 +3164,6 @@
     },
     {
       "source": "/san-pham/quat-tran-canh-nhua-qvifa-97",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-03",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3323,17 +3183,7 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-19",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-giau-canh-qvifa-21",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-22",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3344,11 +3194,6 @@
     },
     {
       "source": "/san-pham/quat-tran-giau-canh-qvifa-27",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-29",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3368,22 +3213,7 @@
       "permanent": true
     },
     {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-35",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-53-den",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
       "source": "/san-pham/quat-tran-giau-canh-qvifa-53-trang",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-70",
       "destination": "/quat-tran",
       "permanent": true
     },
@@ -3399,21 +3229,6 @@
     },
     {
       "source": "/san-pham/quat-tran-giau-canh-qvifa-84",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-86",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-giau-canh-qvifa-87",
-      "destination": "/quat-tran",
-      "permanent": true
-    },
-    {
-      "source": "/san-pham/quat-tran-mini-qvifa-425",
       "destination": "/quat-tran",
       "permanent": true
     },
