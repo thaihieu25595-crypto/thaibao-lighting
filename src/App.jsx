@@ -688,6 +688,53 @@ function QuoteForm() {
   );
 }
 
+// Trang "Hợp tác kiến trúc sư, nhà thầu": đăng ký làm đối tác giới thiệu công trình, tin về Telegram qua /api/contact
+const PARTNER_ROLES = ["Kiến trúc sư", "Thiết kế nội thất", "Nhà thầu xây dựng, hoàn thiện", "Thợ điện, đội thi công", "Đại lý, cửa hàng", "Khác"];
+function PartnerForm() {
+  const [state, setState] = useState("idle");
+  const [err, setErr] = useState("");
+  const submit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const g = k => String(f.get(k) || "").trim();
+    const phone = g("phone").replace(/[\s.-]/g, "");
+    if (g("name").length < 2) return setErr("Anh/chị nhập họ tên.");
+    if (!/^(0|\+84)\d{9}$/.test(phone)) return setErr("Số điện thoại chưa đúng, cần 10 số, ví dụ 0935 351 095.");
+    if (!g("role")) return setErr("Anh/chị chọn lĩnh vực làm việc.");
+    const message = [
+      "Lĩnh vực: " + g("role"),
+      ...(g("company") ? ["Công ty, văn phòng: " + g("company")] : []),
+      ...(g("area") ? ["Khu vực hoạt động: " + g("area")] : []),
+      ...(g("count") ? ["Số công trình mỗi năm: " + g("count")] : []),
+      ...(g("note") ? ["Ghi chú:", g("note")] : []),
+    ].join("\n").slice(0, 1500);
+    setErr(""); setState("sending");
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "partner", name: g("name"), phone, email: g("email"), message, website: g("website") }) });
+      const j = await r.json().catch(() => ({}));
+      setState(j.ok ? "sent" : "error");
+    } catch { setState("error"); }
+  };
+  if (state === "sent") return <div className="contact-sent"><b>Đã nhận đăng ký hợp tác.</b> Thái Bảo Lighting sẽ liên hệ anh/chị trong giờ làm việc 8:00 – 20:00 để gửi chính sách hợp tác và catalogue.</div>;
+  return (
+    <form className="contact-form" onSubmit={submit} noValidate>
+      <input name="name" placeholder="Họ và tên *" autoComplete="name"/>
+      <input name="phone" placeholder="Số điện thoại, Zalo *" type="tel" inputMode="tel" autoComplete="tel"/>
+      <input name="email" placeholder="Email (không bắt buộc)" type="email" autoComplete="email"/>
+      <select name="role" defaultValue=""><option value="">Lĩnh vực của anh/chị... *</option>{PARTNER_ROLES.map(r => <option key={r}>{r}</option>)}</select>
+      <input name="company" placeholder="Tên công ty, văn phòng (không bắt buộc)" autoComplete="organization"/>
+      <input name="area" placeholder="Khu vực hoạt động, VD: TP. HCM, Bình Dương"/>
+      <input name="count" placeholder="Khoảng bao nhiêu công trình mỗi năm (không bắt buộc)"/>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="contact-hp"/>
+      <textarea name="note" maxLength={800} placeholder="Công trình đang làm hoặc cần hỗ trợ gì (không bắt buộc)"/>
+      {err && <div className="contact-err">{err}</div>}
+      {state === "error" && <div className="contact-err">Chưa gửi được. Anh/chị nhắn qua <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a> hoặc gọi <a href={"tel:" + HOTLINE}>{HOTLINE_DISPLAY}</a>.</div>}
+      <button type="submit" className="contact-submit" disabled={state === "sending"}>{state === "sending" ? "ĐANG GỬI..." : "ĐĂNG KÝ HỢP TÁC"}</button>
+    </form>
+  );
+}
+
 const catLabel = k => NAV_ITEMS.find(n => n.key === k)?.label || "Sản phẩm";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -972,8 +1019,28 @@ export default function App({ initialPath = "/" }) {
               <li>Giao hàng toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh</li>
               <li>Có bản vẽ hoặc ảnh mặt bằng? Gửi qua <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></li>
             </ul>
+            <p className="quote-lead">Là kiến trúc sư hoặc nhà thầu thường xuyên có công trình? <Link to={pathFor("partner")}>Đăng ký hợp tác, nhận hoa hồng mỗi công trình giới thiệu</Link>.</p>
           </div>
           <div className="contact-box"><h2>Gửi yêu cầu báo giá</h2><QuoteForm/></div>
+        </div>
+      </div>}
+
+      {view==="partner"&&<div className="contact-page">
+        <div className="section-header" style={{marginBottom:16}}><h1 className="section-title">🤝 HỢP TÁC KIẾN TRÚC SƯ, NHÀ THẦU</h1></div>
+        <div className="contact-grid">
+          <div className="contact-box"><h2>Dành cho kiến trúc sư, thiết kế nội thất, nhà thầu</h2>
+            <p className="quote-lead">Anh/chị lo thiết kế và thi công, Thái Bảo Lighting lo phần đèn, quạt trần và thiết bị điện cho công trình. Đăng ký một lần, mỗi công trình giới thiệu đều được ghi nhận.</p>
+            <ul className="quote-points">
+              <li><b>Giá dự án:</b> báo giá riêng theo số lượng, tốt hơn giá bán lẻ trên web</li>
+              <li><b>Catalogue đầy đủ:</b> gửi file catalogue các hãng để anh/chị chọn mẫu, đưa vào hồ sơ thiết kế</li>
+              <li><b>Gia công theo yêu cầu:</b> mẫu nào không có sẵn, cửa hàng nhận gia công theo bản vẽ, kích thước, màu sắc</li>
+              <li><b>Báo giá nhanh:</b> gửi bản vẽ hoặc danh sách qua <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, nhận báo giá trong ngày làm việc</li>
+              <li><b>Hoa hồng cho mỗi công trình giới thiệu:</b> chính sách hoa hồng theo từng công trình, liên hệ để nhận chi tiết</li>
+              <li><b>Hỗ trợ tại công trình:</b> giao hàng toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh, bảo hành 1 năm</li>
+            </ul>
+            <p className="quote-lead">Đã có danh sách cần báo giá ngay? <Link to={pathFor("quote")}>Gửi yêu cầu báo giá công trình</Link>.</p>
+          </div>
+          <div className="contact-box"><h2>Đăng ký hợp tác</h2><PartnerForm/></div>
         </div>
       </div>}
 
@@ -1040,7 +1107,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-grid">
           <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
-          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
+          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("partner")}>Hợp tác KTS, nhà thầu</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
           <div><h4>LIÊN HỆ</h4>
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>

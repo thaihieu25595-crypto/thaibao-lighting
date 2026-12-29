@@ -2612,7 +2612,7 @@ export const toListing = list => {
 };
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "den-chieu-sang", "thiet-bi-dien", "quat-hut", "quat-dien", "may-bom", "do-gia-dung"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho", partner: "/hop-tac-kien-truc-su" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -2717,6 +2717,10 @@ export function getMeta(route) {
       title: "Đèn trang trí cho " + route.space.label.toLowerCase() + tail,
       desc: clip(route.space.intro + " Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
       image: route.space.img,
+    };
+    case "partner": return {
+      title: "Hợp tác kiến trúc sư, nhà thầu, nhận hoa hồng công trình" + tail,
+      desc: "Chương trình hợp tác cho kiến trúc sư, thiết kế nội thất và nhà thầu: giá dự án, catalogue đầy đủ, gia công đèn theo yêu cầu, báo giá nhanh và hoa hồng cho mỗi công trình giới thiệu.",
     };
     case "combo": return {
       title: "Combo đèn trọn bộ căn hộ 2 phòng ngủ, 3 phòng ngủ" + tail,
