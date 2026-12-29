@@ -9,7 +9,7 @@
     },
     {
       "source": "/san-pham/den-op-tran-otpl42-800",
-      "destination": "/san-pham/den-op-tran-otpl42-600",
+      "destination": "/mam-op-tran",
       "permanent": true
     },
     {
@@ -39,12 +39,12 @@
     },
     {
       "source": "/san-pham/den-chum-pha-le-tpl2206t800",
-      "destination": "/san-pham/den-chum-pha-le-tpl2206t600",
+      "destination": "/den-trang-tri",
       "permanent": true
     },
     {
       "source": "/san-pham/den-chum-pha-le-tpl2206t1000",
-      "destination": "/san-pham/den-chum-pha-le-tpl2206t600",
+      "destination": "/den-trang-tri",
       "permanent": true
     },
     {
@@ -2354,12 +2354,12 @@
     },
     {
       "source": "/san-pham/den-op-tran-otpl8717t950",
-      "destination": "/san-pham/den-op-tran-otpl8717t550",
+      "destination": "/mam-op-tran",
       "permanent": true
     },
     {
       "source": "/san-pham/den-op-tran-otpl8717t800",
-      "destination": "/san-pham/den-op-tran-otpl8717t550",
+      "destination": "/mam-op-tran",
       "permanent": true
     },
     {
@@ -2479,7 +2479,7 @@
     },
     {
       "source": "/san-pham/den-op-tran-ot101t15",
-      "destination": "/san-pham/den-op-tran-ot101t5",
+      "destination": "/mam-op-tran",
       "permanent": true
     },
     {
@@ -2654,7 +2654,7 @@
     },
     {
       "source": "/san-pham/den-chum-pha-le-tpl07n1000",
-      "destination": "/san-pham/den-chum-pha-le-tpl07n1500",
+      "destination": "/den-trang-tri",
       "permanent": true
     },
     {
@@ -2810,6 +2810,1366 @@
     {
       "source": "/san-pham/quat-sac-nhf750",
       "destination": "/quat-dien",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-18",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-33-coffee",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-33-trang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-33-vang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-36",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-37",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-39",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-57",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-72",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-75",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-81",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-900-coffee",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-sat-tran-qvifa-900-vang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-01",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-101",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-106",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-108",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-109",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-110",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-12",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-15",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-16",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-26",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-43",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-433",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-44",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-46",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-47",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-59",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-600",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-600vf06",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-601",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-604",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-605",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-606",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-607",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-611",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-73",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-73vf236",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-76",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-76vf59",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-76vf60",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-78-395",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-78-396",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-85",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-89",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-90",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-go-qvifa-91",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-05",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-06",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-06-238",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-06-392",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-13",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-436",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-438",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-79",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-kim-loai-qvifa-79-led",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-04-21-den",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-04-21-trang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-14-den",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-14-vang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-400-coffee",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-400-trang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-400-vang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-405-coffee",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-405-vang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-421",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-422",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-423",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-427",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-428",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-430",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-431",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-432",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-434",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-435",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-437",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-439",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49-236",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49vf12",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49vf73-den",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-49vf73-led",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-50",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-54",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-55",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-56-trang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-58-coffee",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-58-vang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-63-177",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-64",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-64vf63",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-77",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-88",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-94",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-95",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-96",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-canh-nhua-qvifa-97",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-03",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-09-24",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-10",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-116",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-19",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-21",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-22",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-24",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-27",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-29",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-30",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-31",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-34-26",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-35",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-53-den",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-53-trang",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-70",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-82",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-83",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-84",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-86",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-giau-canh-qvifa-87",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-425",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-426",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-904",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-905",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-906",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-907",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-908",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-909",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-910",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/quat-tran-mini-qvifa-911",
+      "destination": "/quat-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl051",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl43t900",
+      "destination": "/san-pham/den-op-tran-otpl43t1100",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl8717t550",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl3508cn",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl3512v",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ot16tron",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl42-600",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-otpl61157",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-ttk153",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thd27",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-ttk144",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-ttk146",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-ttk145",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-ttk86",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thd48",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thd149",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-tcf63",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-ban-db92",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vk132",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vpl25",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl9665",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl9664",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl21",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl34",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl2206t600",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl20",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl6289",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8097d1800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl88180",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl88230d1800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl817d1800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc8155t75",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc8180t8",
+      "destination": "/san-pham/den-chum-dc8180t15",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc9903l1200",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc8806t18",
+      "destination": "/san-pham/den-chum-dc8806t55",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-tpl205",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-tpl207",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-tpl206",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-thd125t1200",
+      "destination": "/san-pham/den-tha-thong-tang-thd125t1500",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-thd125",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-thd122t1200",
+      "destination": "/san-pham/den-tha-thong-tang-thd122t1500",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-thd122",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-thd025tron",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ota7x5",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ot121",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ot44t6",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ot101t5",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-ot7022t4",
+      "destination": "/san-pham/den-op-tran-ot7022t8",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-dung-dd25",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-ban-db376",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-dung-dd08",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-vrt9118",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-rt15",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-rt5936t42-trang",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-rt6038t58",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-roi-rt16",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vdn552-bac",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vk203",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vk155",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vt92",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vntbd102",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt2216d",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vk2218",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt2217-tron",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt2217-vuong-trang",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt2217-vuong-den",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt2231",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt212t1",
+      "destination": "/san-pham/den-gan-tuong-vnt212t2",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt1902",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt5253",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt6803",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt24",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8879t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl88198t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl203t1300",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl009t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8918t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8918t950",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl588t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl588t1200",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl021",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl695t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl708t950",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl560n950",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl326n1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl017t950",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8882t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8882n1200",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl691t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl691ngang",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl2231t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl368n900",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl368t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl6291t1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl6291n970",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8188t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8188n960",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8163t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8863n1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8883t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8897n1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8897t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl2278n1000",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8032t500",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl1100n1200",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl88207n800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl01t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl88990n800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl88990t500",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl8089t600",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl08t750",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl07n1500",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl104",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc9828t84",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc5285t40",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc9188t12",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc9801t36",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc9809t20",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc8898n10l",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc891t50",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc2088t8",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc6239t15",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-dc9047t15",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc9209t12",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc9003t8",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc9018t8",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc9011t8",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc171t8v",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc14t12",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-ttk301",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-dong-vd12",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-dong-vd8012",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-dong-vd51",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td16",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td17",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td32d",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td13",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td14",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-dong-od29",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-op-tran-dong-od25",
+      "destination": "/mam-op-tran",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl-8693-600",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-pha-le-tpl-8693-800",
+      "destination": "/den-trang-tri",
       "permanent": true
     }
   ]
