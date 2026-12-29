@@ -6,6 +6,8 @@ import {
   pathFor, productPath, sizeLabel, resolveRoute, getMeta, PAGE_PATHS, DEPOSIT, depositOf, VOUCHER_PERCENT, STORE, CATEGORY_INTRO,
 } from "./data.js";
 import { css } from "./styles.js";
+import { ComboBlock, ComboPage } from "./Combo.jsx";
+import { comboToCart, comboCss, COMBO_VOUCHER_KEY } from "./combos.js";
 import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
 import {
@@ -309,7 +311,7 @@ function DownloadOrder({ file }) {
 // Trang đặt hàng: giỏ hàng, thông tin nhận hàng, giao hàng, thanh toán khi nhận hàng
 function CheckoutPage({ cart, setCart, notify }) {
   const navigate = useContext(NavContext);
-  const [f, setF] = useState({ name: "", phone: "", prov: "", dist: "", ward: "", address: "", note: "", voucher: "" });
+  const [f, setF] = useState(() => { let v = ""; try { v = sessionStorage.getItem(COMBO_VOUCHER_KEY) || ""; } catch { /* bỏ qua */ } return { name: "", phone: "", prov: "", dist: "", ward: "", address: "", note: "", voucher: v }; });
   const [geo, setGeo] = useState(null);
   const [geoErr, setGeoErr] = useState(false);
   useEffect(() => { let off = false; loadGeo().then(g => { if (!off) setGeo(g); }).catch(() => { if (!off) setGeoErr(true); }); return () => { off = true; }; }, []);
@@ -403,7 +405,7 @@ function CheckoutPage({ cart, setCart, notify }) {
         : ["Thanh toán: ĐẶT CỌC", "Đặt cọc: " + depositText(sub, oc), ...(depositOf(sub) != null ? ["Còn lại khi nhận hàng: " + fmt(sub - depositOf(sub))] : []), "Thanh toán phần còn lại: tiền mặt khi nhận hàng (COD)"]),
       ...(voucherCode ? ["Mã ưu đãi: " + voucherCode + " (kiểm tra mã, trừ " + VOUCHER_PERCENT + "% vào " + (isCod ? "tổng đơn" : "phần còn lại") + ")"] : []), ...(proof && !isCod ? ["Ảnh đã chuyển khoản: có gửi kèm"] : []), ...(f.note.trim() ? ["Ghi chú: " + f.note.trim()] : [])].join("\n");
     const order = { code: oc, text, phone, total: sub, pay };
-    const finish = (o, files) => { setSentFiles(files || null); setDone(o); setCart([]); window.scrollTo(0, 0); };
+    const finish = (o, files) => { setSentFiles(files || null); setDone(o); setCart([]); try { sessionStorage.removeItem(COMBO_VOUCHER_KEY); } catch { /* bỏ qua */ } window.scrollTo(0, 0); };
     if (sending) return;
     // Gửi đơn, ảnh đơn hàng và ảnh chuyển khoản thẳng về Telegram của cửa hàng.
     // Chưa cài Telegram hoặc gửi lỗi thì chuyển sang màn hình gửi đơn qua Zalo như trước.
@@ -798,7 +800,7 @@ export default function App({ initialPath = "/" }) {
 
   return (
     <NavContext.Provider value={navigate}>
-      <style>{css}</style>
+      <style>{css + comboCss}</style>
       <PromoBar festive={festive}/>
       {festive&&<><XmasDefs/><Garland strip/><Snow/><XmasGreeting/></>}
       <header className="header">
@@ -855,6 +857,7 @@ export default function App({ initialPath = "/" }) {
           <div className="benefit-item"><span style={{fontSize:36}}>🎧</span><div className="benefit-text"><strong>HỖ TRỢ KHÁCH HÀNG NHIỆT TÌNH</strong><span>Tư vấn 8:00 – 20:00 mỗi ngày</span></div></div>
         </div>
         <SpacePicker/>
+        <ComboBlock/>
         <HomeTabs onAdd={addCart}/>
         <VoucherBlock/>
         <TrustSection/>
@@ -885,6 +888,7 @@ export default function App({ initialPath = "/" }) {
       {view==="blog"&&<BlogPage/>}
       {view==="post"&&<PostPage post={route.post}/>}
       {view==="voucher"&&<VoucherPage/>}
+      {view==="combo"&&<ComboPage onAddCombo={c=>{comboToCart(c,setCart);navigate(PAGE_PATHS.checkout);}}/>}
 
       {view==="product"&&<div className="product-page">
         <div className="breadcrumb"><Link to="/">Trang chủ</Link> › <Link to={pathFor(product.category)}>{catLabel(product.category)}</Link> › {product.name}</div>

@@ -2491,6 +2491,7 @@ export const PRODUCTS = [
 export const NAV_ITEMS = [
   { label: "TRANG CHỦ", key: "home" },
   { label: "GIỚI THIỆU", key: "about" },
+  { label: "COMBO CĂN HỘ", key: "combo" },
   { label: "ĐÈN TRANG TRÍ", key: "den-trang-tri" },
   { label: "ĐÈN THẢ", key: "den-tha" },
   { label: "MÂM – ỐP TRẦN", key: "mam-op-tran" },
@@ -2611,7 +2612,7 @@ export const toListing = list => {
 };
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "den-chieu-sang", "thiet-bi-dien", "quat-hut", "quat-dien", "may-bom", "do-gia-dung"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -2716,6 +2717,10 @@ export function getMeta(route) {
       title: "Đèn trang trí cho " + route.space.label.toLowerCase() + tail,
       desc: clip(route.space.intro + " Giao hàng toàn quốc, tư vấn qua Zalo " + HOTLINE_DISPLAY + "."),
       image: route.space.img,
+    };
+    case "combo": return {
+      title: "Combo đèn trọn bộ căn hộ 2 phòng ngủ, 3 phòng ngủ" + tail,
+      desc: "Combo đèn cho căn hộ mới nhận nhà: phòng khách, bàn ăn, bếp, phòng ngủ, nhà tắm, ban công. Chọn sẵn theo diện tích, giảm 5% so với mua lẻ. Tư vấn Zalo " + HOTLINE_DISPLAY + ".",
     };
     case "voucher": return {
       title: "Gửi ảnh lắp đặt, nhận ưu đãi " + VOUCHER_PERCENT + "% đơn sau" + tail,
