@@ -1035,7 +1035,7 @@ export default function App({ initialPath = "/" }) {
               <li><b>Catalogue đầy đủ:</b> gửi file catalogue các hãng để anh/chị chọn mẫu, đưa vào hồ sơ thiết kế</li>
               <li><b>Gia công theo yêu cầu:</b> mẫu nào không có sẵn, cửa hàng nhận gia công theo bản vẽ, kích thước, màu sắc</li>
               <li><b>Báo giá nhanh:</b> gửi bản vẽ hoặc danh sách qua <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, nhận báo giá trong ngày làm việc</li>
-              <li><b>Hoa hồng cho mỗi công trình giới thiệu:</b> chính sách hoa hồng theo từng công trình, liên hệ để nhận chi tiết</li>
+              <li><b>Hoa hồng 10% cho mỗi công trình giới thiệu:</b> tính trên số tiền khách thực trả (chưa VAT), chi ngay sau khi khách thanh toán đủ</li>
               <li><b>Hỗ trợ tại công trình:</b> giao hàng toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh, bảo hành 1 năm</li>
             </ul>
             <p className="quote-lead">Đã có danh sách cần báo giá ngay? <Link to={pathFor("quote")}>Gửi yêu cầu báo giá công trình</Link>.</p>
