@@ -2279,7 +2279,7 @@ export const toListing = list => {
 };
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "den-chieu-sang", "thiet-bi-dien", "quat-hut", "quat-dien", "may-bom", "do-gia-dung"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho", partner: "/hop-tac-kien-truc-su" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho", partner: "/hop-tac-kien-truc-su", tryon: "/thu-den-trong-phong" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -2388,6 +2388,11 @@ export function getMeta(route) {
     case "partner": return {
       title: "Hợp tác kiến trúc sư, nhà thầu, nhận hoa hồng công trình" + tail,
       desc: "Chương trình hợp tác cho kiến trúc sư, thiết kế nội thất và nhà thầu: giá dự án, catalogue đầy đủ, gia công đèn theo yêu cầu, báo giá nhanh và hoa hồng 10% cho mỗi công trình giới thiệu.",
+    };
+    case "tryon": return {
+      title: "Thử đèn trong phòng: chọn mẫu đèn chùm, đèn thả xem trước" + tail,
+      desc: "Chọn mẫu đèn chùm pha lê, đèn thả và xem đèn hiện ngay trên trần phòng khách. Bấm vào đèn để xem giá, hỏi tư vấn qua Zalo " + HOTLINE_DISPLAY + ".",
+      noindex: true,
     };
     case "combo": return {
       title: "Combo đèn trọn bộ căn hộ 2 phòng ngủ, 3 phòng ngủ" + tail,

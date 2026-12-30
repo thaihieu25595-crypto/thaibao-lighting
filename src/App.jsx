@@ -8,6 +8,7 @@ import {
 import { css } from "./styles.js";
 import { decorFirst } from "./catalog.js";
 import { ComboBlock, ComboPage } from "./Combo.jsx";
+import { TryOnPage } from "./TryOn.jsx";
 import { comboToCart, comboCss, COMBO_VOUCHER_KEY } from "./combos.js";
 import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
@@ -936,6 +937,7 @@ export default function App({ initialPath = "/" }) {
       {view==="blog"&&<BlogPage/>}
       {view==="post"&&<PostPage post={route.post}/>}
       {view==="voucher"&&<VoucherPage/>}
+      {view==="tryon"&&<TryOnPage/>}
       {view==="combo"&&<ComboPage onAddCombo={c=>{comboToCart(c,setCart);navigate(PAGE_PATHS.checkout);}}/>}
 
       {view==="product"&&<div className="product-page">
