@@ -1,7 +1,7 @@
 // Trang thử đèn trong phòng (bản thử): cảnh phòng khách, khách chọn mẫu đèn ở cột bên, đèn hiện lên trần
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, fmt, productPath, ZALO_URL, HOTLINE_DISPLAY } from "./data.js";
-import { Link } from "./shared.jsx";
+import { Link, baseName } from "./shared.jsx";
 
 // d = đường kính đèn (mét) lấy từ thông số, để đèn hiện đúng tỉ lệ tương đối với phòng
 const LAMPS = [
@@ -63,7 +63,7 @@ export function TryOnPage() {
       <div className="to-wrap">
         <div className={"to-stage" + (night ? " to-night" : "")} ref={stage}>
           <div className="to-tilt">
-            <div className="to-room"/>
+            <img className="to-room" src="/thu-den/phong-khach.jpg" alt="Phòng khách mẫu" draggable="false"/>
             <div className="to-dim"/>
             <div className="to-glow" key={"g" + sel}/>
             <div className="to-pool" key={"p" + sel}/>
@@ -77,7 +77,7 @@ export function TryOnPage() {
           {!info && <div className="to-hint">Bấm vào đèn để xem giá</div>}
           {info && <div className="to-card">
             <button className="to-x" onClick={() => setInfo(false)} aria-label="Đóng">×</button>
-            <div className="to-card-name">{lamp.p.name} <b>{lamp.code}</b></div>
+            <div className="to-card-name">{baseName(lamp.p)} <b>{lamp.code}</b></div>
             <div className="to-card-size">{sizeText(lamp.p)}</div>
             <div className="to-card-price">{fmt(lamp.p.price)}{lamp.p.originalPrice > lamp.p.price && <s>{fmt(lamp.p.originalPrice)}</s>}</div>
             <div className="to-card-btns">
@@ -92,7 +92,7 @@ export function TryOnPage() {
             {LAMPS.map((l, i) => (
               <button key={l.code} className={"to-item" + (i === sel ? " on" : "")} onClick={() => pick(i)}>
                 <span className="to-thumb"><img src={l.src} alt={l.p.name + " " + l.code} loading="lazy"/></span>
-                <span className="to-item-txt"><b>{l.code}</b><small>{l.p.name}</small><em>{fmt(l.p.price)}</em></span>
+                <span className="to-item-txt"><b>{l.code}</b><small>{baseName(l.p)}</small><em>{fmt(l.p.price)}</em></span>
               </button>
             ))}
           </div>
@@ -106,58 +106,58 @@ export function TryOnPage() {
 const tryOnCss = `
 .to-page{max-width:1240px}
 .to-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
-.to-stage{--tx:0;--ty:0;position:relative;aspect-ratio:1080/1350;max-height:84vh;width:100%;margin:0 auto;border-radius:14px;overflow:hidden;background:#1d1a16;perspective:900px;box-shadow:0 10px 40px rgba(0,0,0,.25);touch-action:pan-y}
-.to-tilt{position:absolute;inset:-3%;transform:rotateY(calc(var(--tx)*3deg)) rotateX(calc(var(--ty)*-2.5deg));transform-style:preserve-3d;transition:transform .25s ease-out}
-.to-room{position:absolute;inset:0;background:url(/thu-den/phong-khach.jpg) center top/100% auto no-repeat;transform:translate3d(calc(var(--tx)*-6px),calc(var(--ty)*-5px),0) scale(1.02);transition:filter .6s}
+.to-wrap>*{min-width:0}
+.to-stage{--tx:0;--ty:0;position:relative;width:min(100%,calc(84vh * 0.8));aspect-ratio:4/5;margin:0 auto;border-radius:14px;overflow:hidden;background:#1d1a16;box-shadow:0 10px 40px rgba(0,0,0,.25);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.to-tilt{position:absolute;left:0;top:0;width:100%;height:100%}
+.to-room{position:absolute;left:-2%;top:0;width:104%;max-width:none;height:auto;display:block;transform:translate(calc(var(--tx) * -7px),calc(var(--ty) * -5px));transition:transform .25s ease-out,filter .6s;pointer-events:none}
 .to-dim{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,rgba(0,0,0,0) 30%,rgba(0,0,0,.35));pointer-events:none;transition:background .6s}
 .to-night .to-room{filter:brightness(.42) saturate(.85)}
 .to-night .to-dim{background:radial-gradient(70% 55% at 50% 24%,rgba(0,0,0,0),rgba(0,0,0,.55))}
-.to-glow{position:absolute;left:50%;top:22%;width:90%;height:48%;transform:translate(calc(-50% + var(--tx)*10px),calc(-50% + var(--ty)*8px));background:radial-gradient(closest-side,rgba(255,214,150,.55),rgba(255,196,120,.18) 55%,rgba(255,190,110,0));mix-blend-mode:screen;opacity:0;animation:toGlow 1.2s .35s ease forwards;pointer-events:none}
+.to-glow{position:absolute;left:5%;top:0;width:90%;height:50%;background:radial-gradient(closest-side,rgba(255,214,150,.55),rgba(255,196,120,.18) 55%,rgba(255,190,110,0));mix-blend-mode:screen;opacity:0;animation:toGlow 1.2s .35s ease forwards;pointer-events:none}
 .to-night .to-glow{background:radial-gradient(closest-side,rgba(255,206,140,.8),rgba(255,190,110,.28) 55%,rgba(255,190,110,0))}
-.to-pool{position:absolute;left:50%;top:79%;width:62%;height:16%;transform:translate(calc(-50% + var(--tx)*4px),-50%);background:radial-gradient(closest-side,rgba(255,210,150,.35),rgba(255,210,150,0));mix-blend-mode:screen;opacity:0;animation:toGlow 1.4s .5s ease forwards;pointer-events:none}
+.to-pool{position:absolute;left:19%;top:70%;width:62%;height:16%;background:radial-gradient(closest-side,rgba(255,210,150,.35),rgba(255,210,150,0));mix-blend-mode:screen;opacity:0;animation:toGlow 1.4s .5s ease forwards;pointer-events:none}
 .to-night .to-pool{background:radial-gradient(closest-side,rgba(255,200,130,.5),rgba(255,200,130,0))}
-.to-lamp-btn{position:absolute;left:50%;top:9.6%;padding:0;border:0;background:none;cursor:pointer;transform:translate3d(calc(-50% + var(--tx)*16px),calc(var(--ty)*12px),40px);transition:transform .25s ease-out}
-.to-lamp{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;object-position:top;transform-origin:50% 0;filter:drop-shadow(0 16px 14px rgba(0,0,0,.35)) drop-shadow(0 0 12px rgba(255,220,160,.35))}
-.to-night .to-lamp{filter:drop-shadow(0 0 18px rgba(255,214,150,.7)) brightness(1.08)}
+.to-lamp-btn{position:absolute;left:50%;top:10%;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;transform:translate(calc(-50% + var(--tx) * 14px),calc(var(--ty) * 10px));transition:transform .25s ease-out}
+.to-lamp{display:block;width:100%;height:auto;max-width:none;transform-origin:50% 0;filter:drop-shadow(0 16px 14px rgba(0,0,0,.35))}
+.to-night .to-lamp{filter:drop-shadow(0 0 16px rgba(255,214,150,.75)) brightness(1.08)}
 .to-in{animation:toDrop .75s cubic-bezier(.2,.8,.25,1.15) both,toSwing 2.6s .75s ease-in-out}
-img.to-out{position:absolute;left:50%;top:9.6%;transform:translateX(-50%);animation:toUp .45s ease-in forwards;pointer-events:none}
-.to-tag{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:rgba(20,16,10,.7);color:#f5d9a0;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.3px;backdrop-filter:blur(4px)}
+img.to-out{position:absolute;left:50%;top:10%;transform:translateX(-50%);animation:toUp .45s ease-in forwards;pointer-events:none}
+.to-tag{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:rgba(20,16,10,.7);color:#f5d9a0;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.3px}
 @keyframes toDrop{from{opacity:0;transform:translateY(-38px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes toSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(.9deg)}60%{transform:rotate(-.6deg)}}
 @keyframes toUp{to{opacity:0;transform:translate(-50%,-30px) scale(.96)}}
 @keyframes toGlow{to{opacity:1}}
-.to-switch{position:absolute;top:12px;right:12px;border:0;border-radius:20px;padding:7px 13px;font-size:13px;background:rgba(20,16,10,.65);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
-.to-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(20,16,10,.6);color:#fff;font-size:13px;padding:6px 14px;border-radius:20px;pointer-events:none;white-space:nowrap}
-.to-card{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,252,246,.94);backdrop-filter:blur(10px);border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.3);animation:toCard .3s ease both}
+.to-switch{position:absolute;top:10px;right:10px;border:0;border-radius:20px;padding:7px 13px;font-size:13px;background:rgba(20,16,10,.65);color:#fff;cursor:pointer;z-index:2}
+.to-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,16,10,.6);color:#fff;font-size:13px;padding:6px 14px;border-radius:20px;pointer-events:none;white-space:nowrap;z-index:2}
+.to-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;background:rgba(255,252,246,.96);border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.3);animation:toCard .3s ease both;color:#222}
 @keyframes toCard{from{opacity:0;transform:translateY(16px)}}
-.to-x{position:absolute;right:8px;top:4px;border:0;background:none;font-size:24px;line-height:1;color:#666;cursor:pointer;padding:4px 8px}
-.to-card-name{font-size:15px;padding-right:26px}
+.to-x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer;padding:4px 10px}
+.to-card-name{font-size:15px;padding-right:28px}
 .to-card-size{font-size:13px;color:#777;margin-top:2px}
 .to-card-price{font-size:20px;font-weight:700;color:#b8860b;margin:6px 0 10px}
 .to-card-price s{font-size:13px;color:#999;font-weight:400;margin-left:8px}
 .to-card-btns{display:flex;gap:8px}
-.to-card-btns a{flex:1;text-align:center;padding:10px 8px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none}
+.to-card-btns a{flex:1;text-align:center;padding:11px 8px;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none}
 .to-zalo{background:#0068ff;color:#fff}
 .to-more{background:#fff;color:#333;border:1px solid #ddd}
 .to-side-title{font-weight:700;font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
-.to-side-title span{font-weight:400;font-size:13px;color:var(--muted,#888)}
+.to-side-title span{font-weight:400;font-size:13px;color:#888}
 .to-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:calc(84vh - 120px);overflow-y:auto;padding:2px}
-.to-item{display:flex;flex-direction:column;gap:6px;border:2px solid transparent;border-radius:12px;background:#f7f4ef;padding:6px;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
-.to-item:hover{transform:translateY(-2px)}
+.to-item{display:flex;flex-direction:column;gap:6px;border:2px solid transparent;border-radius:12px;background:#f7f4ef;padding:6px;cursor:pointer;text-align:left;color:#222;transition:border-color .2s}
 .to-item.on{border-color:#c9a14a;background:#fff8e8}
-.to-thumb{display:block;aspect-ratio:1;border-radius:8px;background:radial-gradient(circle at 50% 40%,#4a4034,#1d1a16);padding:8px}
-.to-thumb img{width:100%;height:100%;object-fit:contain}
+.to-thumb{display:block;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4a4034,#1d1a16);padding:8px}
+.to-thumb img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;display:block}
 .to-item-txt{display:flex;flex-direction:column;line-height:1.3}
 .to-item-txt b{font-size:13px}
 .to-item-txt small{font-size:12px;color:#777}
 .to-item-txt em{font-style:normal;font-size:13px;color:#b8860b;font-weight:600}
 .to-note{font-size:12.5px;color:#777;line-height:1.5;margin-top:12px}
 @media (max-width:820px){
-  .to-wrap{grid-template-columns:1fr;gap:10px}
-  .to-stage{max-height:none;border-radius:10px}
+  .to-wrap{grid-template-columns:minmax(0,1fr);gap:10px}
+  .to-stage{width:100%;border-radius:10px}
   .to-list{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-  .to-item{flex:0 0 108px;scroll-snap-align:start;padding:5px}
+  .to-item{flex:0 0 108px;width:108px;scroll-snap-align:start;padding:5px}
   .to-side-title{margin:4px 2px 6px}
 }
-@media (prefers-reduced-motion:reduce){.to-in,.to-out,.to-glow,.to-pool{animation-duration:.01s}.to-tilt,.to-room,.to-lamp-btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.to-in,.to-out,.to-glow,.to-pool{animation-duration:.01s}.to-room,.to-lamp-btn{transition:none}}
 `;
