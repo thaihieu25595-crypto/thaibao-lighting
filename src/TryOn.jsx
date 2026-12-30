@@ -17,7 +17,7 @@ const LAMPS = [
   { code: "TTK64T12", img: "ttk64t12", d: 0.9 },
 ].map(l => ({ ...l, p: PRODUCTS.find(p => p.code === l.code), src: "/thu-den/" + l.img + ".webp" })).filter(l => l.p);
 
-const PER_M = 0.26; // phần bề ngang khung cảnh ứng với 1 mét
+const PER_M = 0.338; // phần bề ngang khung cảnh ứng với 1 mét (anh Rum: to thêm 30%)
 const sizeText = p => (p.desc.match(/[ØDLW]\s?\d{3,4}(\s?x\s?H\d{3,4})?/) || [""])[0];
 
 export function TryOnPage() {
