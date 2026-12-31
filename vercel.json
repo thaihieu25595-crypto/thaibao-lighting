@@ -2399,7 +2399,7 @@
     },
     {
       "source": "/san-pham/den-gan-tuong-vpl51t500",
-      "destination": "/san-pham/den-gan-tuong-vpl51t800",
+      "destination": "/den-trang-tri",
       "permanent": true
     },
     {
@@ -3985,6 +3985,101 @@
     {
       "source": "/san-pham/den-chum-pha-le-tpl-8693-800",
       "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vpl51t800",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vpl26",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc8860t12",
+      "destination": "/san-pham/den-chum-dc8860t16",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc9903t6",
+      "destination": "/san-pham/den-chum-dc9903t8",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-thong-tang-tpl208",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-am-cau-thang-act06",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vdn552-vang",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vdc9803",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt185",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-vnt23",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-chum-dc458t6",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-dong-vd26",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-gan-tuong-dong-vd8003",
+      "destination": "/den-trang-tri",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td33t",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td41",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td43",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td07",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td06",
+      "destination": "/den-tha",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/den-tha-dong-td04",
+      "destination": "/den-tha",
       "permanent": true
     }
   ]
