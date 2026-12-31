@@ -1,5 +1,5 @@
 // Các phần mới học từ iphukien.vn: thanh ưu đãi, chọn theo không gian, tab trang chủ, bộ lọc,
-// khối clip, Góc ánh sáng, ưu đãi ảnh lắp đặt và hiệu ứng Giáng sinh.
+// khối clip, Góc ánh sáng, ưu đãi ảnh lắp đặt và hiệu ứng mùa lễ (Giáng sinh, Tết).
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
   PRODUCTS, LISTING, toListing, PROMOS, VIDEOS, BEST_SELLER_CODES, VOUCHER_PERCENT, fmt, productPath,
@@ -16,8 +16,9 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
 // ===== 1. Thanh ưu đãi đầu trang =====
 // Máy tính: hiện đủ các ưu đãi. Điện thoại: mỗi lần một dòng, tự chuyển sau vài giây.
-export function PromoBar({ festive }) {
-  const list = festive ? [{ icon: "🎄", text: "Giáng sinh, Năm mới: chọn đèn cho nhà đón Tết", to: "/den-trang-tri" }, ...PROMOS] : PROMOS;
+export function PromoBar({ festive, tet }) {
+  const list = tet ? [{ icon: "🧧", text: "Sắm đèn đón Tết " + tet.name + ": nhà sáng, xuân sang", to: "/den-trang-tri" }, ...PROMOS]
+    : festive ? [{ icon: "🎄", text: "Giáng sinh, Năm mới: chọn đèn cho nhà đón Tết", to: "/den-trang-tri" }, ...PROMOS] : PROMOS;
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI(n => n + 1), 3800);
@@ -25,7 +26,7 @@ export function PromoBar({ festive }) {
   }, []);
   const cur = i % list.length;
   return (
-    <div className={"promo-bar" + (festive ? " promo-xmas" : "")}>
+    <div className={"promo-bar" + (tet ? " promo-tet" : festive ? " promo-xmas" : "")}>
       <div className="promo-list">
         {list.map((p, n) => (
           <Link key={p.text} to={p.to} className={"promo-item" + (n === cur ? " on" : "")}>
@@ -362,18 +363,169 @@ export function VoucherPage() {
   );
 }
 
-// ===== 8. Giáng sinh: tuyết rơi nhẹ và dây đèn trên banner =====
-// Bật từ 1/12 đến hết ngày 1/1 (giờ Việt Nam), năm sau tự bật lại, không cần sửa code.
-export function isFestive(d = new Date()) {
+// ===== 8. Mùa lễ: Giáng sinh (cả tháng 12) và Tết Nguyên Đán (1/1 đến hết mùng 10 Tết) =====
+// Tính theo giờ Việt Nam, năm sau tự bật lại, không cần sửa code. Ngày mùng 1 Tết tra theo lịch âm.
+const TET_DAYS = { 2027: [2, 6, "Đinh Mùi"], 2028: [1, 26, "Mậu Thân"], 2029: [2, 13, "Kỷ Dậu"], 2030: [2, 3, "Canh Tuất"] };
+const DAY = 864e5;
+export function seasonOf(d = new Date()) {
   const vn = new Date(d.getTime() + 7 * 3600e3);
-  const m = vn.getUTCMonth() + 1, day = vn.getUTCDate();
-  return m === 12 || (m === 1 && day === 1);
+  const y = vn.getUTCFullYear(), m = vn.getUTCMonth() + 1;
+  if (m === 12) return { kind: "xmas" };
+  const t = TET_DAYS[y];
+  if (!t) return null;
+  const today = Date.UTC(y, m - 1, vn.getUTCDate()), tet = Date.UTC(y, t[0] - 1, t[1]);
+  if (today > tet + 9 * DAY) return null; // qua mùng 10 Tết thì trở lại giao diện thường
+  return { kind: "tet", year: y, name: t[2], daysLeft: Math.round((tet - today) / DAY) };
 }
+export function isFestive(d) { return seasonOf(d)?.kind === "xmas"; }
 // Chỉ bật sau khi trang đã tải trên máy khách, để HTML dựng sẵn luôn giống nhau
-export function useFestive() {
-  const [on, setOn] = useState(false);
-  useEffect(() => { setOn(isFestive()); }, []);
-  return on;
+export function useSeason() {
+  const [s, setS] = useState(null);
+  useEffect(() => { setS(seasonOf()); }, []);
+  return s;
+}
+export function useFestive() { return useSeason()?.kind === "xmas"; }
+
+export function tetBanner(s) {
+  const left = s.daysLeft > 0 ? " · CÒN " + s.daysLeft + " NGÀY ĐẾN TẾT" : "";
+  return {
+    festive: true, tet: true,
+    tag: "XUÂN " + s.name.toUpperCase() + " " + s.year + left,
+    title: s.daysLeft > 0 ? "Nhà Sáng Đèn\nĐón Xuân Sang" : "An Khang\nThịnh Vượng",
+    sub: "Đèn chùm, đèn thả, quạt trần đèn cho nhà đón Tết. Bảo hành 1 năm, miễn phí giao nội thành TP. Hồ Chí Minh.",
+    badge: "🧧 CHÚC MỪNG NĂM MỚI " + s.year,
+  };
+}
+
+// Dải đỏ đầu trang treo đèn lồng nhỏ, có nút tắt hoa rơi
+function MiniLantern({ n }) {
+  return (
+    <svg className="tl-tile" viewBox="0 0 64 30" width="64" height="30" aria-hidden="true" focusable="false">
+      <line x1="32" y1="0" x2="32" y2="6" stroke="#f5c451" strokeWidth="1"/>
+      <g className="tl-l" style={{ animationDelay: (n % 4) * 0.45 + "s" }}>
+        <rect x="28.5" y="5.5" width="7" height="2.4" rx="1" fill="#f5c451"/>
+        <ellipse cx="32" cy="14" rx="7.5" ry="6.3" fill="url(#tlg)"/>
+        <path d="M32 7.8v12.4M27.6 9.2q-2 4.8 0 9.6M36.4 9.2q2 4.8 0 9.6" stroke="#f5c451" strokeWidth=".7" fill="none" opacity=".8"/>
+        <rect x="28.5" y="19.8" width="7" height="2.2" rx="1" fill="#f5c451"/>
+        <path d="M32 22v6M30.6 22.5v4.5M33.4 22.5v4.5" stroke="#f5c451" strokeWidth=".8"/>
+      </g>
+    </svg>
+  );
+}
+export function TetStrip({ petalsOn, onTogglePetals }) {
+  return (
+    <div className="tet-strip">
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="tlg" cx=".4" cy=".35" r=".8"><stop offset="0" stopColor="#ff7a5c"/><stop offset=".55" stopColor="#d62020"/><stop offset="1" stopColor="#8f0f0f"/></radialGradient>
+          <radialGradient id="tlb" cx=".4" cy=".35" r=".8"><stop offset="0" stopColor="#ff8a66"/><stop offset=".5" stopColor="#d61f1f"/><stop offset="1" stopColor="#7a0c0c"/></radialGradient>
+        </defs>
+      </svg>
+      <div className="tet-strip-row" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <MiniLantern key={i} n={i}/>)}</div>
+      <button className="tet-petal-btn" onClick={onTogglePetals}>{petalsOn ? "🌸 Tắt hoa rơi" : "🌸 Bật hoa rơi"}</button>
+    </div>
+  );
+}
+export function usePetals() {
+  const [on, setOn] = useState(true);
+  useEffect(() => { try { if (localStorage.getItem("tb-petals-off")) setOn(false); } catch { /* bỏ qua */ } }, []);
+  const toggle = () => setOn(v => { try { v ? localStorage.setItem("tb-petals-off", "1") : localStorage.removeItem("tb-petals-off"); } catch { /* bỏ qua */ } return !v; });
+  return [on, toggle];
+}
+
+// Hai đèn lồng lớn đung đưa góc phải banner Tết
+export function TetLanterns() {
+  const items = [{ right: 26, len: 40, w: 54, d: 0 }, { right: 96, len: 74, w: 42, d: .7 }];
+  return (
+    <div className="tet-lanterns" aria-hidden="true">
+      {items.map((b, i) => {
+        const h = b.w * 0.82, cx = b.w / 2, top = b.len, H = top + h + 34;
+        return (
+          <span key={i} className="tet-lantern" style={{ right: b.right, animationDelay: b.d + "s" }}>
+            <svg width={b.w} height={H} viewBox={`0 0 ${b.w} ${H}`}>
+              <line x1={cx} y1="0" x2={cx} y2={top} stroke="#e8b84a" strokeWidth="1.2"/>
+              <rect x={cx - b.w * .2} y={top - 2} width={b.w * .4} height="6" rx="2" fill="#f2c14e"/>
+              <ellipse cx={cx} cy={top + h / 2 + 3} rx={b.w / 2 - 1} ry={h / 2} fill="url(#tlb)"/>
+              {[-.6, -.25, .25, .6].map((k, j) => (
+                <path key={j} d={`M${cx} ${top + 4} Q${cx + k * b.w} ${top + h / 2 + 3} ${cx} ${top + h + 2}`} stroke="#f2c14e" strokeWidth=".9" fill="none" opacity=".75"/>
+              ))}
+              <line x1={cx} y1={top + 4} x2={cx} y2={top + h + 2} stroke="#f2c14e" strokeWidth=".9" opacity=".75"/>
+              <rect x={cx - b.w * .2} y={top + h} width={b.w * .4} height="6" rx="2" fill="#f2c14e"/>
+              <text x={cx} y={top + h / 2 + 3 + b.w * .12} textAnchor="middle" fontSize={b.w * .34} fontWeight="700" fill="#ffe08a">{i ? "Lộc" : "Phúc"}</text>
+              <path d={`M${cx} ${top + h + 6}v26M${cx - 4} ${top + h + 7}v22M${cx + 4} ${top + h + 7}v22`} stroke="#e8483a" strokeWidth="1.6"/>
+            </svg>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+// Hoa mai vàng, hoa đào hồng và cánh hoa rơi chậm. Ít hoa trên điện thoại, tạm dừng khi chuyển tab,
+// không chạy khi máy bật chế độ giảm chuyển động. Không chặn bấm vào sản phẩm.
+function blossom(size, petal, core) {
+  const c = document.createElement("canvas");
+  const s = Math.ceil(size * 2.4 + 4); c.width = c.height = s;
+  const x = c.getContext("2d");
+  x.translate(s / 2, s / 2);
+  x.fillStyle = petal; x.shadowColor = "rgba(120,40,0,.25)"; x.shadowBlur = 2;
+  for (let k = 0; k < 5; k++) {
+    x.rotate(Math.PI * 2 / 5);
+    x.beginPath(); x.ellipse(0, -size * .55, size * .42, size * .6, 0, 0, 6.283); x.fill();
+  }
+  x.shadowBlur = 0; x.fillStyle = core;
+  x.beginPath(); x.arc(0, 0, size * .26, 0, 6.283); x.fill();
+  return c;
+}
+export function Petals() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const c = ref.current, x = c.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0, h = 0, raf = 0, last = 0;
+    const resize = () => { w = window.innerWidth; h = window.innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    resize();
+    const N = w < 640 ? 14 : 26;
+    const sprites = [blossom(6, "#ffcf3f", "#e8790c"), blossom(8, "#ffc21a", "#d9620a"), blossom(6, "#f9a8c9", "#c2185b"), blossom(8, "#fbb6d0", "#d63384")];
+    const PETAL = ["#ffcf3f", "#f9a8c9", "#ffd970", "#fbc4d8"];
+    const make = top => {
+      const z = .35 + Math.random() * .65;
+      return {
+        x: Math.random() * w, y: top ? -20 - Math.random() * 60 : Math.random() * h, z,
+        v: .35 + z * .7, d: Math.random() * 6.3, a: .55 + z * .4,
+        sp: Math.random() < .55 ? sprites[Math.floor(Math.random() * 4)] : null,
+        col: PETAL[Math.floor(Math.random() * 4)], r: 2.5 + z * 3,
+        rot: Math.random() * 6.3, vr: (Math.random() - .5) * .03, fl: Math.random() * 6.3,
+      };
+    };
+    const items = Array.from({ length: N }, () => make(false)).sort((a, b) => a.z - b.z);
+    const draw = t => {
+      const k = last ? Math.min((t - last) / 16.7, 3) : 1; last = t;
+      const wind = Math.sin(t / 6000) * .4 + .15;
+      x.clearRect(0, 0, w, h);
+      for (let i = 0; i < items.length; i++) {
+        let f = items[i];
+        f.y += f.v * k; f.d += .01 * k; f.fl += .05 * k; f.rot += f.vr * k;
+        f.x += (Math.sin(f.d) * .5 + wind * f.z) * k;
+        if (f.y > h + 20 || f.x < -30 || f.x > w + 30) { f = items[i] = make(true); }
+        x.globalAlpha = f.a;
+        x.save(); x.translate(f.x, f.y); x.rotate(f.rot);
+        if (f.sp) { x.scale(z1(f.z), z1(f.z)); x.drawImage(f.sp, -f.sp.width / 2, -f.sp.height / 2); }
+        else { x.scale(1, .45 + .55 * Math.abs(Math.sin(f.fl))); x.fillStyle = f.col; x.beginPath(); x.ellipse(0, 0, f.r * .65, f.r, 0, 0, 6.283); x.fill(); }
+        x.restore();
+      }
+      x.globalAlpha = 1;
+      raf = requestAnimationFrame(draw);
+    };
+    const z1 = z => .6 + z * .5;
+    raf = requestAnimationFrame(draw);
+    const onVis = () => { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(draw); };
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVis);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", onVis); };
+  }, []);
+  return <canvas ref={ref} className="snow" aria-hidden="true"/>;
 }
 
 export const FESTIVE_BANNER = {
@@ -478,15 +630,23 @@ export function Sparkles() {
 }
 
 // Lời chúc hiện một lần mỗi phiên, tự ẩn sau vài giây
-export function XmasGreeting() {
+export function XmasGreeting({ tet }) {
   const [show, setShow] = useState(false);
+  const key = tet ? "tb-tet-hi" : "tb-xmas-hi";
   useEffect(() => {
     let t;
-    try { if (sessionStorage.getItem("tb-xmas-hi")) return; sessionStorage.setItem("tb-xmas-hi", "1"); } catch { /* bỏ qua */ }
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { /* bỏ qua */ }
     const t0 = setTimeout(() => { setShow(true); t = setTimeout(() => setShow(false), 7000); }, 1500);
     return () => { clearTimeout(t0); clearTimeout(t); };
-  }, []);
+  }, [key]);
   if (!show) return null;
+  if (tet) return (
+    <div className="xmas-hi tet-hi" role="status">
+      <span className="xmas-hi-ico" aria-hidden="true">🧧</span>
+      <span><b>Chúc mừng năm mới {tet.year}!</b> Thái Bảo Lighting chúc quý khách năm {tet.name} an khang, nhà nhà sáng đèn.</span>
+      <button onClick={() => setShow(false)} aria-label="Đóng lời chúc">✕</button>
+    </div>
+  );
   return (
     <div className="xmas-hi" role="status">
       <span className="xmas-hi-ico" aria-hidden="true">🎄</span>
