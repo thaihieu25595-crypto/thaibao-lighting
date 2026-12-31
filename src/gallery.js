@@ -28,9 +28,6 @@ export const GALLERY = {
  "ACT05": [
   "/products/g/den-am-cau-thang-act05-2.jpg"
  ],
- "ACT06": [
-  "/products/g/den-am-cau-thang-act06-2.jpg"
- ],
  "CN01": [
   "/products/g/den-gan-tuong-cn01-2.jpg",
   "/products/g/den-gan-tuong-cn01-3.jpg"
