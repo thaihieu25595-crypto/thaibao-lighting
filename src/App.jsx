@@ -13,7 +13,7 @@ import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
 import {
   PromoBar, SpacePicker, SpacePage, HomeTabs, ListingGrid, VideoBlock, BlogTeaser, BlogPage, PostPage,
-  VoucherBlock, VoucherPage, SpecTable, StoreAddress, TrustSection, useFestive, FESTIVE_BANNER, Garland, Snow, XmasDefs, Baubles, Sparkles, XmasGreeting,
+  VoucherBlock, VoucherPage, SpecTable, StoreAddress, TrustSection, useSeason, FESTIVE_BANNER, tetBanner, Garland, Snow, XmasDefs, Baubles, Sparkles, XmasGreeting, TetStrip, TetLanterns, Petals, usePetals,
 } from "./Extras.jsx";
 
 const sideLabel = k => { const l = catLabel(k); return l.charAt(0) + l.slice(1).toLowerCase(); };
@@ -755,8 +755,10 @@ export default function App({ initialPath = "/" }) {
   const [searching, setSearching] = useState(false);
   const timer = useRef(null);
   const cartLoaded = useRef(false);
-  const festive = useFestive();
-  const banners = festive ? [FESTIVE_BANNER, ...BANNERS] : BANNERS;
+  const season = useSeason();
+  const festive = season?.kind === "xmas", tet = season?.kind === "tet" ? season : null;
+  const [petalsOn, togglePetals] = usePetals();
+  const banners = tet ? [tetBanner(tet), ...BANNERS] : festive ? [FESTIVE_BANNER, ...BANNERS] : BANNERS;
 
   // Giữ giỏ hàng khi khách tải lại trang
   useEffect(() => {
@@ -849,8 +851,9 @@ export default function App({ initialPath = "/" }) {
   return (
     <NavContext.Provider value={navigate}>
       <style>{css + comboCss}</style>
-      <PromoBar festive={festive}/>
+      <PromoBar festive={festive} tet={tet}/>
       {festive&&<><XmasDefs/><Garland strip/><Snow/><XmasGreeting/></>}
+      {tet&&<><TetStrip petalsOn={petalsOn} onTogglePetals={togglePetals}/>{petalsOn&&<Petals/>}<XmasGreeting tet={tet}/></>}
       <header className="header">
         <Link to="/" className="logo">
           <img className="logo-pic" src="/logo/logo-ngang.png" width="233" height="56" alt="Thái Bảo Lighting – Chuyên cung cấp đèn trang trí"/>
@@ -879,10 +882,10 @@ export default function App({ initialPath = "/" }) {
 
       {view==="home"&&<>
         <h1 className="sr-only">Thái Bảo Lighting (Thai Bao Lighting) – đèn trang trí, đèn chùm, quạt trần đèn</h1>
-        <div className={"banner-wrap"+(festive?" banner-xmas":"")}>
+        <div className={"banner-wrap"+(festive?" banner-xmas":tet?" banner-tet":"")}>
           {banners.map((b,i)=>(
-            <div key={i} className={"banner-slide"+(i===bannerIdx%banners.length?" active":"")+(b.festive?" xmas-slide":"")}>
-              {b.img?<div className="banner-bg" style={{backgroundImage:`url(${b.img})`}}/>:<div className="banner-bg xmas-bg"/>}
+            <div key={i} className={"banner-slide"+(i===bannerIdx%banners.length?" active":"")+(b.tet?" xmas-slide tet-slide":b.festive?" xmas-slide":"")}>
+              {b.img?<div className="banner-bg" style={{backgroundImage:`url(${b.img})`}}/>:<div className={"banner-bg "+(b.tet?"tet-bg":"xmas-bg")}/>}
               {b.festive&&<Sparkles/>}
               <div className="banner-content">
                 <div className="banner-badge">{b.badge}</div>
@@ -897,6 +900,7 @@ export default function App({ initialPath = "/" }) {
             </div>
           ))}
           {festive&&<><Garland/><Baubles/></>}
+          {tet&&<TetLanterns/>}
           <div className="banner-dots">{banners.map((_,i)=><button key={i} aria-label={"Ảnh "+(i+1)} className={"bdot"+(i===bannerIdx%banners.length?" on":"")} onClick={()=>setBannerIdx(i)}/>)}</div>
         </div>
         <div className="benefits">

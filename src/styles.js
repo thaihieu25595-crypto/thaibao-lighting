@@ -641,6 +641,27 @@ a{color:inherit;}
 .xmas-hi-ico{font-size:24px;flex-shrink:0;}
 .xmas-hi button{background:rgba(255,255,255,.18);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;flex-shrink:0;}
 @keyframes hiIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+/* ===== Tết: dải đèn lồng, đèn lồng lớn, nền đỏ vàng ===== */
+.promo-tet{background:linear-gradient(90deg,#9b1111 0%,#c81e1e 60%,#b45309 100%);}
+.tet-strip{position:relative;height:30px;background:linear-gradient(#b91c1c,#8f1212);overflow:hidden;border-bottom:1px solid #e8b84a;}
+.tet-strip-row{display:flex;pointer-events:none;}
+.tl-tile{flex:0 0 64px;display:block;}
+.tl-l{transform-origin:32px 0;animation:tlSwing 2.6s ease-in-out infinite alternate;}
+@keyframes tlSwing{from{transform:rotate(-6deg);}to{transform:rotate(6deg);}}
+.tet-petal-btn{position:absolute;right:8px;top:4px;height:22px;padding:0 10px;border-radius:11px;border:1px solid rgba(255,224,138,.7);background:rgba(90,8,8,.75);color:#ffe7a3;font-size:12px;cursor:pointer;}
+.tet-bg{filter:none!important;background:
+  radial-gradient(circle at 80% 30%,rgba(255,214,120,.5),transparent 16%),
+  radial-gradient(circle at 92% 70%,rgba(255,190,90,.3),transparent 14%),
+  radial-gradient(circle at 64% 78%,rgba(255,150,120,.28),transparent 12%),
+  linear-gradient(135deg,#5c0a0a 0%,#a51616 50%,#c2410c 100%);}
+.tet-slide .banner-badge{background:linear-gradient(90deg,#f2c14e,#e8a93a);color:#7a0c0c;}
+.tet-slide .banner-tag{color:#ffe08a;}
+.tet-lanterns{position:absolute;top:0;right:0;height:100%;width:170px;z-index:4;pointer-events:none;}
+.tet-lantern{position:absolute;top:0;transform-origin:50% 0;animation:bSwing 3.4s ease-in-out infinite alternate;}
+.tet-lantern svg{display:block;filter:drop-shadow(0 0 10px rgba(255,120,60,.55));}
+.tet-hi{background:linear-gradient(120deg,#7a0c0c,#c81e1e 60%,#b45309);}
+@media(max-width:640px){.tet-lanterns{transform:scale(.72);transform-origin:100% 0;}.tet-petal-btn{font-size:11px;padding:0 8px;}}
+@media(prefers-reduced-motion:reduce){.tl-l,.tet-lantern{animation:none;}}
 @media(prefers-reduced-motion:reduce){.gb,.gb-glow,.bauble,.xs-star,.xs-meteor,.xmas-hi{animation:none;}.xs-star{opacity:.8;}}
 @media(max-width:640px){
 .xmas-strip{height:26px;}
