@@ -1144,7 +1144,7 @@ export default function App({ initialPath = "/" }) {
       </div>}
 
       {view==="privacy"&&<div className="about-page">
-        <div className="about-hero"><h1>CHÍNH SÁCH BẢO MẬT THÔNG TIN</h1><p>Trang này cho biết Thái Bảo Lighting nhận những thông tin gì của anh/chị trên website, dùng vào việc gì và cách yêu cầu sửa hoặc xóa.</p></div>
+        <div className="about-hero"><h1>CHÍNH SÁCH BẢO MẬT THÔNG TIN</h1><p>Trang này cho biết Thái Bảo Lighting nhận những thông tin gì của anh/chị trên website, và dùng vào việc gì.</p></div>
         <div className="about-section"><h2>Thông tin chúng tôi nhận</h2>
           <p><b>Khi đặt hàng:</b> họ tên, số điện thoại, địa chỉ nhận hàng, ghi chú, mã ưu đãi (nếu có) và ảnh chuyển khoản nếu anh/chị chọn đặt cọc.</p>
           <p><b>Khi gửi liên hệ, yêu cầu báo giá, đăng ký hợp tác:</b> họ tên, số điện thoại, email (không bắt buộc) và nội dung anh/chị ghi.</p>
@@ -1158,14 +1158,10 @@ export default function App({ initialPath = "/" }) {
           <p><b>Đơn hàng và tin nhắn:</b> gửi thẳng tới nhân viên cửa hàng qua ứng dụng nhắn tin nội bộ.</p>
           <p><b>Giao hàng:</b> họ tên, số điện thoại và địa chỉ nhận hàng được chuyển cho bên vận chuyển để giao đơn.</p>
           <p><b>Trợ lý tư vấn:</b> câu hỏi được xử lý bằng dịch vụ trí tuệ nhân tạo Google Gemini để trả lời anh/chị.</p>
-          <p>Thái Bảo Lighting không bán thông tin của anh/chị cho bất kỳ ai.</p>
         </div>
         <div className="about-section"><h2>Trên trình duyệt của anh/chị</h2>
           <p>Giỏ hàng được lưu ngay trên trình duyệt để anh/chị quay lại vẫn còn. Website đếm lượt truy cập và đo tốc độ trang ở dạng thống kê chung, không dùng để nhận ra từng người.</p>
           <p>Website không nhận số thẻ ngân hàng. Tiền cọc anh/chị chuyển khoản bằng ứng dụng ngân hàng của mình.</p>
-        </div>
-        <div className="about-section"><h2>Xem, sửa hoặc xóa thông tin</h2>
-          <p>Anh/chị nhắn Zalo {HOTLINE_DISPLAY} để xem lại, sửa hoặc yêu cầu xóa thông tin đã gửi cho cửa hàng.</p>
         </div>
         <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
       </div>}

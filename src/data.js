@@ -2362,7 +2362,7 @@ export function getMeta(route) {
     };
     case "privacy": return {
       title: "Chính sách bảo mật thông tin khách hàng" + tail,
-      desc: "Thái Bảo Lighting thu thập thông tin gì khi anh/chị đặt hàng, gửi liên hệ hoặc hỏi chatbot, dùng vào việc gì và cách yêu cầu sửa, xóa thông tin.",
+      desc: "Thái Bảo Lighting thu thập thông tin gì khi anh/chị đặt hàng, gửi liên hệ hoặc hỏi chatbot, dùng vào việc gì và chuyển tới đâu.",
     };
     case "blog": return {
       title: "Góc ánh sáng: kiến thức chọn đèn, quạt trần" + tail,
