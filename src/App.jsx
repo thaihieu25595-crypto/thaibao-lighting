@@ -8,6 +8,7 @@ import {
 import { css } from "./styles.js";
 import { decorFirst } from "./catalog.js";
 import { ComboBlock, ComboPage } from "./Combo.jsx";
+import { TryOnPage } from "./TryOn.jsx";
 import { comboToCart, comboCss, COMBO_VOUCHER_KEY } from "./combos.js";
 import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
@@ -940,6 +941,7 @@ export default function App({ initialPath = "/" }) {
       {view==="blog"&&<BlogPage/>}
       {view==="post"&&<PostPage post={route.post}/>}
       {view==="voucher"&&<VoucherPage/>}
+      {view==="tryon"&&<TryOnPage/>}
       {view==="combo"&&<ComboPage onAddCombo={c=>{comboToCart(c,setCart);navigate(PAGE_PATHS.checkout);}}/>}
 
       {view==="product"&&<div className="product-page">
@@ -1192,7 +1194,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-grid">
           <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
-          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("returns")}>Chính sách đổi trả</Link></li><li><Link to={pathFor("shipping")}>Chính sách vận chuyển</Link></li><li><Link to={pathFor("privacy")}>Chính sách bảo mật</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("partner")}>Hợp tác KTS, nhà thầu</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
+          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("returns")}>Chính sách đổi trả</Link></li><li><Link to={pathFor("shipping")}>Chính sách vận chuyển</Link></li><li><Link to={pathFor("privacy")}>Chính sách bảo mật</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("partner")}>Hợp tác KTS, nhà thầu</Link></li><li><Link to={pathFor("tryon")}>Thử đèn trong phòng</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
           <div><h4>LIÊN HỆ</h4>
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
