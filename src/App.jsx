@@ -7,8 +7,8 @@ import {
 } from "./data.js";
 import { css } from "./styles.js";
 import { decorFirst } from "./catalog.js";
-import { ComboBlock, ComboPage } from "./Combo.jsx";
-import { TryOnPage } from "./TryOn.jsx";
+import { ComboPage } from "./Combo.jsx";
+import { TryOnPage, TryOnBlock } from "./TryOn.jsx";
 import { comboToCart, comboCss, COMBO_VOUCHER_KEY } from "./combos.js";
 import ChatBot from "./ChatBot.jsx";
 import { NavContext, Link, ProductCard, baseName } from "./shared.jsx";
@@ -910,7 +910,7 @@ export default function App({ initialPath = "/" }) {
           <div className="benefit-item"><span style={{fontSize:36}}>🎧</span><div className="benefit-text"><strong>HỖ TRỢ KHÁCH HÀNG NHIỆT TÌNH</strong><span>Tư vấn 8:00 – 20:00 mỗi ngày</span></div></div>
         </div>
         <SpacePicker/>
-        <ComboBlock/>
+        <TryOnBlock/>
         <HomeTabs onAdd={addCart}/>
         <VoucherBlock/>
         <TrustSection/>

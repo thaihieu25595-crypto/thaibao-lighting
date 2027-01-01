@@ -1,7 +1,7 @@
 // Trang thử đèn trong phòng kiểu IKEA: khách chụp hoặc chọn ảnh phòng nhà mình, đặt mẫu đèn lên, kéo, phóng to thu nhỏ.
 // Ảnh phòng của khách chỉ xử lý ngay trên máy khách (không gửi lên máy chủ).
 import { useEffect, useRef, useState } from "react";
-import { PRODUCTS, fmt, productPath, ZALO_URL, HOTLINE_DISPLAY } from "./data.js";
+import { PRODUCTS, fmt, productPath, ZALO_URL, HOTLINE_DISPLAY, PAGE_PATHS } from "./data.js";
 import { Link, baseName } from "./shared.jsx";
 
 // d = đường kính đèn (mét) theo thông số, dùng để đặt cỡ ban đầu cho hợp lý
@@ -321,6 +321,31 @@ export function TryOnPage() {
   );
 }
 
+// Khối trên trang chủ (thay chỗ combo): 3 phòng mẫu, bấm vào là mở trang thử đèn
+export function TryOnBlock() {
+  return (
+    <div className="section">
+      <style>{tryOnCss}</style>
+      <div className="section-header"><h2 className="section-title">Thử đèn trong phòng nhà bạn</h2></div>
+      <p className="to-lead">Chụp ảnh phòng nhà mình, chọn mẫu đèn chùm, đèn thả và xem treo lên trần có hợp không, trước khi đặt mua. Ảnh chỉ mở trên máy bạn.</p>
+      <div className="to-scenes to-home">
+        {SCENES.map(sc => (
+          <Link key={sc.key} to={PAGE_PATHS.tryon} className="to-scene">
+            <div className="to-scene-img" style={{ aspectRatio: sc.w + " / " + sc.h }}>
+              <img className="to-room" src={sc.src} alt={sc.name} loading="lazy"/>
+              {sc.lamps.map(l => { const L = LAMPS[l.li]; return (
+                <div key={l.code} className="to-slamp" style={{ left: l.x * 100 + "%", top: l.y * 100 + "%", width: l.w * 100 + "%" }}>
+                  <span className="to-glow"/><img src={L.src} alt={baseName(L.p) + " " + L.code} loading="lazy"/>
+                </div>); })}
+            </div>
+            <div className="to-scene-bar"><b>{sc.name}</b><span className="to-btn to-main">Thử ngay</span></div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const tryOnCss = `
 .to-page{max-width:1240px}
 .to-upload{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
@@ -377,7 +402,9 @@ const tryOnCss = `
 .to-sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;vertical-align:-4px;margin-right:6px}
 .to-h2{font-size:22px;margin:34px 0 4px}
 .to-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.to-scene{background:#f7f4ef;border-radius:14px;overflow:hidden}
+.to-scene{background:#f7f4ef;border-radius:14px;overflow:hidden;display:block;text-decoration:none;color:#222}
+.to-home .to-scene-img{aspect-ratio:4/5 !important}
+.to-home .to-scene-bar .to-btn{min-height:0;padding:8px 14px}
 .to-scene-img{position:relative;overflow:hidden;background:#1d1a16}
 .to-slamp{position:absolute;transform:translateX(-50%)}
 .to-slamp img{position:relative;display:block;width:100%;height:auto;max-width:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}
@@ -389,6 +416,8 @@ const tryOnCss = `
 .to-scene-bar b{font-size:15px}
 @media (max-width:820px){
   .to-scenes{grid-template-columns:minmax(0,1fr)}
+  .to-home{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
+  .to-home .to-scene{flex:0 0 72%;scroll-snap-align:start}
   .to-wrap{grid-template-columns:minmax(0,1fr);gap:12px}
   .to-stage{border-radius:10px}
   .to-list{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
