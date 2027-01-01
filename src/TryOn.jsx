@@ -304,7 +304,7 @@ export function TryOnPage() {
       <div className="to-scenes">
         {SCENES.map(sc => (
           <div key={sc.key} className="to-scene">
-            <div className="to-scene-img" style={{ aspectRatio: sc.w + " / " + sc.h }}>
+            <div className={"to-scene-img" + (sc.lamps.length > 1 ? " to-multi" : "")} style={{ aspectRatio: sc.w + " / " + sc.h }}>
               <img className="to-room" src={sc.src} alt={sc.name} loading="lazy"/>
               {sc.lamps.map(l => { const L = LAMPS[l.li]; return (
                 <div key={l.code} className="to-slamp" style={{ left: l.x * 100 + "%", top: l.y * 100 + "%", width: l.w * 100 + "%" }}>
@@ -333,7 +333,7 @@ export function TryOnBlock() {
       <div className="to-scenes to-home">
         {SCENES.map(sc => (
           <Link key={sc.key} to={PAGE_PATHS.tryon} className="to-scene">
-            <div className="to-scene-img" style={{ aspectRatio: sc.w + " / " + sc.h }}>
+            <div className={"to-scene-img" + (sc.lamps.length > 1 ? " to-multi" : "")} style={{ aspectRatio: sc.w + " / " + sc.h }}>
               <img className="to-room" src={sc.src} alt={sc.name} loading="lazy"/>
               {sc.lamps.map(l => { const L = LAMPS[l.li]; return (
                 <div key={l.code} className="to-slamp" style={{ left: l.x * 100 + "%", top: l.y * 100 + "%", width: l.w * 100 + "%" }}>
@@ -422,6 +422,7 @@ const tryOnCss = `
   .to-scene-bar b{font-size:14px}
   .to-scene-bar .to-btn{font-size:12.5px;padding:7px 8px;min-height:0}
   .to-hot{font-size:11px;padding:4px 8px 4px 6px}
+  .to-multi .to-hot em{display:none}
   .to-home{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
   .to-home .to-scene{flex:0 0 72%;scroll-snap-align:start}
   .to-wrap{grid-template-columns:minmax(0,1fr);gap:12px}
