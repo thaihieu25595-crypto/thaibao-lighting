@@ -19,6 +19,12 @@ const LAMPS = [
 ].map(l => ({ ...l, p: PRODUCTS.find(p => p.code === l.code), src: "/thu-den/" + l.img + ".webp" })).filter(l => l.p);
 
 const SAMPLE = { src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, x: 0.5, y: 0.086, perM: 0.338 };
+// Phòng mẫu gắn sản phẩm: mỗi phòng đặt sẵn đèn, khách bấm vào đèn để mở trang sản phẩm
+const SCENES = [
+  { key: "phong-khach", name: "Phòng khách tân cổ điển", src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, lamps: [{ code: "DC5281T60", x: 0.5, y: 0.086, w: 0.61 }] },
+  { key: "sanh", name: "Sảnh thông tầng", src: "/thu-den/sanh-thong-tang.jpg", w: 1080, h: 1531, lamps: [{ code: "DC231T35", x: 0.52, y: 0.12, w: 0.44 }] },
+  { key: "phong-an", name: "Phòng ăn hiện đại", src: "/thu-den/phong-an.jpg", w: 1080, h: 1531, lamps: [{ code: "TTK64T12", x: 0.485, y: 0, w: 0.46 }] },
+].map(sc => ({ ...sc, lamps: sc.lamps.map(l => ({ ...l, li: LAMPS.findIndex(x => x.code === l.code) })).filter(l => l.li >= 0) }));
 const MIN_W = 0.08, MAX_W = 1.2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sizeText = p => (p.desc.match(/[ØDLW]\s?\d{3,4}(\s?x\s?H\d{3,4})?/) || [""])[0];
@@ -39,6 +45,11 @@ export function TryOnPage() {
   const gest = useRef(null);
   const camIn = useRef(null), fileIn = useRef(null);
   const own = room !== SAMPLE;
+  const [erasing, setErasing] = useState(false);
+  const [brush, setBrush] = useState(0.06);
+  const [color, setColor] = useState("#c8c0b4");
+  const [picking, setPicking] = useState(false);
+  const cv = useRef(null), undo = useRef([]), last = useRef(null);
   const sel = placed.find(p => p.id === selId) || null;
   const selLamp = sel ? LAMPS[sel.li] : LAMPS[0];
 
@@ -158,6 +169,55 @@ export function TryOnPage() {
     setBusy(false);
   };
 
+  // Cọ tẩy đèn cũ: tô màu trần lên chỗ đèn cũ trong ảnh của khách (chạy trên máy khách, miễn phí)
+  const startErase = async () => {
+    const im = await loadImg(room.src);
+    const k = Math.min(1, 1400 / Math.max(room.w, room.h));
+    const c = cv.current; c.width = Math.round(room.w * k); c.height = Math.round(room.h * k);
+    const g = c.getContext("2d"); g.drawImage(im, 0, 0, c.width, c.height);
+    const d = g.getImageData(Math.round(c.width * 0.3), Math.round(c.height * 0.02), Math.max(1, Math.round(c.width * 0.4)), Math.max(1, Math.round(c.height * 0.05))).data;
+    let r = 0, gg = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 16) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+    setColor(`rgb(${r / n | 0},${gg / n | 0},${b / n | 0})`);
+    undo.current = []; setErasing(true); setInfo(false); setSelId(null); setPicking(false);
+    setMsg("Chạm vào chỗ trần trống để lấy đúng màu trần, rồi tô lên đèn cũ. Trần phẳng sẽ đẹp, trần có hoa văn sẽ hơi lộ.");
+  };
+  const cvPt = e => { const r = cv.current.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * cv.current.width, y: (e.clientY - r.top) / r.height * cv.current.height }; };
+  const dab = (g, x, y, rad) => {
+    const gr = g.createRadialGradient(x, y, rad * 0.55, x, y, rad);
+    gr.addColorStop(0, color); gr.addColorStop(1, color.replace("rgb(", "rgba(").replace(")", ",0)"));
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+  };
+  const eraseDown = e => {
+    e.preventDefault();
+    const c = cv.current, g = c.getContext("2d"), p = cvPt(e);
+    if (picking) {
+      const d = g.getImageData(Math.max(0, p.x - 3 | 0), Math.max(0, p.y - 3 | 0), 6, 6).data;
+      let r = 0, gg = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+      setColor(`rgb(${r / n | 0},${gg / n | 0},${b / n | 0})`); setPicking(false); return;
+    }
+    try { c.setPointerCapture(e.pointerId); } catch { /* bỏ qua */ }
+    undo.current.push(g.getImageData(0, 0, c.width, c.height)); if (undo.current.length > 4) undo.current.shift();
+    last.current = p; dab(g, p.x, p.y, brush * c.width);
+  };
+  const eraseMove = e => {
+    if (!last.current) return;
+    const c = cv.current, g = c.getContext("2d"), p = cvPt(e), a = last.current, rad = brush * c.width;
+    const steps = Math.max(1, Math.ceil(Math.hypot(p.x - a.x, p.y - a.y) / (rad / 3)));
+    for (let i = 1; i <= steps; i++) dab(g, a.x + (p.x - a.x) * i / steps, a.y + (p.y - a.y) * i / steps, rad);
+    last.current = p;
+  };
+  const eraseUp = () => { last.current = null; };
+  const undoErase = () => { const d = undo.current.pop(); if (d) cv.current.getContext("2d").putImageData(d, 0, 0); };
+  const finishErase = () => {
+    const c = cv.current;
+    c.toBlob(b => { if (b) { const url = URL.createObjectURL(b); setRoom({ src: url, url, w: c.width, h: c.height }); } setErasing(false); setMsg(""); }, "image/jpeg", 0.92);
+  };
+  const tryScene = (sc, l) => {
+    setRoom(SAMPLE); setErasing(false);
+    const id = nextId++; setPlaced([{ id, li: l.li, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[l.li], false) }]); setSelId(id); setInfo(false);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const stageStyle = { aspectRatio: room.w + " / " + room.h, width: `min(100%, calc(72vh * ${(room.w / room.h).toFixed(4)}))` };
 
   return (
@@ -175,10 +235,11 @@ export function TryOnPage() {
       <div className="to-wrap">
         <div>
           <div className={"to-stage" + (night ? " to-night" : "")} ref={stage} style={stageStyle}
-            onPointerDown={stageDown} onPointerMove={stageMove} onPointerUp={stageUp} onPointerCancel={stageUp}>
-            <img className="to-room" src={room.src} alt={own ? "Ảnh phòng của bạn" : "Phòng khách mẫu"} draggable="false"/>
+            onPointerDown={erasing ? undefined : stageDown} onPointerMove={erasing ? undefined : stageMove} onPointerUp={erasing ? undefined : stageUp} onPointerCancel={erasing ? undefined : stageUp}>
+            <canvas ref={cv} className={"to-room to-cv" + (erasing ? " on" : "")} onPointerDown={eraseDown} onPointerMove={eraseMove} onPointerUp={eraseUp} onPointerCancel={eraseUp}/>
+            {!erasing && <img className="to-room" src={room.src} alt={own ? "Ảnh phòng của bạn" : "Phòng khách mẫu"} draggable="false"/>}
             <div className="to-dim"/>
-            {placed.map(p => {
+            {!erasing && placed.map(p => {
               const l = LAMPS[p.li];
               return (
                 <div key={p.id} className={"to-lamp" + (p.id === selId ? " on" : "")} style={{ left: p.x * 100 + "%", top: p.y * 100 + "%", width: p.w * 100 + "%" }}
@@ -189,7 +250,7 @@ export function TryOnPage() {
                 </div>
               );
             })}
-            <button className="to-switch" onPointerDown={e => e.stopPropagation()} onClick={() => setNight(v => !v)}>{night ? "☀ Ban ngày" : "🌙 Buổi tối"}</button>
+            {!erasing && <button className="to-switch" onPointerDown={e => e.stopPropagation()} onClick={() => setNight(v => !v)}>{night ? "☀ Ban ngày" : "🌙 Buổi tối"}</button>}
             {info && sel && <div className="to-card" onPointerDown={e => e.stopPropagation()}>
               <button className="to-x" onClick={() => setInfo(false)} aria-label="Đóng">×</button>
               <div className="to-card-name">{baseName(selLamp.p)} <b>{selLamp.code}</b></div>
@@ -201,14 +262,20 @@ export function TryOnPage() {
               </div>
             </div>}
           </div>
-          <div className="to-tools">
+          {erasing ? <div className="to-tools">
+            <button className={"to-btn" + (picking ? " to-main" : "")} onClick={() => setPicking(v => !v)}><span className="to-sw" style={{ background: color }}/>{picking ? "Chạm vào trần…" : "Lấy màu trần"}</button>
+            <label className="to-size">Cỡ cọ<input type="range" min="0.02" max="0.15" step="0.005" value={brush} onChange={e => setBrush(+e.target.value)}/></label>
+            <button className="to-btn to-ghost" onClick={undoErase}>Hoàn tác</button>
+            <button className="to-btn to-main" onClick={finishErase}>Xong</button>
+          </div> : <div className="to-tools">
+            {own && <button className="to-btn to-ghost" onClick={startErase}>🧽 Tẩy đèn cũ</button>}
             {sel ? <>
               <label className="to-size">Kích thước<input type="range" min={MIN_W} max={MAX_W} step="0.01" value={sel.w} onChange={e => resize(+e.target.value)}/></label>
               <button className="to-btn to-ghost" onClick={remove}>Bỏ đèn này</button>
             </> : <span className="to-tip">{placed.length ? "Chạm vào đèn để chọn, kéo để di chuyển." : "Chọn một mẫu đèn bên dưới để đặt vào phòng."}</span>}
             <button className="to-btn to-ghost" onClick={() => add(sel ? sel.li : 0)}>+ Thêm 1 đèn</button>
             <button className="to-btn to-main" onClick={saveImage} disabled={busy || !placed.length}>{busy ? "Đang tạo ảnh…" : "Lưu ảnh, gửi Zalo"}</button>
-          </div>
+          </div>}
           {msg && <p className="to-msg">{msg}</p>}
         </div>
         <div className="to-side">
@@ -223,6 +290,26 @@ export function TryOnPage() {
           </div>
           <p className="to-note">Đèn được ghép từ ảnh thật của sản phẩm nên không xoay được. Cỡ đèn trên ảnh phòng của bạn là tương đối, cần đúng kích thước cho trần nhà mình, nhắn <a href={ZALO_URL} target="_blank" rel="noopener noreferrer">Zalo {HOTLINE_DISPLAY}</a> để cửa hàng tư vấn.</p>
         </div>
+      </div>
+      <h2 className="to-h2">Phòng mẫu Thái Bảo</h2>
+      <p className="to-lead">Bấm vào đèn trong ảnh để xem sản phẩm, hoặc thử ngay mẫu đó trong phòng nhà bạn.</p>
+      <div className="to-scenes">
+        {SCENES.map(sc => (
+          <div key={sc.key} className="to-scene">
+            <div className="to-scene-img" style={{ aspectRatio: sc.w + " / " + sc.h }}>
+              <img className="to-room" src={sc.src} alt={sc.name} loading="lazy"/>
+              {sc.lamps.map(l => { const L = LAMPS[l.li]; return (
+                <div key={l.code} className="to-slamp" style={{ left: l.x * 100 + "%", top: l.y * 100 + "%", width: l.w * 100 + "%" }}>
+                  <span className="to-glow"/>
+                  <img src={L.src} alt={baseName(L.p) + " " + L.code} loading="lazy"/>
+                  <Link className="to-hot" to={productPath(L.p)} aria-label={"Xem " + baseName(L.p) + " " + L.code}><i/><b>{L.code}</b><em>{fmt(L.p.price)}</em></Link>
+                </div>); })}
+            </div>
+            <div className="to-scene-bar"><b>{sc.name}</b>
+              {sc.lamps.map(l => <button key={l.code} className="to-btn to-ghost" onClick={() => tryScene(sc, l)}>Thử {l.code} ở nhà bạn</button>)}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -279,7 +366,23 @@ const tryOnCss = `
 .to-item-txt small{font-size:12px;color:#777}
 .to-item-txt em{font-style:normal;font-size:13px;color:#b8860b;font-weight:600}
 .to-note{font-size:12.5px;color:#777;line-height:1.5;margin-top:12px}
+.to-cv{display:none;touch-action:none;pointer-events:auto}
+.to-cv.on{display:block;cursor:crosshair}
+.to-sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;vertical-align:-4px;margin-right:6px}
+.to-h2{font-size:22px;margin:34px 0 4px}
+.to-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.to-scene{background:#f7f4ef;border-radius:14px;overflow:hidden}
+.to-scene-img{position:relative;overflow:hidden;background:#1d1a16}
+.to-slamp{position:absolute;transform:translateX(-50%)}
+.to-slamp img{position:relative;display:block;width:100%;height:auto;max-width:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}
+.to-hot{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:rgba(20,16,10,.78);color:#fff;text-decoration:none;border-radius:22px;padding:6px 12px 6px 8px;font-size:12.5px;white-space:nowrap;z-index:2}
+.to-hot i{width:12px;height:12px;border-radius:50%;background:#f5d9a0;box-shadow:0 0 0 0 rgba(245,217,160,.8);animation:toPulse 1.8s infinite}
+.to-hot em{font-style:normal;color:#f5d9a0;font-weight:600}
+@keyframes toPulse{70%{box-shadow:0 0 0 10px rgba(245,217,160,0)}100%{box-shadow:0 0 0 0 rgba(245,217,160,0)}}
+.to-scene-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.to-scene-bar b{font-size:15px}
 @media (max-width:820px){
+  .to-scenes{grid-template-columns:minmax(0,1fr)}
   .to-wrap{grid-template-columns:minmax(0,1fr);gap:12px}
   .to-stage{border-radius:10px}
   .to-list{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x mandatory;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}

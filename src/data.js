@@ -2385,7 +2385,6 @@ export function getMeta(route) {
     case "tryon": return {
       title: "Thử đèn trong phòng nhà bạn: chụp ảnh phòng, đặt đèn vào xem trước" + tail,
       desc: "Chụp hoặc tải ảnh phòng nhà bạn, chọn mẫu đèn chùm pha lê, đèn thả và đặt lên trần để xem trước. Ảnh chỉ xử lý trên máy bạn. Tư vấn Zalo " + HOTLINE_DISPLAY + ".",
-      noindex: true,
     };
     case "combo": return {
       title: "Combo đèn trọn bộ căn hộ 2 phòng ngủ, 3 phòng ngủ" + tail,
