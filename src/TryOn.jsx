@@ -21,9 +21,11 @@ const LAMPS = [
 const SAMPLE = { src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, x: 0.5, y: 0.086, perM: 0.338 };
 // Phòng mẫu gắn sản phẩm: mỗi phòng đặt sẵn đèn, khách bấm vào đèn để mở trang sản phẩm
 const SCENES = [
-  { key: "phong-khach", name: "Phòng khách tân cổ điển", src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, lamps: [{ code: "DC5281T60", x: 0.5, y: 0.086, w: 0.61 }] },
+  { key: "phong-khach", name: "Phòng khách", src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, lamps: [{ code: "DC5281T60", x: 0.5, y: 0.086, w: 0.61 }] },
   { key: "sanh", name: "Sảnh thông tầng", src: "/thu-den/sanh-thong-tang.jpg", w: 1080, h: 1531, lamps: [{ code: "DC231T35", x: 0.52, y: 0.12, w: 0.44 }] },
-  { key: "phong-an", name: "Phòng ăn hiện đại", src: "/thu-den/phong-an.jpg", w: 1080, h: 1531, lamps: [{ code: "TTK64T12", x: 0.485, y: 0, w: 0.46 }] },
+  { key: "phong-ngu", name: "Phòng ngủ", src: "/thu-den/phong-ngu.jpg", w: 702, h: 992, lamps: [{ code: "TTK90T6", x: 0.496, y: 0.105, w: 0.38 }] },
+  { key: "phong-an", name: "Phòng ăn", src: "/thu-den/phong-an.jpg", w: 1080, h: 1531, lamps: [{ code: "TTK64T12", x: 0.485, y: 0, w: 0.46 }] },
+  { key: "phong-tiec", name: "Phòng tiệc", src: "/thu-den/phong-tiec.jpg", w: 702, h: 992, lamps: [{ code: "DC5281T60", x: 0.3, y: 0.02, w: 0.4 }, { code: "DC6018T15", x: 0.72, y: 0.03, w: 0.34 }] },
 ].map(sc => ({ ...sc, lamps: sc.lamps.map(l => ({ ...l, li: LAMPS.findIndex(x => x.code === l.code) })).filter(l => l.li >= 0) }));
 const MIN_W = 0.08, MAX_W = 1.2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -401,7 +403,7 @@ const tryOnCss = `
 .to-cv.on{display:block;cursor:crosshair}
 .to-sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;vertical-align:-4px;margin-right:6px}
 .to-h2{font-size:22px;margin:34px 0 4px}
-.to-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.to-scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .to-scene{background:#f7f4ef;border-radius:14px;overflow:hidden;display:block;text-decoration:none;color:#222}
 .to-home .to-scene-bar .to-btn{min-height:0;padding:8px 14px}
 .to-scene-img{position:relative;overflow:hidden;background:#1d1a16}
@@ -413,8 +415,13 @@ const tryOnCss = `
 @keyframes toPulse{70%{box-shadow:0 0 0 10px rgba(245,217,160,0)}100%{box-shadow:0 0 0 0 rgba(245,217,160,0)}}
 .to-scene-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
 .to-scene-bar b{font-size:15px}
+@media (max-width:1100px){.to-scenes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){
-  .to-scenes{grid-template-columns:minmax(0,1fr)}
+  .to-scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .to-scene-bar{padding:8px}
+  .to-scene-bar b{font-size:14px}
+  .to-scene-bar .to-btn{font-size:12.5px;padding:7px 8px;min-height:0}
+  .to-hot{font-size:11px;padding:4px 8px 4px 6px}
   .to-home{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
   .to-home .to-scene{flex:0 0 72%;scroll-snap-align:start}
   .to-wrap{grid-template-columns:minmax(0,1fr);gap:12px}
