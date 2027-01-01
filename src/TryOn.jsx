@@ -124,6 +124,13 @@ export function TryOnPage() {
   const pick = li => {
     setInfo(false);
     if (!sel) { add(li); return; }
+    // Đổi sang loại đèn khác (vd đèn trần sang đèn tường): đặt lại chỗ và cỡ theo loại mới
+    if (LAMPS[li].kind !== LAMPS[sel.li].kind) {
+      const y = KIND_Y[LAMPS[li].kind] ?? (own ? 0.05 : room.y);
+      const x = LAMPS[li].kind === "ceil" ? (own ? 0.5 : room.x) : (sel.x < 0.5 ? 0.25 : 0.75);
+      setPlaced(ps => ps.map(p => p.id === sel.id ? { ...p, li, x, y, w: clamp(startW(LAMPS[li], room), MIN_W, MAX_W), k: (p.k || 0) + 1 } : p));
+      return;
+    }
     const ratio = sel.w / startW(LAMPS[sel.li], room);
     setPlaced(ps => ps.map(p => p.id === sel.id ? { ...p, li, w: clamp(startW(LAMPS[li], room) * ratio, MIN_W, MAX_W), k: (p.k || 0) + 1 } : p));
   };
