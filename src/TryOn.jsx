@@ -403,7 +403,6 @@ const tryOnCss = `
 .to-h2{font-size:22px;margin:34px 0 4px}
 .to-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .to-scene{background:#f7f4ef;border-radius:14px;overflow:hidden;display:block;text-decoration:none;color:#222}
-.to-home .to-scene-img{aspect-ratio:4/5 !important}
 .to-home .to-scene-bar .to-btn{min-height:0;padding:8px 14px}
 .to-scene-img{position:relative;overflow:hidden;background:#1d1a16}
 .to-slamp{position:absolute;transform:translateX(-50%)}
