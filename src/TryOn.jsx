@@ -35,7 +35,7 @@ const startW = (l, own) => own ? clamp(l.d * 0.3, 0.25, 0.6) : l.d * SAMPLE.perM
 export function TryOnPage() {
   const [room, setRoom] = useState(SAMPLE);          // ảnh nền: phòng mẫu hoặc ảnh của khách
   const [placed, setPlaced] = useState(() => [{ id: nextId++, li: 0, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[0], false) }]);
-  const [selId, setSelId] = useState(placed[0].id);
+  const [selId, setSelId] = useState(() => placed[0]?.id ?? null);
   const [info, setInfo] = useState(false);
   const [night, setNight] = useState(false);
   const [busy, setBusy] = useState(false);
