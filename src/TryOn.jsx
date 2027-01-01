@@ -18,7 +18,7 @@ const LAMPS = [
   { code: "TTK64T12", img: "ttk64t12", d: 0.9 },
 ].map(l => ({ ...l, p: PRODUCTS.find(p => p.code === l.code), src: "/thu-den/" + l.img + ".webp" })).filter(l => l.p);
 
-const SAMPLE = { src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, x: 0.5, y: 0.086, perM: 0.338 };
+const SAMPLE = { src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, x: 0.5, y: 0.086, perM: 0.338, sample: true, name: "Phòng khách mẫu" };
 // Phòng mẫu gắn sản phẩm: mỗi phòng đặt sẵn đèn, khách bấm vào đèn để mở trang sản phẩm
 const SCENES = [
   { key: "phong-khach", name: "Phòng khách", src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, lamps: [{ code: "DC5281T60", x: 0.5, y: 0.086, w: 0.61 }] },
@@ -32,11 +32,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sizeText = p => (p.desc.match(/[ØDLW]\s?\d{3,4}(\s?x\s?H\d{3,4})?/) || [""])[0];
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); if (!src.startsWith("blob:")) i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
 let nextId = 1;
-const startW = (l, own) => own ? clamp(l.d * 0.3, 0.25, 0.6) : l.d * SAMPLE.perM;
+const startW = (l, r) => r.sample ? l.d * (r.perM || SAMPLE.perM) : clamp(l.d * 0.3, 0.25, 0.6);
 
 export function TryOnPage() {
   const [room, setRoom] = useState(SAMPLE);          // ảnh nền: phòng mẫu hoặc ảnh của khách
-  const [placed, setPlaced] = useState(() => [{ id: nextId++, li: 0, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[0], false) }]);
+  const [placed, setPlaced] = useState(() => [{ id: nextId++, li: 0, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[0], SAMPLE) }]);
   const [selId, setSelId] = useState(() => placed[0]?.id ?? null);
   const [info, setInfo] = useState(false);
   const [night, setNight] = useState(false);
@@ -46,7 +46,7 @@ export function TryOnPage() {
   const ptrs = useRef(new Map());
   const gest = useRef(null);
   const camIn = useRef(null), fileIn = useRef(null);
-  const own = room !== SAMPLE;
+  const own = !room.sample;
   const [erasing, setErasing] = useState(false);
   const [brush, setBrush] = useState(0.06);
   const [color, setColor] = useState("#c8c0b4");
@@ -65,24 +65,24 @@ export function TryOnPage() {
       const im = await loadImg(url);
       setRoom({ src: url, url, w: im.naturalWidth, h: im.naturalHeight });
       setPlaced(ps => { const list = ps.length ? ps : [{ id: nextId++, li: 0 }];
-        return list.map((p, i) => ({ ...p, x: list.length > 1 ? 0.3 + 0.4 * i / (list.length - 1) : 0.5, y: 0.05, w: startW(LAMPS[p.li], true) })); });
+        return list.map((p, i) => ({ ...p, x: list.length > 1 ? 0.3 + 0.4 * i / (list.length - 1) : 0.5, y: 0.05, w: startW(LAMPS[p.li], {}) })); });
       setInfo(false); setMsg("Kéo đèn tới đúng chỗ trên trần. Chụm hai ngón tay trên đèn hoặc kéo thanh kích thước để chỉnh to nhỏ.");
     } catch { URL.revokeObjectURL(url); setMsg("Không mở được ảnh này, anh/chị thử ảnh khác nhé."); }
   };
 
-  const useSample = () => { setRoom(SAMPLE); setPlaced(ps => ps.slice(0, 1).map(p => ({ ...p, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[p.li], false) }))); setMsg(""); };
+  const useSample = () => { setRoom(SAMPLE); setPlaced(ps => ps.slice(0, 1).map(p => ({ ...p, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[p.li], SAMPLE) }))); setMsg(""); };
 
   // Chọn mẫu ở danh sách: thay mẫu của đèn đang chọn, giữ nguyên chỗ đặt; chưa có đèn nào thì thêm mới
   const pick = li => {
     setInfo(false);
     if (!sel) { add(li); return; }
-    const ratio = sel.w / startW(LAMPS[sel.li], own);
-    setPlaced(ps => ps.map(p => p.id === sel.id ? { ...p, li, w: clamp(startW(LAMPS[li], own) * ratio, MIN_W, MAX_W), k: (p.k || 0) + 1 } : p));
+    const ratio = sel.w / startW(LAMPS[sel.li], room);
+    setPlaced(ps => ps.map(p => p.id === sel.id ? { ...p, li, w: clamp(startW(LAMPS[li], room) * ratio, MIN_W, MAX_W), k: (p.k || 0) + 1 } : p));
   };
   const add = li => {
     const id = nextId++, n = placed.length;
-    const x = own ? clamp(0.5 + (n % 2 ? 0.22 : -0.22) * Math.ceil(n / 2), 0.15, 0.85) : SAMPLE.x;
-    setPlaced(ps => [...ps, { id, li, x, y: own ? 0.05 : SAMPLE.y, w: startW(LAMPS[li], own) }]);
+    const x = own ? clamp(0.5 + (n % 2 ? 0.22 : -0.22) * Math.ceil(n / 2), 0.15, 0.85) : room.x;
+    setPlaced(ps => [...ps, { id, li, x, y: own ? 0.05 : room.y, w: startW(LAMPS[li], room) }]);
     setSelId(id); setInfo(false);
   };
   const remove = () => { if (!sel) return; setPlaced(ps => ps.filter(p => p.id !== sel.id)); setSelId(null); setInfo(false); };
@@ -220,11 +220,21 @@ export function TryOnPage() {
     const c = cv.current;
     c.toBlob(b => { if (b) { const url = URL.createObjectURL(b); setRoom({ src: url, url, w: c.width, h: c.height }); } setErasing(false); setMsg(""); }, "image/jpeg", 0.92);
   };
-  const tryScene = (sc, l) => {
-    setRoom(SAMPLE); setErasing(false);
-    const id = nextId++; setPlaced([{ id, li: l.li, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[l.li], false) }]); setSelId(id); setInfo(false);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  // Mở đúng phòng mẫu đã chọn trong công cụ, cùng các đèn gắn sẵn ở phòng đó
+  const tryScene = (sc, smooth = true) => {
+    const f = sc.lamps[0];
+    setRoom({ src: sc.src, w: sc.w, h: sc.h, sample: true, name: sc.name, x: f.x, y: f.y, perM: f.w / LAMPS[f.li].d });
+    setErasing(false); setNight(false); setMsg("");
+    const list = sc.lamps.map(l => ({ id: nextId++, li: l.li, x: l.x, y: l.y, w: l.w }));
+    setPlaced(list); setSelId(list[0].id); setInfo(false);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
   };
+  // Từ trang chủ bấm vào phòng nào thì mở sẵn phòng đó (?phong=...)
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("phong");
+    const sc = k && SCENES.find(x => x.key === k);
+    if (sc) tryScene(sc, false); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
 
   const stageStyle = { aspectRatio: room.w + " / " + room.h, width: `min(100%, calc(72vh * ${(room.w / room.h).toFixed(4)}))` };
 
@@ -245,7 +255,7 @@ export function TryOnPage() {
           <div className={"to-stage" + (night ? " to-night" : "")} ref={stage} style={stageStyle}
             onPointerDown={erasing ? undefined : stageDown} onPointerMove={erasing ? undefined : stageMove} onPointerUp={erasing ? undefined : stageUp} onPointerCancel={erasing ? undefined : stageUp}>
             <canvas ref={cv} role="img" aria-label="Vùng tô tẩy đèn cũ" className={"to-room to-cv" + (erasing ? " on" : "")} onPointerDown={eraseDown} onPointerMove={eraseMove} onPointerUp={eraseUp} onPointerCancel={eraseUp}/>
-            {!erasing && <img className="to-room" src={room.src} alt={own ? "Ảnh phòng của bạn" : "Phòng khách mẫu"} draggable="false"/>}
+            {!erasing && <img className="to-room" src={room.src} alt={own ? "Ảnh phòng của bạn" : room.name} draggable="false"/>}
             <div className="to-dim"/>
             {!erasing && placed.map(p => {
               const l = LAMPS[p.li];
@@ -314,7 +324,7 @@ export function TryOnPage() {
                 </div>); })}
             </div>
             <div className="to-scene-bar"><b>{sc.name}</b>
-              {sc.lamps.map(l => <button key={l.code} className="to-btn to-ghost" onClick={() => tryScene(sc, l)}>Thử {l.code} ở nhà bạn</button>)}
+              <button className="to-btn to-ghost" onClick={() => tryScene(sc)}>Mở phòng này để thử đèn</button>
             </div>
           </div>
         ))}
@@ -332,7 +342,7 @@ export function TryOnBlock() {
       <p className="to-lead">Chụp ảnh phòng nhà mình, chọn mẫu đèn chùm, đèn thả và xem treo lên trần có hợp không, trước khi đặt mua. Ảnh chỉ mở trên máy bạn.</p>
       <div className="to-scenes to-home">
         {SCENES.map(sc => (
-          <Link key={sc.key} to={PAGE_PATHS.tryon} className="to-scene">
+          <Link key={sc.key} to={PAGE_PATHS.tryon + "?phong=" + sc.key} className="to-scene">
             <div className={"to-scene-img" + (sc.lamps.length > 1 ? " to-multi" : "")} style={{ aspectRatio: sc.w + " / " + sc.h }}>
               <img className="to-room" src={sc.src} alt={sc.name} loading="lazy"/>
               {sc.lamps.map(l => { const L = LAMPS[l.li]; return (
