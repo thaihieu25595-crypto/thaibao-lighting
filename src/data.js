@@ -2354,7 +2354,7 @@ export function getMeta(route) {
     };
     case "returns": return {
       title: "Chính sách đổi trả hàng" + tail,
-      desc: "Đổi mới trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất, bảo hành 1 năm. Cách yêu cầu đổi hàng tại Thái Bảo Lighting qua hotline, Zalo " + HOTLINE_DISPLAY + ".",
+      desc: "Đổi trả trong 3 ngày nếu hàng còn nguyên vẹn, đổi mới trong 7 ngày nếu lỗi do nhà sản xuất, bảo hành 1 năm. Cách yêu cầu đổi trả tại Thái Bảo Lighting qua hotline, Zalo " + HOTLINE_DISPLAY + ".",
     };
     case "shipping": return {
       title: "Chính sách vận chuyển, giao hàng" + tail,
@@ -2362,7 +2362,7 @@ export function getMeta(route) {
     };
     case "privacy": return {
       title: "Chính sách bảo mật thông tin khách hàng" + tail,
-      desc: "Thái Bảo Lighting thu thập thông tin gì khi anh/chị đặt hàng, gửi liên hệ hoặc hỏi chatbot, dùng vào việc gì và chuyển tới đâu.",
+      desc: "Thái Bảo Lighting thu thập thông tin gì khi anh/chị đặt hàng, gửi liên hệ hoặc hỏi chatbot, dùng vào việc gì, không bán cho ai và cách yêu cầu sửa, xóa thông tin.",
     };
     case "blog": return {
       title: "Góc ánh sáng: kiến thức chọn đèn, quạt trần" + tail,
