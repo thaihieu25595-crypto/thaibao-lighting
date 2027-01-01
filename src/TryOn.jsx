@@ -64,6 +64,21 @@ const ROOM_SETS = Object.fromEntries(Object.entries({"phong-khach": ["DC5281T60"
 const ROOM_TABS = [["phong-khach", "Phòng khách"], ["sanh", "Sảnh thông tầng"], ["phong-ngu", "Phòng ngủ"], ["phong-an", "Phòng ăn"], ["phong-tiec", "Phòng tiệc"]];
 // Vị trí đặt ban đầu theo loại đèn: đèn treo sát trần, đèn tường ngang tường, đèn bàn, đèn đứng thấp hơn
 const KIND_Y = { wall: 0.32, table: 0.5, floor: 0.38 };
+// Gợi ý công suất theo kinh nghiệm của cửa hàng (anh Rum); cỡ đèn chưa có quy tắc nên mời khách nhắn Zalo
+const CALC_TYPES = [["khach", "Phòng khách"], ["thong-tang", "Phòng khách thông tầng, sảnh"], ["ngu", "Phòng ngủ"], ["an", "Phòng ăn, bếp"], ["tiec", "Phòng tiệc, khác"]];
+const GROUP_CALC = { "phong-khach": "khach", sanh: "thong-tang", "phong-ngu": "ngu", "phong-an": "an", "phong-tiec": "tiec" };
+function calcAdvice(type, area) {
+  const a = parseFloat(String(area).replace(",", "."));
+  if (!type) return [];
+  if (type === "tiec") return ["Phòng tiệc và không gian lớn cần tính theo bản vẽ, anh/chị nhắn Zalo để được tư vấn."];
+  if (!(a > 0)) return ["Anh/chị nhập diện tích phòng để xem gợi ý."];
+  const W = (lo, hi) => Math.round(a * lo) + " đến " + Math.round(a * hi) + "W";
+  if (type === "ngu") return ["Tổng công suất đèn nên khoảng " + W(6, 9) + " (6 đến 9W mỗi m²).", "Phòng ngủ không nên quá sáng, có thể dùng đèn có chỉnh độ sáng."];
+  if (type === "an") return ["Tổng công suất đèn nên khoảng " + W(12, 15) + " (12 đến 15W mỗi m²), cần sáng để nấu nướng.", "Đèn thả bàn ăn nên 40 đến 80W mỗi đèn."];
+  const open = type === "thong-tang";
+  return ["Tổng công suất đèn nên khoảng " + (open ? Math.round(a * 9 + 5) + " đến " + Math.round(a * 12 + 10) + "W" : W(9, 12)) + (open ? " (9 đến 12W mỗi m², cộng thêm 5 đến 10W vì không gian mở)." : " (9 đến 12W mỗi m²)."),
+    a <= 20 && !open ? "Đèn chính thường 30 đến 60W." : "Nên dùng đèn chùm 60 đến 120W, thêm đèn âm trần xung quanh hỗ trợ."];
+}
 
 const SAMPLE = { src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, x: 0.5, y: 0.086, perM: 0.338, sample: true, name: "Phòng khách mẫu" };
 // Phòng mẫu gắn sản phẩm: mỗi phòng đặt sẵn đèn, khách bấm vào đèn để mở trang sản phẩm
@@ -88,6 +103,8 @@ export function TryOnPage() {
   const [info, setInfo] = useState(false);
   const [group, setGroup] = useState("phong-khach");  // danh sách đèn theo phòng
   const [night, setNight] = useState(false);
+  const [quote, setQuote] = useState(null);   // form gửi báo giá: null | { name, phone, note, state }
+  const [calc, setCalc] = useState({ type: "", area: "", h: "" });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const stage = useRef(null);
@@ -188,9 +205,9 @@ export function TryOnPage() {
   };
 
   // Ghép ảnh phòng và đèn thành 1 ảnh để khách lưu hoặc gửi Zalo cho cửa hàng
-  const makeImage = async () => {
+  const makeImage = async (maxW = 1600) => {
     const bg = await loadImg(room.src);
-    const W = Math.min(1600, room.w), H = Math.round(W * room.h / room.w), band = Math.round(W * 0.07);
+    const W = Math.min(maxW, room.w), H = Math.round(W * room.h / room.w), band = Math.round(W * 0.07);
     const c = document.createElement("canvas"); c.width = W; c.height = H + band;
     const g = c.getContext("2d");
     g.drawImage(bg, 0, 0, W, H);
@@ -202,13 +219,42 @@ export function TryOnPage() {
       const cx = p.x * W, cy = ly + lh * 0.45, rad = lw * (night ? 1.1 : 0.8);
       const gr = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
       gr.addColorStop(0, night ? "rgba(255,206,140,.75)" : "rgba(255,214,150,.45)"); gr.addColorStop(1, "rgba(255,190,110,0)");
-      g.fillStyle = gr; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2); g.restore();
+      g.fillStyle = gr; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+      if (night && LAMPS[p.li].kind === "ceil") {   // vệt sáng hắt xuống dưới đèn khi bật đèn
+        const py = Math.min(H * 0.92, ly + lh + lw * 0.9), pr = lw * 1.4;
+        const pg = g.createRadialGradient(cx, py, 0, cx, py, pr);
+        pg.addColorStop(0, "rgba(255,200,130,.32)"); pg.addColorStop(1, "rgba(255,190,110,0)");
+        g.fillStyle = pg; g.fillRect(cx - pr, py - pr, pr * 2, pr * 2);
+      }
+      g.restore();
       g.drawImage(im, lx, ly, lw, lh);
     }
     g.fillStyle = "#1d1a16"; g.fillRect(0, H, W, band);
     g.fillStyle = "#f5d9a0"; g.font = `600 ${Math.round(band * 0.34)}px sans-serif`; g.textBaseline = "middle";
     g.fillText("Thái Bảo Lighting · Zalo " + HOTLINE_DISPLAY + " · " + [...new Set(placed.map(p => LAMPS[p.li].code))].join(", "), band * 0.35, H + band / 2);
     return new Promise(ok => c.toBlob(b => ok(b), "image/jpeg", 0.88));
+  };
+  const codesText = () => [...new Set(placed.map(p => LAMPS[p.li].code))].join(", ");
+  const calcText = () => {
+    const t = CALC_TYPES.find(x => x[0] === calc.type);
+    return [t && "Loại phòng: " + t[1], calc.area && "Diện tích: " + calc.area + " m²", calc.h && "Trần cao: " + calc.h + " m"].filter(Boolean).join(", ");
+  };
+  // Gửi ảnh phòng đã đặt đèn + mã đèn về cửa hàng để nhân viên gọi lại báo giá
+  const sendQuote = async e => {
+    e.preventDefault();
+    if (!quote || quote.state === "sending") return;
+    const phone = quote.phone.replace(/[\s.-]/g, "");
+    if (quote.name.trim().length < 2 || !/^(0|\+84)\d{9}$/.test(phone)) { setQuote(q => ({ ...q, state: "bad" })); return; }
+    setQuote(q => ({ ...q, state: "sending" }));
+    try {
+      const blob = await makeImage(1200);
+      const img = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
+      const message = ["Mẫu đèn: " + codesText(), "Phòng: " + (own ? "ảnh phòng của khách" : room.name), calcText(), quote.note.trim() && "Khách ghi: " + quote.note.trim()].filter(Boolean).join("\n");
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "tryon", name: quote.name.trim(), phone, message, img, website: quote.website || "" }) });
+      const d = await r.json().catch(() => ({}));
+      setQuote(q => ({ ...q, state: d.ok ? "done" : "fail" }));
+    } catch { setQuote(q => ({ ...q, state: "fail" })); }
   };
   const saveImage = async () => {
     if (busy || !placed.length) return; setBusy(true); setMsg("");
@@ -280,7 +326,7 @@ export function TryOnPage() {
   const tryScene = (sc, smooth = true) => {
     const f = sc.lamps[0];
     setRoom({ src: sc.src, w: sc.w, h: sc.h, sample: true, name: sc.name, x: f.x, y: f.y, perM: f.w / LAMPS[f.li].d });
-    setErasing(false); setNight(false); setMsg(""); setGroup(sc.key);
+    setErasing(false); setNight(false); setMsg(""); setGroup(sc.key); setCalc(c => ({ ...c, type: GROUP_CALC[sc.key] || c.type }));
     const list = sc.lamps.map(l => ({ id: nextId++, li: l.li, x: l.x, y: l.y, w: l.w }));
     setPlaced(list); setSelId(list[0].id); setInfo(false);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
@@ -305,7 +351,7 @@ export function TryOnPage() {
         <input ref={camIn} type="file" accept="image/*" capture="environment" hidden onChange={onFile}/>
         <input ref={fileIn} type="file" accept="image/*" hidden onChange={onFile}/>
       </div>
-      <p className="to-lead">{own ? "Đang dùng ảnh phòng của bạn." : "Chụp trần phòng khách, phòng ăn hay sảnh nhà bạn, rồi chọn mẫu đèn để xem treo lên có hợp không."} Ảnh chỉ mở trên máy bạn, không gửi lên máy chủ.</p>
+      <p className="to-lead">{own ? "Đang dùng ảnh phòng của bạn." : "Chụp trần phòng khách, phòng ăn hay sảnh nhà bạn, rồi chọn mẫu đèn để xem treo lên có hợp không."} Ảnh chỉ mở trên máy bạn, chỉ gửi cho cửa hàng khi bạn bấm Gửi báo giá.</p>
       <div className="to-wrap">
         <div>
           <div className={"to-stage" + (night ? " to-night" : "")} ref={stage} style={stageStyle}
@@ -319,12 +365,13 @@ export function TryOnPage() {
                 <div key={p.id} className={"to-lamp" + (p.id === selId ? " on" : "")} style={{ left: p.x * 100 + "%", top: p.y * 100 + "%", width: p.w * 100 + "%" }}
                   onPointerDown={e => lampDown(e, p)}>
                   <span className="to-glow"/>
+                  {l.kind === "ceil" && <span className="to-pool"/>}
                   <img key={p.k || 0} src={l.src} alt={baseName(l.p) + " " + l.code} draggable="false"/>
                   {p.id === selId && <span className="to-tag">{l.code}</span>}
                 </div>
               );
             })}
-            {!erasing && <button className="to-switch" onPointerDown={e => e.stopPropagation()} onClick={() => setNight(v => !v)}>{night ? "☀ Ban ngày" : "🌙 Buổi tối"}</button>}
+            {!erasing && <button className="to-switch" onPointerDown={e => e.stopPropagation()} onClick={() => setNight(v => !v)}>{night ? "☀ Tắt đèn (ban ngày)" : "💡 Bật đèn (buổi tối)"}</button>}
             {info && sel && <div className="to-card" onPointerDown={e => e.stopPropagation()}>
               <button className="to-x" onClick={() => setInfo(false)} aria-label="Đóng">×</button>
               <div className="to-card-name">{baseName(selLamp.p)} <b>{selLamp.code}</b></div>
@@ -348,9 +395,23 @@ export function TryOnPage() {
               <button className="to-btn to-ghost" onClick={remove}>Bỏ đèn này</button>
             </> : <span className="to-tip">{placed.length ? "Chạm vào đèn để chọn, kéo để di chuyển." : "Chọn một mẫu đèn bên dưới để đặt vào phòng."}</span>}
             <button className="to-btn to-ghost" onClick={() => add(sel ? sel.li : 0)}>+ Thêm 1 đèn</button>
-            <button className="to-btn to-main" onClick={saveImage} disabled={busy || !placed.length}>{busy ? "Đang tạo ảnh…" : "Lưu ảnh, gửi Zalo"}</button>
+            <button className="to-btn to-main" onClick={() => setQuote(q => q || { name: "", phone: "", note: "", state: "" })} disabled={!placed.length}>📩 Gửi báo giá</button>
+            <button className="to-btn to-ghost" onClick={saveImage} disabled={busy || !placed.length}>{busy ? "Đang tạo ảnh…" : "Lưu ảnh, gửi Zalo"}</button>
           </div>}
           {msg && <p className="to-msg">{msg}</p>}
+          {quote && (quote.state === "done"
+            ? <div className="to-quote"><b>Đã gửi cho cửa hàng.</b> Nhân viên Thái Bảo sẽ gọi lại báo giá cho anh/chị sớm. Cần gấp, anh/chị nhắn <a href={ZALO_URL} target="_blank" rel="noopener noreferrer">Zalo {HOTLINE_DISPLAY}</a>.</div>
+            : <form className="to-quote" onSubmit={sendQuote}>
+              <b>Gửi báo giá</b>
+              <p>Ảnh phòng đang đặt đèn và mã đèn ({codesText()}) sẽ gửi cho cửa hàng để báo giá. Nhân viên gọi lại cho anh/chị.</p>
+              <input placeholder="Họ tên" value={quote.name} onChange={e => setQuote(q => ({ ...q, name: e.target.value, state: "" }))} autoComplete="name"/>
+              <input placeholder="Số điện thoại" inputMode="tel" value={quote.phone} onChange={e => setQuote(q => ({ ...q, phone: e.target.value, state: "" }))} autoComplete="tel"/>
+              <textarea placeholder="Ghi chú (không bắt buộc)" rows="2" value={quote.note} onChange={e => setQuote(q => ({ ...q, note: e.target.value }))}/>
+              <input className="to-hp" tabIndex="-1" autoComplete="off" aria-hidden="true" value={quote.website || ""} onChange={e => setQuote(q => ({ ...q, website: e.target.value }))}/>
+              {quote.state === "bad" && <p className="to-err">Anh/chị nhập họ tên và số điện thoại 10 số giúp cửa hàng nhé.</p>}
+              {quote.state === "fail" && <p className="to-err">Chưa gửi được. Anh/chị bấm Lưu ảnh rồi gửi qua <a href={ZALO_URL} target="_blank" rel="noopener noreferrer">Zalo {HOTLINE_DISPLAY}</a> giúp cửa hàng nhé.</p>}
+              <div className="to-tools"><button className="to-btn to-main" disabled={quote.state === "sending"}>{quote.state === "sending" ? "Đang gửi…" : "Gửi cho cửa hàng"}</button><button type="button" className="to-btn to-ghost" onClick={() => setQuote(null)}>Đóng</button></div>
+            </form>)}
         </div>
         <div className="to-side">
           <div className="to-side-title">Chọn mẫu đèn <span>{(ROOM_SETS[group] || []).length} mẫu</span></div>
@@ -364,7 +425,19 @@ export function TryOnPage() {
                 <span className="to-item-txt"><b>{l.code}</b><small>{baseName(l.p)}</small><em>{fmt(l.p.price)}</em></span>
               </button>); })}
           </div>
-          <p className="to-more">Nếu không có mẫu đèn thử anh/chị thích ở đây, hãy nhắn Zalo để nhân viên hỗ trợ. <a className="to-btn to-main" href={ZALO_URL} target="_blank" rel="noopener noreferrer">Nhắn Zalo {HOTLINE_DISPLAY}</a></p>
+          <p className="to-ask">Nếu không có mẫu đèn thử anh/chị thích ở đây, hãy nhắn Zalo để nhân viên hỗ trợ. <a className="to-btn to-main" href={ZALO_URL} target="_blank" rel="noopener noreferrer">Nhắn Zalo {HOTLINE_DISPLAY}</a></p>
+          <div className="to-calc">
+            <b>Gợi ý công suất đèn</b>
+            <div className="to-calc-row">
+              <select value={calc.type || GROUP_CALC[group]} onChange={e => setCalc(c => ({ ...c, type: e.target.value }))} aria-label="Loại phòng">
+                {CALC_TYPES.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+              </select>
+              <input inputMode="decimal" placeholder="Diện tích m²" value={calc.area} onChange={e => setCalc(c => ({ ...c, area: e.target.value, type: c.type || GROUP_CALC[group] }))}/>
+              <input inputMode="decimal" placeholder="Trần cao m" value={calc.h} onChange={e => setCalc(c => ({ ...c, h: e.target.value, type: c.type || GROUP_CALC[group] }))}/>
+            </div>
+            <ul>{calcAdvice(calc.type || GROUP_CALC[group], calc.area).map(t => <li key={t}>{t}</li>)}</ul>
+            <p>Cỡ đèn và độ thả theo chiều cao trần, anh/chị nhắn <a href={ZALO_URL} target="_blank" rel="noopener noreferrer">Zalo {HOTLINE_DISPLAY}</a> để được tư vấn đúng. Bấm Gửi báo giá, số liệu này gửi kèm cho cửa hàng.</p>
+          </div>
           <p className="to-note">Đèn được ghép từ ảnh thật của sản phẩm nên không xoay được. Cỡ đèn trên ảnh phòng của bạn là tương đối, cần đúng kích thước cho trần nhà mình, nhắn <a href={ZALO_URL} target="_blank" rel="noopener noreferrer">Zalo {HOTLINE_DISPLAY}</a> để cửa hàng tư vấn.</p>
         </div>
       </div>
@@ -471,8 +544,19 @@ const tryOnCss = `
 .to-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
 .to-tab{flex:0 0 auto;border:1px solid #d9cfbd;background:#fff;color:#2a2418;border-radius:18px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
 .to-tab.on{background:#2a2418;border-color:#2a2418;color:#f5d9a0;font-weight:600}
-.to-more{font-size:14px;line-height:1.5;margin-top:12px;padding:10px 12px;background:#fbf6ec;border:1px solid #eadfc8;border-radius:10px}
-.to-more .to-btn{display:inline-block;margin-top:8px;text-decoration:none;min-height:0}
+.to-pool{position:absolute;left:-60%;top:100%;width:220%;height:160%;background:radial-gradient(closest-side,rgba(255,200,130,.38),rgba(255,190,110,0));mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity .5s}
+.to-night .to-pool{opacity:1}
+.to-quote{margin-top:10px;padding:12px;border:1px solid #eadfc8;background:#fbf6ec;border-radius:10px;font-size:14px;line-height:1.5}
+.to-quote p{margin:4px 0 8px;color:#555}
+.to-quote input,.to-quote textarea,.to-calc input,.to-calc select{width:100%;box-sizing:border-box;border:1px solid #d9cfbd;border-radius:8px;padding:9px 10px;font-size:15px;margin-bottom:8px;background:#fff;font-family:inherit}
+.to-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.to-err{color:#a33!important}
+.to-calc{margin-top:12px;padding:10px 12px;border:1px solid #eadfc8;border-radius:10px;font-size:14px;line-height:1.5}
+.to-calc-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}
+.to-calc ul{margin:2px 0 6px;padding-left:18px}
+.to-calc p{font-size:12.5px;color:#777;margin:0}
+.to-ask{font-size:14px;line-height:1.5;margin-top:12px;padding:10px 12px;background:#fbf6ec;border:1px solid #eadfc8;border-radius:10px}
+.to-ask .to-btn{display:inline-block;margin-top:8px;text-decoration:none;min-height:0}
 .to-cv{display:none;touch-action:none;pointer-events:auto}
 .to-cv.on{display:block;cursor:crosshair}
 .to-sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;vertical-align:-4px;margin-right:6px}
