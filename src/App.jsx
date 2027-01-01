@@ -1102,6 +1102,70 @@ export default function App({ initialPath = "/" }) {
         <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
       </div>}
 
+      {view==="returns"&&<div className="about-page">
+        <div className="about-hero"><h1>CHÍNH SÁCH ĐỔI TRẢ</h1><p>Thái Bảo Lighting đổi mới trong 7 ngày đầu nếu sản phẩm lỗi do nhà sản xuất, và bảo hành 1 năm cho mọi sản phẩm.</p></div>
+        <div className="about-section"><h2>Đổi mới trong 7 ngày</h2>
+          <p>Trong <b>7 ngày đầu</b> kể từ ngày nhận hàng, nếu sản phẩm lỗi do nhà sản xuất, Thái Bảo Lighting đổi cho anh/chị sản phẩm mới cùng mẫu.</p>
+        </div>
+        <div className="about-section"><h2>Sau 7 ngày</h2>
+          <p>Sản phẩm được bảo hành <b>1 năm</b> kể từ ngày nhận hàng. Chi tiết xem tại <Link to={pathFor("warranty")}>Chính sách bảo hành</Link>.</p>
+        </div>
+        <div className="about-section"><h2>Trường hợp không đổi, không bảo hành</h2>
+          <p>Sản phẩm hư do va đập, rơi vỡ, vào nước, lắp đặt sai hướng dẫn hoặc đã tự ý tháo sửa.</p>
+        </div>
+        <div className="about-section"><h2>Cách yêu cầu đổi hàng</h2><ol className="guide-steps">
+          <li>Gọi hoặc nhắn Zalo {HOTLINE_DISPLAY}, báo mã đơn hàng hoặc số điện thoại đặt hàng.</li>
+          <li>Gửi ảnh hoặc video sản phẩm bị lỗi.</li>
+          <li>Nhân viên kiểm tra và hẹn thời gian đổi hàng.</li>
+        </ol></div>
+        <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
+      </div>}
+
+      {view==="shipping"&&<div className="about-page">
+        <div className="about-hero"><h1>CHÍNH SÁCH VẬN CHUYỂN</h1><p>Thái Bảo Lighting giao hàng toàn quốc, miễn phí giao nội thành TP. Hồ Chí Minh.</p></div>
+        <div className="about-section"><h2>Phí giao hàng</h2>
+          <p><b>Nội thành TP. Hồ Chí Minh:</b> miễn phí giao hàng.</p>
+          <p><b>Ngoại thành TP. Hồ Chí Minh và các tỉnh, thành khác:</b> phí giao do bên vận chuyển báo, nhân viên báo lại cho anh/chị qua Zalo khi xác nhận đơn.</p>
+        </div>
+        <div className="about-section"><h2>Thời gian giao hàng</h2>
+          <p><b>Nội thành TP. Hồ Chí Minh:</b> nhân viên gọi xác nhận đơn và hẹn thời gian giao với anh/chị.</p>
+          <p><b>Các tỉnh, thành khác:</b> khoảng <b>3 – 5 ngày</b> là anh/chị nhận được hàng.</p>
+        </div>
+        <div className="about-section"><h2>Thanh toán khi giao hàng</h2>
+          <p><b>Ship COD:</b> anh/chị trả toàn bộ tiền khi nhận hàng.</p>
+          <p><b>Đặt cọc {DEPOSIT.percent}%:</b> chuyển khoản cọc theo mã QR khi đặt hàng, phần còn lại trả khi nhận hàng.</p>
+        </div>
+        <div className="about-section"><h2>Lắp đặt và hóa đơn</h2>
+          <p><b>Lắp đặt:</b> có thợ lắp đặt nội thành TP. Hồ Chí Minh. Chi phí lắp và lắp ở khu vực khác, nhân viên báo qua Zalo.</p>
+          <p><b>Hóa đơn VAT:</b> có xuất hóa đơn VAT, anh/chị ghi thông tin xuất hóa đơn ở ô ghi chú khi đặt hàng.</p>
+        </div>
+        <div className="about-section"><h2>Xem thêm</h2><p><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link> · <Link to={pathFor("returns")}>Chính sách đổi trả</Link> · <Link to={pathFor("warranty")}>Chính sách bảo hành</Link></p></div>
+        <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
+      </div>}
+
+      {view==="privacy"&&<div className="about-page">
+        <div className="about-hero"><h1>CHÍNH SÁCH BẢO MẬT THÔNG TIN</h1><p>Trang này cho biết Thái Bảo Lighting nhận những thông tin gì của anh/chị trên website, và dùng vào việc gì.</p></div>
+        <div className="about-section"><h2>Thông tin chúng tôi nhận</h2>
+          <p><b>Khi đặt hàng:</b> họ tên, số điện thoại, địa chỉ nhận hàng, ghi chú, mã ưu đãi (nếu có) và ảnh chuyển khoản nếu anh/chị chọn đặt cọc.</p>
+          <p><b>Khi gửi liên hệ, yêu cầu báo giá, đăng ký hợp tác:</b> họ tên, số điện thoại, email (không bắt buộc) và nội dung anh/chị ghi.</p>
+          <p><b>Khi gửi ảnh lắp đặt để nhận ưu đãi:</b> số điện thoại, họ tên (nếu có), mã đơn (nếu có) và ảnh anh/chị gửi.</p>
+          <p><b>Khi hỏi trợ lý tư vấn trên web:</b> nội dung câu hỏi.</p>
+        </div>
+        <div className="about-section"><h2>Thông tin được dùng vào việc gì</h2>
+          <p>Để xác nhận đơn, giao hàng, gọi lại tư vấn, gửi báo giá, bảo hành và đổi hàng cho anh/chị. Câu hỏi trợ lý tư vấn chưa trả lời được sẽ chuyển về cửa hàng để bổ sung câu trả lời đúng.</p>
+        </div>
+        <div className="about-section"><h2>Thông tin được chuyển đi đâu</h2>
+          <p><b>Đơn hàng và tin nhắn:</b> gửi thẳng tới nhân viên cửa hàng qua ứng dụng nhắn tin nội bộ.</p>
+          <p><b>Giao hàng:</b> họ tên, số điện thoại và địa chỉ nhận hàng được chuyển cho bên vận chuyển để giao đơn.</p>
+          <p><b>Trợ lý tư vấn:</b> câu hỏi được xử lý bằng dịch vụ trí tuệ nhân tạo Google Gemini để trả lời anh/chị.</p>
+        </div>
+        <div className="about-section"><h2>Trên trình duyệt của anh/chị</h2>
+          <p>Giỏ hàng được lưu ngay trên trình duyệt để anh/chị quay lại vẫn còn. Website đếm lượt truy cập và đo tốc độ trang ở dạng thống kê chung, không dùng để nhận ra từng người.</p>
+          <p>Website không nhận số thẻ ngân hàng. Tiền cọc anh/chị chuyển khoản bằng ứng dụng ngân hàng của mình.</p>
+        </div>
+        <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
+      </div>}
+
       {view==="notfound"&&<div className="notfound">
         <h1>Không tìm thấy trang</h1>
         <p style={{color:"var(--muted)",marginBottom:20}}>Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p>
@@ -1112,7 +1176,7 @@ export default function App({ initialPath = "/" }) {
         <div className="footer-grid">
           <div><div className="footer-logo"><img src="/logo/logo-thai-bao.png" width="180" height="162" alt="Thái Bảo Lighting" loading="lazy"/></div><p>Chiếu sáng chuyên nghiệp — Kiến tạo không gian sống</p></div>
           <div><h4>SẢN PHẨM</h4><ul>{CATEGORY_KEYS.map(k=><li key={k}><Link to={pathFor(k)}>{catLabel(k)}</Link></li>)}</ul></div>
-          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("partner")}>Hợp tác KTS, nhà thầu</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
+          <div><h4>HỖ TRỢ</h4><ul><li><Link to={pathFor("guide")}>Hướng dẫn mua hàng</Link></li><li><Link to={pathFor("guide")}>Phí giao hàng</Link></li><li><Link to={pathFor("warranty")}>Chính sách bảo hành</Link></li><li><Link to={pathFor("returns")}>Chính sách đổi trả</Link></li><li><Link to={pathFor("shipping")}>Chính sách vận chuyển</Link></li><li><Link to={pathFor("privacy")}>Chính sách bảo mật</Link></li><li><Link to={pathFor("voucher")}>Ưu đãi ảnh lắp đặt</Link></li><li><Link to={pathFor("quote")}>Báo giá công trình</Link></li><li><Link to={pathFor("partner")}>Hợp tác KTS, nhà thầu</Link></li><li><Link to={pathFor("blog")}>Góc ánh sáng</Link></li><li><Link to={pathFor("contact")}>Liên hệ tư vấn</Link></li></ul></div>
           <div><h4>LIÊN HỆ</h4>
             <p>📞 <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a></p>
             <p style={{marginTop:6}}>💬 <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a></p>
