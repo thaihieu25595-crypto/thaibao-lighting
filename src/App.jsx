@@ -1097,26 +1097,37 @@ export default function App({ initialPath = "/" }) {
           <li>Nhân viên kiểm tra và hẹn thời gian đổi hoặc bảo hành.</li>
         </ol></div>
         <div className="about-section"><h2>Trường hợp không được bảo hành</h2>
-          <p>Sản phẩm hư do va đập, rơi vỡ, vào nước, lắp đặt sai hướng dẫn hoặc đã tự ý tháo sửa.</p>
+          <p>Sản phẩm hư do va đập, rơi vỡ sau khi đã nhận hàng, vào nước, lắp đặt sai hướng dẫn hoặc đã tự ý tháo sửa.</p>
         </div>
         <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
       </div>}
 
       {view==="returns"&&<div className="about-page">
-        <div className="about-hero"><h1>CHÍNH SÁCH ĐỔI TRẢ</h1><p>Thái Bảo Lighting đổi mới trong 7 ngày đầu nếu sản phẩm lỗi do nhà sản xuất, và bảo hành 1 năm cho mọi sản phẩm.</p></div>
-        <div className="about-section"><h2>Đổi mới trong 7 ngày</h2>
+        <div className="about-hero"><h1>CHÍNH SÁCH ĐỔI TRẢ</h1><p>Đổi trả trong 3 ngày nếu hàng còn nguyên vẹn, đổi mới trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất, và bảo hành 1 năm cho mọi sản phẩm.</p></div>
+        <div className="about-section"><h2>Đổi trả trong 3 ngày</h2>
+          <p>Trong <b>3 ngày</b> kể từ ngày nhận hàng, anh/chị được đổi hoặc trả hàng, kể cả khi sản phẩm không lỗi.</p>
+          <p><b>Điều kiện:</b> hàng còn nguyên vẹn, chưa tháo lắp, còn nguyên thùng hàng.</p>
+          <p><b>Hàng gia công theo yêu cầu:</b> không áp dụng đổi trả.</p>
+        </div>
+        <div className="about-section"><h2>Đổi mới trong 7 ngày nếu lỗi nhà sản xuất</h2>
           <p>Trong <b>7 ngày đầu</b> kể từ ngày nhận hàng, nếu sản phẩm lỗi do nhà sản xuất, Thái Bảo Lighting đổi cho anh/chị sản phẩm mới cùng mẫu.</p>
+        </div>
+        <div className="about-section"><h2>Kiểm tra khi nhận hàng</h2>
+          <p>Anh/chị được kiểm tra, test đèn trước khi thanh toán. Hàng đổ vỡ do vận chuyển, Thái Bảo Lighting đổi mới cho anh/chị.</p>
+        </div>
+        <div className="about-section"><h2>Huỷ đơn đã đặt cọc</h2>
+          <p>Nếu anh/chị huỷ đơn đã đặt cọc, tiền cọc sẽ không được hoàn lại.</p>
         </div>
         <div className="about-section"><h2>Sau 7 ngày</h2>
           <p>Sản phẩm được bảo hành <b>1 năm</b> kể từ ngày nhận hàng. Chi tiết xem tại <Link to={pathFor("warranty")}>Chính sách bảo hành</Link>.</p>
         </div>
         <div className="about-section"><h2>Trường hợp không đổi, không bảo hành</h2>
-          <p>Sản phẩm hư do va đập, rơi vỡ, vào nước, lắp đặt sai hướng dẫn hoặc đã tự ý tháo sửa.</p>
+          <p>Sản phẩm hư do va đập, rơi vỡ sau khi đã nhận hàng, vào nước, lắp đặt sai hướng dẫn hoặc đã tự ý tháo sửa.</p>
         </div>
-        <div className="about-section"><h2>Cách yêu cầu đổi hàng</h2><ol className="guide-steps">
+        <div className="about-section"><h2>Cách yêu cầu đổi, trả hàng</h2><ol className="guide-steps">
           <li>Gọi hoặc nhắn Zalo {HOTLINE_DISPLAY}, báo mã đơn hàng hoặc số điện thoại đặt hàng.</li>
-          <li>Gửi ảnh hoặc video sản phẩm bị lỗi.</li>
-          <li>Nhân viên kiểm tra và hẹn thời gian đổi hàng.</li>
+          <li>Gửi ảnh hoặc video sản phẩm (sản phẩm lỗi thì quay rõ chỗ lỗi).</li>
+          <li>Nhân viên kiểm tra và hẹn thời gian đổi, trả hàng.</li>
         </ol></div>
         <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
       </div>}
@@ -1132,8 +1143,9 @@ export default function App({ initialPath = "/" }) {
           <p><b>Các tỉnh, thành khác:</b> khoảng <b>3 – 5 ngày</b> là anh/chị nhận được hàng.</p>
         </div>
         <div className="about-section"><h2>Thanh toán khi giao hàng</h2>
-          <p><b>Ship COD:</b> anh/chị trả toàn bộ tiền khi nhận hàng.</p>
-          <p><b>Đặt cọc {DEPOSIT.percent}%:</b> chuyển khoản cọc theo mã QR khi đặt hàng, phần còn lại trả khi nhận hàng.</p>
+          <p><b>Ship COD:</b> anh/chị trả toàn bộ tiền khi nhận hàng. Anh/chị được kiểm tra, test đèn trước khi thanh toán.</p>
+          <p><b>Đặt cọc {DEPOSIT.percent}%:</b> chuyển khoản cọc theo mã QR khi đặt hàng, phần còn lại trả khi nhận hàng. Huỷ đơn đã cọc thì không hoàn lại tiền cọc.</p>
+          <p><b>Hàng đổ vỡ do vận chuyển:</b> Thái Bảo Lighting đổi mới cho anh/chị.</p>
         </div>
         <div className="about-section"><h2>Lắp đặt và hóa đơn</h2>
           <p><b>Lắp đặt:</b> có thợ lắp đặt nội thành TP. Hồ Chí Minh. Chi phí lắp và lắp ở khu vực khác, nhân viên báo qua Zalo.</p>
@@ -1144,7 +1156,7 @@ export default function App({ initialPath = "/" }) {
       </div>}
 
       {view==="privacy"&&<div className="about-page">
-        <div className="about-hero"><h1>CHÍNH SÁCH BẢO MẬT THÔNG TIN</h1><p>Trang này cho biết Thái Bảo Lighting nhận những thông tin gì của anh/chị trên website, và dùng vào việc gì.</p></div>
+        <div className="about-hero"><h1>CHÍNH SÁCH BẢO MẬT THÔNG TIN</h1><p>Trang này cho biết Thái Bảo Lighting nhận những thông tin gì của anh/chị trên website, dùng vào việc gì và cách yêu cầu sửa hoặc xóa.</p></div>
         <div className="about-section"><h2>Thông tin chúng tôi nhận</h2>
           <p><b>Khi đặt hàng:</b> họ tên, số điện thoại, địa chỉ nhận hàng, ghi chú, mã ưu đãi (nếu có) và ảnh chuyển khoản nếu anh/chị chọn đặt cọc.</p>
           <p><b>Khi gửi liên hệ, yêu cầu báo giá, đăng ký hợp tác:</b> họ tên, số điện thoại, email (không bắt buộc) và nội dung anh/chị ghi.</p>
@@ -1158,10 +1170,14 @@ export default function App({ initialPath = "/" }) {
           <p><b>Đơn hàng và tin nhắn:</b> gửi thẳng tới nhân viên cửa hàng qua ứng dụng nhắn tin nội bộ.</p>
           <p><b>Giao hàng:</b> họ tên, số điện thoại và địa chỉ nhận hàng được chuyển cho bên vận chuyển để giao đơn.</p>
           <p><b>Trợ lý tư vấn:</b> câu hỏi được xử lý bằng dịch vụ trí tuệ nhân tạo Google Gemini để trả lời anh/chị.</p>
+          <p>Thái Bảo Lighting không bán thông tin của anh/chị cho bất kỳ ai.</p>
         </div>
         <div className="about-section"><h2>Trên trình duyệt của anh/chị</h2>
           <p>Giỏ hàng được lưu ngay trên trình duyệt để anh/chị quay lại vẫn còn. Website đếm lượt truy cập và đo tốc độ trang ở dạng thống kê chung, không dùng để nhận ra từng người.</p>
           <p>Website không nhận số thẻ ngân hàng. Tiền cọc anh/chị chuyển khoản bằng ứng dụng ngân hàng của mình.</p>
+        </div>
+        <div className="about-section"><h2>Xem, sửa hoặc xóa thông tin</h2>
+          <p>Anh/chị nhắn Zalo {HOTLINE_DISPLAY} để xem lại, sửa hoặc yêu cầu xóa thông tin đã gửi cho cửa hàng.</p>
         </div>
         <div className="about-section"><h2>Cần hỗ trợ?</h2><p>Gọi <a href={"tel:"+HOTLINE}>{HOTLINE_DISPLAY}</a> hoặc nhắn <a href={ZALO_URL} {...ext}>Zalo {HOTLINE_DISPLAY}</a>, 8:00 – 20:00 mỗi ngày.</p></div>
       </div>}
