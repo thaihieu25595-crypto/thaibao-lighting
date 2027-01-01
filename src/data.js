@@ -2260,7 +2260,7 @@ export const toListing = list => {
 };
 
 export const CATEGORY_KEYS = ["den-trang-tri", "den-tha", "mam-op-tran", "quat-tran", "den-chieu-sang", "thiet-bi-dien", "quat-hut", "quat-dien", "may-bom", "do-gia-dung"];
-export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho", partner: "/hop-tac-kien-truc-su" };
+export const PAGE_PATHS = { home: "/", about: "/gioi-thieu", catalogue: "/catalogue", contact: "/lien-he", guide: "/huong-dan-mua-hang", warranty: "/chinh-sach-bao-hanh", checkout: "/dat-hang", blog: "/goc-anh-sang", voucher: "/uu-dai-anh-lap-dat", quote: "/bao-gia-cong-trinh", combo: "/combo-can-ho", partner: "/hop-tac-kien-truc-su", returns: "/chinh-sach-doi-tra", shipping: "/chinh-sach-van-chuyen", privacy: "/chinh-sach-bao-mat" };
 export const pathFor = key => PAGE_PATHS[key] || "/" + key;
 export const productPath = p => "/san-pham/" + p.slug;
 
@@ -2351,6 +2351,18 @@ export function getMeta(route) {
     case "warranty": return {
       title: "Chính sách bảo hành và đổi trả" + tail,
       desc: "Thái Bảo Lighting bảo hành 1 năm cho mọi sản phẩm, đổi mới trong 7 ngày đầu nếu lỗi do nhà sản xuất. Gọi hoặc nhắn Zalo " + HOTLINE_DISPLAY + " để được hỗ trợ.",
+    };
+    case "returns": return {
+      title: "Chính sách đổi trả hàng" + tail,
+      desc: "Đổi mới trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất, bảo hành 1 năm. Cách yêu cầu đổi hàng tại Thái Bảo Lighting qua hotline, Zalo " + HOTLINE_DISPLAY + ".",
+    };
+    case "shipping": return {
+      title: "Chính sách vận chuyển, giao hàng" + tail,
+      desc: "Miễn phí giao hàng nội thành TP. Hồ Chí Minh, giao đi tỉnh khoảng 3-5 ngày. Ship COD trả tiền khi nhận hoặc đặt cọc 30%. Có thợ lắp đặt nội thành.",
+    };
+    case "privacy": return {
+      title: "Chính sách bảo mật thông tin khách hàng" + tail,
+      desc: "Thái Bảo Lighting thu thập thông tin gì khi anh/chị đặt hàng, gửi liên hệ hoặc hỏi chatbot, dùng vào việc gì và cách yêu cầu sửa, xóa thông tin.",
     };
     case "blog": return {
       title: "Góc ánh sáng: kiến thức chọn đèn, quạt trần" + tail,
