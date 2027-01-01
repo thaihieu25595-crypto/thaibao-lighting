@@ -15,6 +15,13 @@ function tooMany(ip) {
   return list.length > LIMIT;
 }
 
+// Ảnh ghép từ trang thử đèn (data URL JPEG), tối đa khoảng 3 MB
+function toBlob(dataUrl) {
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ""));
+  if (!m || m[1].length > 4_000_000) return null;
+  return new Blob([Buffer.from(m[1], "base64")], { type: "image/jpeg" });
+}
+
 const clean = (v, n) => String(v || "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 
 export default async function handler(req, res) {
@@ -40,9 +47,10 @@ export default async function handler(req, res) {
   if (tooMany(ip)) return res.status(200).json({ ok: false, reason: "rate" });
 
   const kind = body?.kind;
-  const heading = kind === "quote" ? "🏗 YÊU CẦU BÁO GIÁ CÔNG TRÌNH" : kind === "partner" ? "🤝 ĐĂNG KÝ HỢP TÁC (KTS, NHÀ THẦU)" : "💬 TIN NHẮN TỪ TRANG LIÊN HỆ";
+  const heading = kind === "tryon" ? "💡 YÊU CẦU BÁO GIÁ TỪ TRANG THỬ ĐÈN" : kind === "quote" ? "🏗 YÊU CẦU BÁO GIÁ CÔNG TRÌNH" : kind === "partner" ? "🤝 ĐĂNG KÝ HỢP TÁC (KTS, NHÀ THẦU)" : "💬 TIN NHẮN TỪ TRANG LIÊN HỆ";
   const text = [heading, "", "Họ tên: " + name, "Điện thoại: " + phone,
     ...(email ? ["Email: " + email] : []), "", "Nội dung:", message || "(khách không ghi nội dung, cần gọi lại tư vấn)"].join("\n");
+  const photo = kind === "tryon" ? toBlob(body?.img) : null;
   try {
     const results = await Promise.all(chats.map(async c => {
       const f = new FormData();
@@ -50,6 +58,13 @@ export default async function handler(req, res) {
       f.append("text", text);
       const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", body: f, signal: AbortSignal.timeout(15000) });
       const data = await r.json().catch(() => ({}));
+      if (r.ok && data.ok && photo) {
+        const p = new FormData();
+        p.append("chat_id", c);
+        p.append("photo", photo, "thu-den.jpg");
+        p.append("caption", ("Ảnh phòng khách đặt đèn · " + name + " · " + phone).slice(0, 1000));
+        await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: "POST", body: p, signal: AbortSignal.timeout(20000) }).catch(() => null);
+      }
       return r.ok && data.ok;
     }));
     return res.status(200).json({ ok: results.some(Boolean) });
