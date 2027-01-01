@@ -16,7 +16,54 @@ const LAMPS = [
   { code: "TTK90T6", img: "ttk90t6", d: 0.9 },
   { code: "TTK9051", img: "ttk9051", d: 0.9 },
   { code: "TTK64T12", img: "ttk64t12", d: 0.9 },
-].map(l => ({ ...l, p: PRODUCTS.find(p => p.code === l.code), src: "/thu-den/" + l.img + ".webp" })).filter(l => l.p);
+  // kind: ceil (treo, ốp trần), wall (gắn tường), table (đèn bàn), floor (đèn đứng)
+  { id: 1243, img: "den-chum-dc8175t30-v2", d: 1.5, kind: "ceil" },
+  { id: 2331, img: "den-chum-dc308t8", d: 0.78, kind: "ceil" },
+  { id: 2278, img: "den-chum-pha-le-tpl07t800", d: 0.8, kind: "ceil" },
+  { id: 133, img: "den-op-tran-otpl40406v1000", d: 1.0, kind: "ceil" },
+  { id: 132, img: "den-op-tran-otpl3509t600", d: 0.6, kind: "ceil" },
+  { id: 147, img: "den-op-tran-otpl40398t600", d: 0.6, kind: "ceil" },
+  { id: 1408, img: "den-op-tran-ot1099t4-vang", d: 0.65, kind: "ceil" },
+  { id: 2383, img: "den-gan-tuong-dong-vdc6036t3", d: 0.34, kind: "wall" },
+  { id: 1691, img: "den-dung-dd12", d: 0.25, kind: "floor" },
+  { id: 1230, img: "den-chum-pha-le-tpl17-v2", d: 0.8, kind: "ceil" },
+  { id: 1265, img: "den-tha-thong-tang-tpl039t18-v2", d: 0.6, kind: "ceil" },
+  { id: 1245, img: "den-chum-dc8860t20", d: 1.0, kind: "ceil" },
+  { id: 2288, img: "den-chum-pha-le-dc1057t32", d: 1.4, kind: "ceil" },
+  { id: 1231, img: "den-chum-pha-le-tpl2199t5-v2", d: 0.8, kind: "ceil" },
+  { id: 2369, img: "den-chum-dong-dcd8121t16-2", d: 0.8, kind: "ceil" },
+  { id: 2271, img: "den-chum-pha-le-tpl2001n1200", d: 1.2, kind: "ceil" },
+  { id: 2377, img: "den-gan-tuong-dong-vdc0527t2", d: 0.33, kind: "wall" },
+  { id: 2398, img: "den-gan-tuong-dong-vd07", d: 0.19, kind: "wall" },
+  { id: 1523, img: "den-op-tran-kem-quat-otq8310vang", d: 1.0, kind: "ceil" },
+  { id: 1409, img: "den-op-tran-ot1099t3-vang", d: 0.56, kind: "ceil" },
+  { id: 1607, img: "den-tha-ttk56", d: 0.72, kind: "ceil" },
+  { id: 221, img: "den-tha-ttk75", d: 0.6, kind: "ceil" },
+  { id: 231, img: "den-tha-thd52", d: 0.4, kind: "ceil" },
+  { id: 1819, img: "den-gan-tuong-vdc02", d: 0.15, kind: "wall" },
+  { id: 1809, img: "den-gan-tuong-vpl41", d: 0.13, kind: "wall" },
+  { id: 1656, img: "den-ban-db43", d: 0.35, kind: "table" },
+  { id: 1711, img: "den-ban-db32", d: 0.35, kind: "table" },
+  { id: 1721, img: "den-ban-db8119t4", d: 0.45, kind: "table" },
+  { id: 1724, img: "den-dung-dd17", d: 0.55, kind: "floor" },
+  { id: 1583, img: "den-tha-ttk116t8vang", d: 0.9, kind: "ceil" },
+  { id: 1609, img: "den-tha-ttk17t6", d: 0.7, kind: "ceil" },
+  { id: 1606, img: "den-tha-ttkhera45tron", d: 0.9, kind: "ceil" },
+  { id: 1574, img: "den-tha-ttk114t4", d: 0.75, kind: "ceil" },
+  { id: 1592, img: "den-tha-ttk9001t6", d: 0.75, kind: "ceil" },
+  { id: 335, img: "den-tha-tcf74", d: 0.38, kind: "ceil" },
+  { id: 313, img: "den-tha-tcf27a", d: 0.4, kind: "ceil" },
+  { id: 316, img: "den-tha-tcf50t220", d: 0.22, kind: "ceil" },
+  { id: 1610, img: "den-tha-ttk18t5", d: 0.8, kind: "ceil" },
+  { id: 2326, img: "den-chum-dc268t8", d: 0.78, kind: "ceil" },
+  { id: 146, img: "den-op-tran-otpl40400cn", d: 0.7, kind: "ceil" },
+  { id: 1846, img: "den-gan-tuong-vdn553t2", d: 0.25, kind: "wall" },
+].map(l => { const p = PRODUCTS.find(x => l.id != null ? x.id === l.id : x.code === l.code); return { kind: "ceil", ...l, p, code: p && p.code, src: "/thu-den/" + l.img + ".webp" }; }).filter(l => l.p);
+// 12 mẫu đèn hợp từng phòng; chọn phòng nào thì danh sách đèn hiện theo phòng đó
+const ROOM_SETS = Object.fromEntries(Object.entries({"phong-khach": ["DC5281T60", 1243, 2331, 2278, "DC6651T8", "DCD2301T10", 133, 132, 147, 1408, 2383, 1691], "sanh": ["DC231T35", 1230, 1265, 1245, 2288, 1231, 2369, 2271, "DC5281T60", "TPL8088", 2377, 2398], "phong-ngu": ["TTK90T6", 1523, 1409, 1607, 221, 231, 1819, 1809, 1656, 1711, 1721, 1724], "phong-an": ["TTK64T12", "TTK108T12", "TTK9051", 1583, 1609, 1606, 1574, 1592, 335, 313, 316, 1610], "phong-tiec": ["DC5281T60", "DC6018T15", "DC231T35", 1243, 2288, 1245, 2326, 2369, "TPL8088", 146, 2377, 1846]}).map(([k, xs]) => [k, xs.map(x => LAMPS.findIndex(l => l.code === x || l.p.id === x)).filter(i => i >= 0)]));
+const ROOM_TABS = [["phong-khach", "Phòng khách"], ["sanh", "Sảnh thông tầng"], ["phong-ngu", "Phòng ngủ"], ["phong-an", "Phòng ăn"], ["phong-tiec", "Phòng tiệc"]];
+// Vị trí đặt ban đầu theo loại đèn: đèn treo sát trần, đèn tường ngang tường, đèn bàn, đèn đứng thấp hơn
+const KIND_Y = { wall: 0.32, table: 0.5, floor: 0.38 };
 
 const SAMPLE = { src: "/thu-den/phong-khach.jpg", w: 1080, h: 1530, x: 0.5, y: 0.086, perM: 0.338, sample: true, name: "Phòng khách mẫu" };
 // Phòng mẫu gắn sản phẩm: mỗi phòng đặt sẵn đèn, khách bấm vào đèn để mở trang sản phẩm
@@ -39,6 +86,7 @@ export function TryOnPage() {
   const [placed, setPlaced] = useState(() => [{ id: nextId++, li: 0, x: SAMPLE.x, y: SAMPLE.y, w: startW(LAMPS[0], SAMPLE) }]);
   const [selId, setSelId] = useState(() => placed[0]?.id ?? null);
   const [info, setInfo] = useState(false);
+  const [group, setGroup] = useState("phong-khach");  // danh sách đèn theo phòng
   const [night, setNight] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -81,8 +129,9 @@ export function TryOnPage() {
   };
   const add = li => {
     const id = nextId++, n = placed.length;
-    const x = own ? clamp(0.5 + (n % 2 ? 0.22 : -0.22) * Math.ceil(n / 2), 0.15, 0.85) : room.x;
-    setPlaced(ps => [...ps, { id, li, x, y: own ? 0.05 : room.y, w: startW(LAMPS[li], room) }]);
+    const x = own || LAMPS[li].kind !== "ceil" ? clamp(0.5 + (n % 2 ? 0.22 : -0.22) * Math.ceil(n / 2), 0.15, 0.85) : room.x;
+    const y = KIND_Y[LAMPS[li].kind] ?? (own ? 0.05 : room.y);
+    setPlaced(ps => [...ps, { id, li, x, y, w: startW(LAMPS[li], room) }]);
     setSelId(id); setInfo(false);
   };
   const remove = () => { if (!sel) return; setPlaced(ps => ps.filter(p => p.id !== sel.id)); setSelId(null); setInfo(false); };
@@ -224,7 +273,7 @@ export function TryOnPage() {
   const tryScene = (sc, smooth = true) => {
     const f = sc.lamps[0];
     setRoom({ src: sc.src, w: sc.w, h: sc.h, sample: true, name: sc.name, x: f.x, y: f.y, perM: f.w / LAMPS[f.li].d });
-    setErasing(false); setNight(false); setMsg("");
+    setErasing(false); setNight(false); setMsg(""); setGroup(sc.key);
     const list = sc.lamps.map(l => ({ id: nextId++, li: l.li, x: l.x, y: l.y, w: l.w }));
     setPlaced(list); setSelId(list[0].id); setInfo(false);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
@@ -297,15 +346,18 @@ export function TryOnPage() {
           {msg && <p className="to-msg">{msg}</p>}
         </div>
         <div className="to-side">
-          <div className="to-side-title">Chọn mẫu đèn <span>{LAMPS.length} mẫu</span></div>
+          <div className="to-side-title">Chọn mẫu đèn <span>{(ROOM_SETS[group] || []).length} mẫu</span></div>
+          <div className="to-tabs">
+            {ROOM_TABS.map(([k, n]) => <button key={k} className={"to-tab" + (k === group ? " on" : "")} onClick={() => setGroup(k)}>{n}</button>)}
+          </div>
           <div className="to-list">
-            {LAMPS.map((l, i) => (
+            {(ROOM_SETS[group] || []).map(i => { const l = LAMPS[i]; return (
               <button key={l.code} className={"to-item" + (sel && sel.li === i ? " on" : "")} onClick={() => pick(i)}>
                 <span className="to-thumb"><img src={l.src} alt={baseName(l.p) + " " + l.code} loading="lazy"/></span>
                 <span className="to-item-txt"><b>{l.code}</b><small>{baseName(l.p)}</small><em>{fmt(l.p.price)}</em></span>
-              </button>
-            ))}
+              </button>); })}
           </div>
+          <p className="to-more">Nếu không có mẫu đèn thử anh/chị thích ở đây, hãy nhắn Zalo để nhân viên hỗ trợ. <a className="to-btn to-main" href={ZALO_URL} target="_blank" rel="noopener noreferrer">Nhắn Zalo {HOTLINE_DISPLAY}</a></p>
           <p className="to-note">Đèn được ghép từ ảnh thật của sản phẩm nên không xoay được. Cỡ đèn trên ảnh phòng của bạn là tương đối, cần đúng kích thước cho trần nhà mình, nhắn <a href={ZALO_URL} target="_blank" rel="noopener noreferrer">Zalo {HOTLINE_DISPLAY}</a> để cửa hàng tư vấn.</p>
         </div>
       </div>
@@ -409,6 +461,11 @@ const tryOnCss = `
 .to-item-txt small{font-size:12px;color:#777}
 .to-item-txt em{font-style:normal;font-size:13px;color:#b8860b;font-weight:600}
 .to-note{font-size:12.5px;color:#777;line-height:1.5;margin-top:12px}
+.to-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.to-tab{flex:0 0 auto;border:1px solid #d9cfbd;background:#fff;color:#2a2418;border-radius:18px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.to-tab.on{background:#2a2418;border-color:#2a2418;color:#f5d9a0;font-weight:600}
+.to-more{font-size:14px;line-height:1.5;margin-top:12px;padding:10px 12px;background:#fbf6ec;border:1px solid #eadfc8;border-radius:10px}
+.to-more .to-btn{display:inline-block;margin-top:8px;text-decoration:none;min-height:0}
 .to-cv{display:none;touch-action:none;pointer-events:auto}
 .to-cv.on{display:block;cursor:crosshair}
 .to-sw{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;vertical-align:-4px;margin-right:6px}
