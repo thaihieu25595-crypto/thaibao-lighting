@@ -175,9 +175,15 @@ export function TryOnPage() {
     const k = Math.min(1, 1400 / Math.max(room.w, room.h));
     const c = cv.current; c.width = Math.round(room.w * k); c.height = Math.round(room.h * k);
     const g = c.getContext("2d"); g.drawImage(im, 0, 0, c.width, c.height);
-    const d = g.getImageData(Math.round(c.width * 0.3), Math.round(c.height * 0.02), Math.max(1, Math.round(c.width * 0.4)), Math.max(1, Math.round(c.height * 0.05))).data;
-    let r = 0, gg = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 16) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
-    setColor(`rgb(${r / n | 0},${gg / n | 0},${b / n | 0})`);
+    // màu trần mặc định: trung vị của vài ô nhỏ ở phần trên ảnh (tránh dính đèn cũ)
+    const cs = [];
+    for (const fy of [0.12, 0.2, 0.28]) for (const fx of [0.2, 0.35, 0.65, 0.8]) {
+      const d = g.getImageData(Math.round(c.width * fx), Math.round(c.height * fy), 8, 8).data;
+      let r = 0, gg = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
+      cs.push([r / 64 | 0, gg / 64 | 0, b / 64 | 0]);
+    }
+    cs.sort((x, y) => (x[0] + x[1] + x[2]) - (y[0] + y[1] + y[2]));
+    const m = cs[cs.length >> 1]; setColor(`rgb(${m[0]},${m[1]},${m[2]})`);
     undo.current = []; setErasing(true); setInfo(false); setSelId(null); setPicking(false);
     setMsg("Chạm vào chỗ trần trống để lấy đúng màu trần, rồi tô lên đèn cũ. Trần phẳng sẽ đẹp, trần có hoa văn sẽ hơi lộ.");
   };
@@ -236,7 +242,7 @@ export function TryOnPage() {
         <div>
           <div className={"to-stage" + (night ? " to-night" : "")} ref={stage} style={stageStyle}
             onPointerDown={erasing ? undefined : stageDown} onPointerMove={erasing ? undefined : stageMove} onPointerUp={erasing ? undefined : stageUp} onPointerCancel={erasing ? undefined : stageUp}>
-            <canvas ref={cv} className={"to-room to-cv" + (erasing ? " on" : "")} onPointerDown={eraseDown} onPointerMove={eraseMove} onPointerUp={eraseUp} onPointerCancel={eraseUp}/>
+            <canvas ref={cv} role="img" aria-label="Vùng tô tẩy đèn cũ" className={"to-room to-cv" + (erasing ? " on" : "")} onPointerDown={eraseDown} onPointerMove={eraseMove} onPointerUp={eraseUp} onPointerCancel={eraseUp}/>
             {!erasing && <img className="to-room" src={room.src} alt={own ? "Ảnh phòng của bạn" : "Phòng khách mẫu"} draggable="false"/>}
             <div className="to-dim"/>
             {!erasing && placed.map(p => {
