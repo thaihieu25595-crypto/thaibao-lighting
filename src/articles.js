@@ -5,6 +5,58 @@
 
 export const ARTICLES = [
   {
+    slug: "den-cau-thang-nha-pho-chon-va-lap",
+    title: "Đèn cầu thang nhà phố: chọn loại nào, lắp ở đâu cho an toàn và đẹp",
+    short: "Cách chọn và bố trí đèn cầu thang cho nhà phố ở TP.HCM: đèn chân bậc, đèn gắn tường, đèn thả thông tầng, màu ánh sáng và công tắc hai đầu.",
+    date: "2027-01-02",
+    cover: "/products/den-tha-ttk152.jpg",
+    body: [
+      ["h2", "Vì sao cầu thang cần được chiếu sáng riêng"],
+      ["p", "Nhà phố ở TP.HCM thường hẹp ngang, nhiều tầng, cầu thang nằm giữa nhà và ít ánh sáng tự nhiên. Ban ngày có khi đã phải bật đèn, còn ban đêm thì người lớn tuổi và trẻ nhỏ đi lại dễ hụt chân. Vì vậy đèn cầu thang trước hết là chuyện an toàn: nhìn rõ từng mép bậc, không có chỗ tối, không bị chói khi bước xuống."],
+      ["p", "Sau an toàn mới đến thẩm mỹ. Cầu thang là thứ khách nhìn thấy ngay khi vào nhà, một bố cục đèn hợp lý sẽ làm cả lõi nhà sáng sủa và có chiều sâu."],
+      ["h2", "Ba cách chiếu sáng cầu thang thường gặp"],
+      ["ul", [
+        "Đèn chân bậc (đèn âm tường thấp): lắp âm vào tường sát bậc, cách vài bậc một đèn, ánh sáng rọi thẳng xuống mặt bậc. Cách này cho lối đi rõ mà không chói, tối bật riêng như đèn ngủ cho cả cầu thang.",
+        "Đèn gắn tường: lắp dọc vách cầu thang ở tầm cao hơn đầu người một chút, vừa chiếu sáng vừa trang trí. Nên chọn mẫu hắt sáng lên hoặc xuống, có thân che bóng để khi đi xuống không nhìn thẳng vào bóng đèn.",
+        "Đèn thả thông tầng: với cầu thang nằm cạnh khoảng thông tầng, một bộ đèn thả dài hoặc chùm nhiều tầng treo giữa khoảng trống sẽ chiếu sáng cho cả mấy tầng một lúc và trở thành điểm nhấn của nhà.",
+      ]],
+      ["p", "Cách chọn độ cao đèn tường có trong bài đèn gắn tường trang trí, còn kích thước và độ cao treo đèn thông tầng có trong bài đèn thông tầng, link ở cuối bài."],
+      ["p", "Nhiều nhà kết hợp hai lớp: đèn chân bậc để đi lại ban đêm, đèn tường hoặc đèn thả để làm đẹp khi có khách."],
+      ["h2", "Bố trí sao cho không có chỗ tối"],
+      ["ul", [
+        "Chiếu sáng đủ cả đầu và chân cầu thang, chỗ chiếu nghỉ và chỗ rẽ là nơi hay bị thiếu đèn nhất.",
+        "Khoảng cách giữa các đèn nên đều nhau để lối đi sáng liền mạch, không chỗ sáng chỗ tối.",
+        "Tránh đặt đèn ở vị trí mà khi đi xuống, bóng đèn lọt thẳng vào mắt.",
+        "Với tay vịn gỗ hay kính, có thể dùng LED dây âm dưới tay vịn hoặc dưới mũi bậc để tạo đường sáng mềm, nhưng vẫn cần một nguồn sáng chính cho đủ rõ.",
+      ]],
+      ["h2", "Màu ánh sáng nào hợp cầu thang"],
+      ["p", "Ánh vàng ấm tạo cảm giác dễ chịu và hợp với nhà có nhiều gỗ. Nếu cầu thang dùng đá sáng màu hoặc cần nhìn rõ mép bậc hơn, ánh trung tính là lựa chọn cân bằng. Nên dùng một màu ánh sáng thống nhất từ tầng trệt lên trên để cả lõi nhà không bị loang màu."],
+      ["tip", "Bài chọn nhiệt độ màu 3000K, 4000K, 6500K trong mục Góc ánh sáng giải thích kỹ hơn."],
+      ["h2", "Công tắc: chi tiết nhỏ nhưng dùng mỗi ngày"],
+      ["ul", [
+        "Lắp công tắc hai chiều ở chân và đầu cầu thang, để bật ở dưới, tắt ở trên mà không phải quay lại.",
+        "Có thể dùng đèn có cảm biến chuyển động cho đèn chân bậc, người đi tới thì sáng, đi qua tự tắt, tiện cho ban đêm.",
+        "Tách mạch đèn chân bậc và đèn trang trí để chủ động bật theo nhu cầu.",
+      ]],
+      ["h2", "Lưu ý khi thi công"],
+      ["ul", [
+        "Chốt vị trí đèn trước khi tô trát tường và ốp đá bậc, vì đèn âm tường cần khoét hộp và đi dây sẵn.",
+        "Đèn thả thông tầng nặng cần móc treo chắc chắn trên trần bê tông, và nên tính cách bảo trì, thay bóng sau này.",
+        "Chọn đèn có chất lượng ổn định, vì đèn cầu thang bật nhiều giờ mỗi ngày.",
+      ]],
+      ["h2", "Thái Bảo Lighting tư vấn đèn cầu thang"],
+      ["p", "Anh/chị đang xây hoặc sửa nhà phố, có thể gửi bản vẽ hoặc ảnh cầu thang qua Zalo 0935351095. Bên em gợi ý cách bố trí, loại đèn và mẫu hợp phong cách. Kiến trúc sư và nhà thầu cần báo giá cho công trình có thể xem chương trình hợp tác bên dưới."],
+      ["links", [
+        { to: "/khong-gian/cau-thang-hanh-lang", label: "Đèn cầu thang, hành lang" },
+        { to: "/den-trang-tri", label: "Đèn trang trí" },
+        { to: "/goc-anh-sang/den-gan-tuong-trang-tri-lap-o-dau-cao-bao-nhieu", label: "Đèn gắn tường trang trí: lắp ở đâu, cao bao nhiêu" },
+        { to: "/goc-anh-sang/den-tha-thong-tang-chon-va-treo", label: "Đèn thông tầng: chọn kích thước và treo ở độ cao nào" },
+        { to: "/goc-anh-sang/nhiet-do-mau-anh-sang-3000k-4000k-6500k", label: "Chọn nhiệt độ màu 3000K, 4000K, 6500K" },
+        { to: "/hop-tac-kien-truc-su", label: "Hợp tác kiến trúc sư, nhà thầu" },
+      ]],
+    ],
+  },
+  {
     slug: "den-gan-tuong-trang-tri-lap-o-dau-cao-bao-nhieu",
     title: "Đèn gắn tường trang trí: lắp ở đâu, cao bao nhiêu cho đẹp",
     short: "Cách chọn và lắp đèn gắn tường trang trí cho phòng khách, phòng ngủ, cầu thang, hành lang nhà phố và căn hộ ở TP.HCM: vị trí, độ cao, hướng chiếu sáng.",
